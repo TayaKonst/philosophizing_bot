@@ -137,6 +137,31 @@ HOW_IT_WORKS = (
 )
 
 
+PROBES = (
+    "🧭 *Что спросить, если разговор ушёл в сторону*\n\n"
+    "Эти вопросы работают в любой момент и с любым ответом ребёнка — "
+    "в том числе с тем, которого нет в списке кнопок.\n\n"
+    "*Чтобы понять, что он имел в виду:*\n"
+    "«Что ты имел в виду, когда сказал…?»\n"
+    "«Можешь сказать это как-нибудь по-другому?»\n\n"
+    "*Чтобы он сам поискал основание:*\n"
+    "«А почему ты так думаешь?»\n"
+    "«Как ты к этому пришёл?»\n\n"
+    "*Чтобы проверить мысль на прочность:*\n"
+    "«А это всегда так? Придумай случай, когда не так»\n"
+    "«А если наоборот — что тогда?»\n\n"
+    "*Чтобы стало конкретнее:*\n"
+    "«Можешь привести пример?»\n"
+    "«А с тобой такое было?»\n\n"
+    "*Чтобы связать с уже сказанным:*\n"
+    "«А как это связано с тем, что ты говорил раньше?»\n\n"
+    "*И три вещи, которых лучше не делать:*\n"
+    "— не подсказывать правильный ответ, даже когда очень хочется;\n"
+    "— не соглашаться со всем подряд: «интересно, а почему?» работает лучше, чем «молодец»;\n"
+    "— не бояться пауз. Ребёнку нужно время подумать, и тишина — это тоже работа."
+)
+
+
 # ── Helpers ──────────────────────────────────────────────────────────
 def kbd(buttons: list[tuple[str, str]], columns: int = 1) -> InlineKeyboardMarkup:
     """Build an InlineKeyboardMarkup from (text, callback_data) pairs."""
@@ -146,6 +171,11 @@ def kbd(buttons: list[tuple[str, str]], columns: int = 1) -> InlineKeyboardMarku
             [InlineKeyboardButton(t, callback_data=d) for t, d in buttons[i : i + columns]]
         )
     return InlineKeyboardMarkup(rows)
+
+
+def with_probes(buttons: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Append the probes button, so help is one tap away at every step."""
+    return buttons + [("🧭 Что спросить", "probes")]
 
 
 def lessons_for_age(age_group: str) -> list[dict]:
@@ -278,7 +308,7 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
     # Story + button to proceed
     story_text = f"📖 *Прочитайте ребёнку вслух:*\n\n{lesson['story']}"
-    buttons = [("Готово, прочитали! ✅", "story_read")]
+    buttons = with_probes([("Готово, прочитали! ✅", "story_read")])
     await q.message.reply_text(story_text, reply_markup=kbd(buttons), parse_mode="Markdown")
     return SHOW_STORY
 
@@ -290,7 +320,7 @@ async def story_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     lesson = ctx.user_data["lesson"]
 
     text = f"❓ Спросите ребёнка:\n\n*«{lesson['main_question']}»*\n\nВыберите, что ответил ребёнок:"
-    buttons = [(b["label"], f"branch:{b['id']}") for b in lesson["branches"]]
+    buttons = with_probes([(b["label"], f"branch:{b['id']}") for b in lesson["branches"]])
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
     return LEVEL1
 
@@ -323,7 +353,7 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     # recognises the answer instead of guessing which topic fits it.
     level3_map = {item["id"]: item for item in lesson["level3"]}
     routes = routes_for(branch, level3_map)
-    buttons = [(f"➡️ {r['label']}", f"l3:{i}") for i, r in enumerate(routes)]
+    buttons = with_probes([(f"➡️ {r['label']}", f"l3:{i}") for i, r in enumerate(routes)])
 
     text += "\n\nЧто ответил ребёнок?"
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
@@ -349,7 +379,7 @@ async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
     text = level3_text(level3_item, route["say"])
 
-    buttons = [("Завершить урок 🎯", "closing")]
+    buttons = with_probes([("Завершить урок 🎯", "closing")])
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
     return LEVEL3
 
@@ -507,6 +537,22 @@ async def stale_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     await q.answer("Это сообщение устарело. Отправьте /start, чтобы начать заново.", show_alert=True)
 
 
+# ── Probes ───────────────────────────────────────────────────────────
+async def show_probes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Send the probing questions as a new message.
+
+    Deliberately not an edit: the parent needs the lesson step still on
+    screen while they read these. Returning None keeps the conversation
+    in whatever state it was in.
+    """
+    q = update.callback_query
+    if q is not None:
+        await q.answer()
+        await q.message.reply_text(PROBES, parse_mode="Markdown")
+    elif update.message is not None:
+        await update.message.reply_text(PROBES, parse_mode="Markdown")
+
+
 # ── Errors ───────────────────────────────────────────────────────────
 async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """Tell the parent something broke, instead of leaving a silent button.
@@ -546,6 +592,7 @@ async def set_commands(app: Application) -> None:
         [
             BotCommand("start", "Начать разговор"),
             BotCommand("help", "Как это работает"),
+            BotCommand("probes", "Что спросить, если разговор ушёл в сторону"),
         ]
     )
 
@@ -577,10 +624,22 @@ def main() -> None:
             CHOOSE_LESSON: [
                 CallbackQueryHandler(choose_lesson, pattern=r"^(lesson:|back:)"),
             ],
-            SHOW_STORY: [CallbackQueryHandler(story_read, pattern=r"^story_read$")],
-            LEVEL1: [CallbackQueryHandler(level1_answer, pattern=r"^branch:")],
-            LEVEL2: [CallbackQueryHandler(level2_answer, pattern=r"^l3:")],
-            LEVEL3: [CallbackQueryHandler(show_closing, pattern=r"^closing$")],
+            SHOW_STORY: [
+                CallbackQueryHandler(story_read, pattern=r"^story_read$"),
+                CallbackQueryHandler(show_probes, pattern=r"^probes$"),
+            ],
+            LEVEL1: [
+                CallbackQueryHandler(level1_answer, pattern=r"^branch:"),
+                CallbackQueryHandler(show_probes, pattern=r"^probes$"),
+            ],
+            LEVEL2: [
+                CallbackQueryHandler(level2_answer, pattern=r"^l3:"),
+                CallbackQueryHandler(show_probes, pattern=r"^probes$"),
+            ],
+            LEVEL3: [
+                CallbackQueryHandler(show_closing, pattern=r"^closing$"),
+                CallbackQueryHandler(show_probes, pattern=r"^probes$"),
+            ],
             CLOSING: [
                 CallbackQueryHandler(show_parent_section, pattern=r"^parent$"),
                 CallbackQueryHandler(choose_lesson, pattern=r"^lesson:"),
@@ -598,7 +657,11 @@ def main() -> None:
     # Checked only after the conversation declines an update, so these never
     # interfere with a lesson in progress.
     app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(CommandHandler("probes", show_probes))
     app.add_handler(MessageHandler(filters.ALL, nudge))
+    # Before stale_button: these questions need no conversation state, so a
+    # probes button from before a restart should still answer.
+    app.add_handler(CallbackQueryHandler(show_probes, pattern=r"^probes$"))
     app.add_handler(CallbackQueryHandler(stale_button))
     app.add_error_handler(on_error)
 
