@@ -218,33 +218,44 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
     text = f"🎯 *{closing.get('celebration', 'Отлично!')}*\n\n"
 
-    # For 9-12 lessons with philosopher conclusions
+    # ── Summary: what we discussed today ──
+    text += f"*Сегодня мы обсуждали:* {lesson['theme']}\n\n"
+
+    # For 9-12 lessons with philosopher conclusions — show the matching one
     phil_conclusions = lesson.get("philosopher_conclusions")
     if phil_conclusions:
-        # Find which conclusion to show based on the branch path
         branch = ctx.user_data.get("current_branch", {})
         conclusion_keys = branch.get("child_conclusion_maps_to", ["open"])
         conclusion_key = conclusion_keys[0] if conclusion_keys else "open"
         conclusion = phil_conclusions.get(conclusion_key, phil_conclusions.get("open", {}))
         if conclusion and conclusion.get("text"):
-            text += f"_{conclusion['text']}_\n\n"
+            text += f"*Скажите ребёнку:*\n_{conclusion['text']}_\n\n"
         common = phil_conclusions.get("common_ending")
         if common:
             text += f"_{common}_\n\n"
 
     takeaways = closing.get("takeaways", [])
     if takeaways:
+        text += "*Что мы узнали:*\n"
         for t in takeaways:
             text += f"💡 {t}\n"
         text += "\n"
 
     thought = closing.get("thought_prompt") or closing.get("dinner_question")
     if thought:
-        text += f"💬 *На потом:*\n_{thought}_"
+        text += f"💬 *Вопрос на потом:*\n_{thought}_\n\n"
+
+    # ── Brief philosopher summary for parents ──
+    parent = lesson.get("parent_section", {})
+    philosophers = parent.get("philosophers", [])
+    if philosophers:
+        names = ", ".join(p["name"] for p in philosophers[:4])
+        text += f"*Философы за этой темой:* {names}\n"
+        text += "Нажмите «Подробнее», чтобы узнать их идеи, книги и видео.\n"
 
     buttons = [
         ("📚 Подробнее для родителей", "parent"),
-        ("🔄 Выбрать другой урок", "restart"),
+        ("🏠 Главное меню", "restart"),
     ]
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
     return CLOSING
@@ -287,7 +298,7 @@ async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) ->
             audience = f" ({v['audience']})" if v.get("audience") else ""
             text += f"• [{v['title']}]({v['url']}){audience}\n"
 
-    buttons = [("🔄 Выбрать другой урок", "restart")]
+    buttons = [("🏠 Главное меню", "restart")]
 
     # Telegram has 4096 char limit — split if needed
     if len(text) > 4000:
