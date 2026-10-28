@@ -47,12 +47,39 @@ logger = logging.getLogger(__name__)
 LESSONS_DIR = Path(__file__).parent / "lessons"
 LESSONS: dict[str, dict[str, Any]] = {}  # lesson_id → lesson data
 
+# Fields this module dereferences directly; a lesson missing one of them
+# would raise mid-dialogue, so such a file is skipped at load time instead.
+REQUIRED_FIELDS = (
+    "lesson_id",
+    "title",
+    "age_group",
+    "theme",
+    "intro_text",
+    "story",
+    "main_question",
+    "branches",
+    "level3",
+    "closing",
+)
+
 
 def load_lessons() -> None:
-    """Read every .json file in lessons/ into LESSONS dict."""
+    """Read every .json file in lessons/ into LESSONS dict.
+
+    A malformed file is logged and skipped: one bad lesson must not take
+    the whole bot down. Run validate_lessons.py before deploying to catch
+    these on your machine instead of in the service log.
+    """
     for path in sorted(LESSONS_DIR.glob("*.json")):
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            missing = [f for f in REQUIRED_FIELDS if f not in data]
+            if missing:
+                raise KeyError(", ".join(missing))
+        except (OSError, json.JSONDecodeError, KeyError) as exc:
+            logger.error("Skipping %s — %s: %s", path.name, type(exc).__name__, exc)
+            continue
         LESSONS[data["lesson_id"]] = data
         logger.info("Loaded lesson: %s (%s)", data["lesson_id"], data["title"])
 
@@ -162,7 +189,10 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     lesson = ctx.user_data["lesson"]
     branch_id = q.data.split(":")[1]
 
-    branch = next(b for b in lesson["branches"] if b["id"] == branch_id)
+    branch = next((b for b in lesson["branches"] if b["id"] == branch_id), None)
+    if branch is None:  # stale button from a previous version of the lesson
+        logger.warning("Unknown branch %r in lesson %r", branch_id, lesson["lesson_id"])
+        return await start(update, ctx)
     ctx.user_data["current_branch"] = branch
     ctx.user_data["branch_path"].append(branch_id)
 
@@ -195,7 +225,10 @@ async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     lesson = ctx.user_data["lesson"]
     l3_id = q.data.split(":")[1]
 
-    level3_item = next(item for item in lesson["level3"] if item["id"] == l3_id)
+    level3_item = next((item for item in lesson["level3"] if item["id"] == l3_id), None)
+    if level3_item is None:  # leads_to references an id that no longer exists
+        logger.warning("Unknown level3 %r in lesson %r", l3_id, lesson["lesson_id"])
+        return await show_closing(update, ctx)
     ctx.user_data["level3_id"] = l3_id
 
     text = f"🌊 *{level3_item['title']}*\n\nСпросите:\n\n*«{level3_item['question']}»*"
@@ -335,6 +368,8 @@ def main() -> None:
         raise RuntimeError("BOT_TOKEN not set. Create .env file with BOT_TOKEN=your_token")
 
     load_lessons()
+    if not LESSONS:
+        raise RuntimeError(f"No usable lessons found in {LESSONS_DIR} — refusing to start")
     logger.info("Loaded %d lessons", len(LESSONS))
 
     app = Application.builder().token(token).build()

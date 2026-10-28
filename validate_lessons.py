@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""
+Check every lessons/*.json before deploying.
+
+Run from the repo root:  python3 validate_lessons.py
+Exit code 1 means at least one ERROR — do not deploy.
+
+ERROR   breaks the lesson at runtime (bot skips the file, or the dialogue
+        dead-ends, or Telegram refuses to send the message).
+WARNING works, but drifts from the canonical lesson shape.
+"""
+
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+LESSONS_DIR = Path(__file__).parent / "lessons"
+
+AGE_GROUPS = {"5-8", "9-12"}
+
+# Fields bot.py dereferences directly, so a lesson without them breaks at
+# runtime. Mirrors REQUIRED_FIELDS in bot.py — keep the two in step.
+REQUIRED_FIELDS = (
+    "lesson_id",
+    "title",
+    "age_group",
+    "theme",
+    "intro_text",
+    "story",
+    "main_question",
+    "branches",
+    "level3",
+    "closing",
+)
+
+# Legacy "Markdown" parse mode reads these as entity markers, so a stray one
+# in lesson text makes Telegram reject the whole message — the parent sees
+# nothing at all. Keep them out of anything that reaches a message.
+MARKDOWN_CHARS = "*_`[]"
+
+# Keys whose values never reach a message, so their content is unconstrained.
+NOT_RENDERED = {
+    "lesson_id",
+    "id",
+    "age_group",
+    "duration_minutes",
+    "leads_to",
+    "child_conclusion_maps_to",
+    "design_principle",
+    "philosopher",
+    "audience",
+    "url",
+    "book",
+}
+
+TELEGRAM_LIMIT = 4096
+
+
+class Report:
+    """Collects findings for one file."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+
+    def error(self, msg: str) -> None:
+        self.errors.append(msg)
+
+    def warn(self, msg: str) -> None:
+        self.warnings.append(msg)
+
+    def print(self) -> None:
+        mark = "FAIL" if self.errors else ("warn" if self.warnings else " ok ")
+        print(f"[{mark}] {self.name}")
+        for msg in self.errors:
+            print(f"       ERROR    {msg}")
+        for msg in self.warnings:
+            print(f"       warning  {msg}")
+
+
+# ── Text checks ──────────────────────────────────────────────────────
+def check_strings(node: Any, path: str, rep: Report) -> None:
+    """Walk the lesson and flag Markdown-hostile characters in rendered text."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in NOT_RENDERED:
+                continue
+            check_strings(value, f"{path}.{key}" if path else key, rep)
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            check_strings(value, f"{path}[{i}]", rep)
+    elif isinstance(node, str):
+        found = sorted({c for c in node if c in MARKDOWN_CHARS})
+        if found:
+            rep.error(f"{path}: Markdown character(s) {' '.join(found)} in text — "
+                      f"Telegram will reject the message")
+
+
+def check_lengths(lesson: dict, rep: Report) -> None:
+    """Flag text that would exceed Telegram's per-message limit."""
+    story_block = f"📖 *Прочитайте ребёнку вслух:*\n\n{lesson.get('story', '')}"
+    if len(story_block) > TELEGRAM_LIMIT:
+        rep.error(f"story: {len(story_block)} chars rendered, limit is {TELEGRAM_LIMIT}")
+
+    intro = (
+        f"🦉 *{lesson.get('title', '')}*\n"
+        f"Тема: {lesson.get('theme', '')}  ·  {lesson.get('duration_minutes', '')} минут\n\n"
+        f"{lesson.get('intro_text', '')}"
+    )
+    if len(intro) > TELEGRAM_LIMIT:
+        rep.error(f"intro_text: {len(intro)} chars rendered, limit is {TELEGRAM_LIMIT}")
+
+
+# ── Structure checks ─────────────────────────────────────────────────
+def check_structure(lesson: dict, rep: Report) -> None:
+    """Verify the dialogue graph: branches, level3 targets, philosopher payoff."""
+    if lesson.get("age_group") not in AGE_GROUPS:
+        rep.error(f"age_group: {lesson.get('age_group')!r} is not one of {sorted(AGE_GROUPS)} — "
+                  f"the lesson will never appear in a menu")
+
+    # level3 nodes
+    level3 = lesson.get("level3") or []
+    if not isinstance(level3, list) or not level3:
+        rep.error("level3: must be a non-empty list")
+        return
+    l3_ids: list[str] = []
+    for i, item in enumerate(level3):
+        if not isinstance(item, dict) or "id" not in item:
+            rep.error(f"level3[{i}]: missing 'id'")
+            continue
+        l3_ids.append(item["id"])
+        if "title" not in item:
+            rep.error(f"level3[{item['id']}]: missing 'title' — the button would have no label")
+        if not any(k in item for k in ("question", "text", "reveal")):
+            rep.error(f"level3[{item['id']}]: none of question/text/reveal — "
+                      f"the parent gets an empty prompt")
+    for dup in {i for i in l3_ids if l3_ids.count(i) > 1}:
+        rep.error(f"level3: duplicate id {dup!r}")
+
+    # branches
+    branches = lesson.get("branches") or []
+    if not isinstance(branches, list) or not branches:
+        rep.error("branches: must be a non-empty list")
+        return
+    branch_ids: list[str] = []
+    for i, branch in enumerate(branches):
+        if not isinstance(branch, dict) or "id" not in branch:
+            rep.error(f"branches[{i}]: missing 'id'")
+            continue
+        bid = branch["id"]
+        branch_ids.append(bid)
+        for field in ("label", "follow_up_1"):
+            if field not in branch:
+                rep.error(f"branches[{bid}]: missing {field!r}")
+
+        leads_to = branch.get("leads_to") or ["level3v"]
+        unknown = [t for t in leads_to if t not in l3_ids]
+        for target in unknown:
+            rep.error(f"branches[{bid}]: leads_to {target!r} is not a level3 id")
+        if len(unknown) == len(leads_to) and "level3v" not in l3_ids:
+            rep.error(f"branches[{bid}]: no reachable level3 — the dialogue dead-ends here")
+    for dup in {i for i in branch_ids if branch_ids.count(i) > 1}:
+        rep.error(f"branches: duplicate id {dup!r}")
+
+    # philosopher payoff (the 9-12 shape)
+    conclusions = lesson.get("philosopher_conclusions")
+    if conclusions:
+        for branch in branches:
+            keys = branch.get("child_conclusion_maps_to") or []
+            if not keys:
+                rep.warn(f"branches[{branch.get('id')}]: no child_conclusion_maps_to — "
+                         f"falls back to the 'open' conclusion")
+            for key in keys:
+                if key not in conclusions:
+                    rep.error(f"branches[{branch.get('id')}]: child_conclusion_maps_to "
+                              f"{key!r} has no entry in philosopher_conclusions")
+        if "open" not in conclusions:
+            rep.error("philosopher_conclusions: missing 'open' — used as the fallback")
+    else:
+        rep.warn("no philosopher_conclusions — the child never learns a philosopher "
+                 "agreed with them")
+
+    # closing
+    closing = lesson.get("closing") or {}
+    if not closing.get("takeaways"):
+        rep.warn("closing.takeaways: empty")
+    if "dinner_question" in closing and "thought_prompt" not in closing:
+        rep.warn("closing.dinner_question: older name for 'thought_prompt'")
+    if not (closing.get("thought_prompt") or closing.get("dinner_question")):
+        rep.warn("closing: no thought_prompt — the lesson ends without a question for later")
+
+    # parent section
+    parent = lesson.get("parent_section") or {}
+    if not parent.get("philosophers"):
+        rep.warn("parent_section.philosophers: empty")
+    for i, p in enumerate(parent.get("philosophers", [])):
+        for field in ("name", "years", "idea"):
+            if field not in p:
+                rep.error(f"parent_section.philosophers[{i}]: missing {field!r}")
+        if "book" in p:
+            rep.warn(f"parent_section.philosophers[{p.get('name', i)}]: 'book' is never "
+                     f"rendered — list it in parent_section.books instead")
+    for i, v in enumerate(parent.get("videos", [])):
+        for field in ("title", "url"):
+            if field not in v:
+                rep.error(f"parent_section.videos[{i}]: missing {field!r}")
+        if ")" in v.get("url", ""):
+            rep.error(f"parent_section.videos[{i}]: ')' in url breaks the Markdown link")
+
+
+# ── Main ─────────────────────────────────────────────────────────────
+def main() -> int:
+    paths = sorted(LESSONS_DIR.glob("*.json"))
+    if not paths:
+        print(f"No lessons found in {LESSONS_DIR}")
+        return 1
+
+    reports: list[Report] = []
+    seen_ids: dict[str, str] = {}  # lesson_id → file name
+
+    for path in paths:
+        rep = Report(path.name)
+        reports.append(rep)
+        try:
+            with open(path, encoding="utf-8") as f:
+                lesson = json.load(f)
+        except json.JSONDecodeError as exc:
+            rep.error(f"invalid JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}")
+            continue
+        except OSError as exc:
+            rep.error(f"cannot read: {exc}")
+            continue
+
+        if not isinstance(lesson, dict):
+            rep.error("top level must be an object")
+            continue
+
+        missing = [f for f in REQUIRED_FIELDS if f not in lesson]
+        if missing:
+            rep.error(f"missing required field(s): {', '.join(missing)} — "
+                      f"the bot will skip this file")
+
+        lesson_id = lesson.get("lesson_id")
+        if lesson_id:
+            if lesson_id in seen_ids:
+                rep.error(f"lesson_id {lesson_id!r} already used by {seen_ids[lesson_id]} — "
+                          f"one lesson would silently replace the other")
+            seen_ids[lesson_id] = path.name
+
+        check_structure(lesson, rep)
+        check_strings(lesson, "", rep)
+        check_lengths(lesson, rep)
+
+    for rep in reports:
+        rep.print()
+
+    errors = sum(len(r.errors) for r in reports)
+    warnings = sum(len(r.warnings) for r in reports)
+    print(f"\n{len(reports)} lesson(s), {errors} error(s), {warnings} warning(s)")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
