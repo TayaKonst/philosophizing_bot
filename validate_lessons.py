@@ -45,7 +45,7 @@ NOT_RENDERED = {
     "id",
     "age_group",
     "duration_minutes",
-    "leads_to",
+    "to",
     "child_conclusion_maps_to",
     "design_principle",
     "philosopher",
@@ -156,10 +156,25 @@ def check_structure(lesson: dict, rep: Report) -> None:
                 rep.error(f"branches[{bid}]: missing {field!r}")
 
         leads_to = branch.get("leads_to") or ["level3v"]
-        unknown = [t for t in leads_to if t not in l3_ids]
-        for target in unknown:
-            rep.error(f"branches[{bid}]: leads_to {target!r} is not a level3 id")
-        if len(unknown) == len(leads_to) and "level3v" not in l3_ids:
+        unreachable = 0
+        for j, item in enumerate(leads_to):
+            if isinstance(item, str):  # bare id — still accepted by the bot
+                target, when = item, None
+            elif isinstance(item, dict):
+                target, when = item.get("to"), item.get("when")
+            else:
+                rep.error(f"branches[{bid}]: leads_to[{j}] must be an id or "
+                          f"an object with 'to'")
+                unreachable += 1
+                continue
+            if target not in l3_ids:
+                rep.error(f"branches[{bid}]: leads_to {target!r} is not a level3 id")
+                unreachable += 1
+            elif not when:
+                rep.warn(f"branches[{bid}]: leads_to[{j}] has no 'when' — the button falls "
+                         f"back to the level3 title, so the parent picks a topic instead "
+                         f"of recognising the child's answer")
+        if unreachable == len(leads_to) and "level3v" not in l3_ids:
             rep.error(f"branches[{bid}]: no reachable level3 — the dialogue dead-ends here")
     for dup in {i for i in branch_ids if branch_ids.count(i) > 1}:
         rep.error(f"branches: duplicate id {dup!r}")

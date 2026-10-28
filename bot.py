@@ -152,6 +152,42 @@ def lessons_for_age(age_group: str) -> list[dict]:
     return [l for l in LESSONS.values() if l["age_group"] == age_group]
 
 
+def routes_for(branch: dict, level3_map: dict[str, dict]) -> list[dict]:
+    """Normalise a branch's leads_to into [{label, to, say}].
+
+    Canonical form is a list of {"when": "...", "to": "level3a"} so the
+    parent picks by what the child actually said, not by an abstract topic
+    name. A bare id is still accepted and falls back to the level3 title.
+    """
+    routes = []
+    for item in branch.get("leads_to") or ["level3v"]:
+        if isinstance(item, str):
+            item = {"to": item}
+        target = item.get("to")
+        if target not in level3_map:
+            continue
+        routes.append(
+            {
+                "to": target,
+                "label": item.get("when") or level3_map[target]["title"],
+                "say": item.get("say"),
+            }
+        )
+    if not routes and "level3v" in level3_map:
+        routes.append({"to": "level3v", "label": "Продолжить", "say": None})
+    return routes
+
+
+def next_lesson_for(lesson: dict) -> dict | None:
+    """The following lesson in the same age group, in menu order."""
+    siblings = lessons_for_age(lesson["age_group"])
+    ids = [l["lesson_id"] for l in siblings]
+    if lesson["lesson_id"] not in ids:
+        return None
+    i = ids.index(lesson["lesson_id"])
+    return siblings[i + 1] if i + 1 < len(siblings) else None
+
+
 # ── /start ───────────────────────────────────────────────────────────
 async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     """Greet the user and ask for the age group."""
@@ -252,23 +288,22 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     ctx.user_data["branch_path"].append(branch_id)
 
     # Build follow-up text
-    text = f"🌿 Спросите дальше:\n\n*«{branch['follow_up_1']}»*"
+    text = ""
+    if branch.get("reaction"):
+        text += f"{branch['reaction']}\n\n"
+    if branch.get("parent_hint"):
+        text += f"_{branch['parent_hint']}_\n\n"
+    text += f"🌿 Спросите дальше:\n\n*«{branch['follow_up_1']}»*"
     if branch.get("follow_up_2"):
         text += f"\n\nПодождите ответа. Потом:\n\n*«{branch['follow_up_2']}»*"
 
-    # Determine available Level 3 options
-    leads_to = branch.get("leads_to", ["level3v"])
+    # Buttons are labelled with what the child might have said, so the parent
+    # recognises the answer instead of guessing which topic fits it.
     level3_map = {item["id"]: item for item in lesson["level3"]}
-    buttons = []
-    for l3_id in leads_to:
-        if l3_id in level3_map:
-            buttons.append((f"➡️ {level3_map[l3_id]['title']}", f"l3:{l3_id}"))
+    routes = routes_for(branch, level3_map)
+    buttons = [(f"➡️ {r['label']}", f"l3:{i}") for i, r in enumerate(routes)]
 
-    # Add a "child answered, move on" fallback
-    if not buttons:
-        buttons.append(("Продолжить ➡️", "l3:level3v"))
-
-    text += "\n\nКуда двигаемся дальше?"
+    text += "\n\nЧто ответил ребёнок?"
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
     return LEVEL2
 
@@ -278,15 +313,22 @@ async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
     lesson = ctx.user_data["lesson"]
-    l3_id = q.data.split(":")[1]
+    level3_map = {item["id"]: item for item in lesson["level3"]}
+    routes = routes_for(ctx.user_data.get("current_branch", {}), level3_map)
 
-    level3_item = next((item for item in lesson["level3"] if item["id"] == l3_id), None)
-    if level3_item is None:  # leads_to references an id that no longer exists
-        logger.warning("Unknown level3 %r in lesson %r", l3_id, lesson["lesson_id"])
+    try:
+        route = routes[int(q.data.split(":")[1])]
+    except (ValueError, IndexError):  # button from an older version of the lesson
+        logger.warning("Unresolvable route %r in lesson %r", q.data, lesson["lesson_id"])
         return await show_closing(update, ctx)
-    ctx.user_data["level3_id"] = l3_id
 
-    text = f"🌊 *{level3_item['title']}*\n\nСпросите:\n\n*«{level3_item['question']}»*"
+    level3_item = level3_map[route["to"]]
+    ctx.user_data["level3_id"] = route["to"]
+
+    text = ""
+    if route["say"]:
+        text += f"Скажите ребёнку:\n\n_«{route['say']}»_\n\n"
+    text += f"🌊 *{level3_item['title']}*\n\nСпросите:\n\n*«{level3_item['question']}»*"
 
     if level3_item.get("follow_up"):
         text += f"\n\nПодождите. Потом:\n\n*«{level3_item['follow_up']}»*"
@@ -344,10 +386,12 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         text += f"*Философы за этой темой:* {names}\n"
         text += "Нажмите «Подробнее», чтобы узнать их идеи, книги и видео.\n"
 
-    buttons = [
-        ("📚 Подробнее для родителей", "parent"),
-        ("🏠 Главное меню", "restart"),
-    ]
+    buttons = [("📚 Подробнее для родителей", "parent")]
+    following = next_lesson_for(lesson)
+    if following:
+        buttons.append((f"🔔 Следующий урок: {following['title']}", f"lesson:{following['lesson_id']}"))
+    buttons.append(("🏠 Главное меню", "restart"))
+
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
     return CLOSING
 
@@ -506,6 +550,7 @@ def main() -> None:
             LEVEL3: [CallbackQueryHandler(show_closing, pattern=r"^closing$")],
             CLOSING: [
                 CallbackQueryHandler(show_parent_section, pattern=r"^parent$"),
+                CallbackQueryHandler(choose_lesson, pattern=r"^lesson:"),
                 CallbackQueryHandler(restart, pattern=r"^restart$"),
             ],
             PARENT_SECTION: [
