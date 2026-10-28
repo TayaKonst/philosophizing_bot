@@ -11,7 +11,14 @@ from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from telegram import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram import (
+    BotCommand,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    KeyboardButton,
+    ReplyKeyboardMarkup,
+    Update,
+)
 from telegram.ext import (
     Application,
     CallbackQueryHandler,
@@ -173,6 +180,22 @@ def kbd(buttons: list[tuple[str, str]], columns: int = 1) -> InlineKeyboardMarku
     return InlineKeyboardMarkup(rows)
 
 
+# Sits at the bottom of the chat for good, so the way back and the probes
+# are reachable without scrolling up through a long lesson.
+BTN_START = "🦉 Начать разговор"
+BTN_PROBES = "🧭 Что спросить"
+BTN_HELP = "❓ Как это работает"
+
+MAIN_KEYBOARD = ReplyKeyboardMarkup(
+    [
+        [KeyboardButton(BTN_START)],
+        [KeyboardButton(BTN_PROBES), KeyboardButton(BTN_HELP)],
+    ],
+    resize_keyboard=True,
+    is_persistent=True,
+)
+
+
 def with_probes(buttons: list[tuple[str, str]]) -> list[tuple[str, str]]:
     """Append the probes button, so help is one tap away at every step."""
     return buttons + [("🧭 Что спросить", "probes")]
@@ -245,6 +268,13 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     """Greet the user and ask for the age group."""
     remember_user(update)
     ctx.user_data.clear()
+
+    # A reply keyboard rides along with a message, and a message carries
+    # either reply or inline markup — never both. So it gets its own short
+    # message, sent before the greeting so the age buttons stay at the
+    # bottom of the chat where the thumb already is.
+    if update.message is not None:
+        await update.message.reply_text("Кнопки снизу всегда под рукой 👇", reply_markup=MAIN_KEYBOARD)
     text = (
         "🦉 *Философия для детей*\n\n"
         "Этот бот поможет вам провести философский разговор с ребёнком.\n\n"
@@ -614,6 +644,7 @@ def main() -> None:
             CommandHandler("start", start),
             # Lets the buttons in /help and nudge actually open the conversation.
             CallbackQueryHandler(start, pattern=r"^go_start$"),
+            MessageHandler(filters.Regex(f"^{BTN_START}$"), start),
         ],
         states={
             CHOOSE_AGE: [
@@ -649,7 +680,13 @@ def main() -> None:
                 CallbackQueryHandler(restart, pattern=r"^restart$"),
             ],
         },
-        fallbacks=[CommandHandler("cancel", cancel), CommandHandler("start", start)],
+        fallbacks=[
+            CommandHandler("cancel", cancel),
+            CommandHandler("start", start),
+            # Checked while a lesson is running, so the standing button
+            # restarts instead of falling through to the nudge.
+            MessageHandler(filters.Regex(f"^{BTN_START}$"), start),
+        ],
         per_message=False,
     )
 
@@ -658,6 +695,10 @@ def main() -> None:
     # interfere with a lesson in progress.
     app.add_handler(CommandHandler("help", help_command))
     app.add_handler(CommandHandler("probes", show_probes))
+    # Probes and help change no conversation state, so the standing buttons
+    # work mid-lesson and leave the parent exactly where they were.
+    app.add_handler(MessageHandler(filters.Regex(f"^{BTN_PROBES}$"), show_probes))
+    app.add_handler(MessageHandler(filters.Regex(f"^{BTN_HELP}$"), help_command))
     app.add_handler(MessageHandler(filters.ALL, nudge))
     # Before stale_button: these questions need no conversation state, so a
     # probes button from before a restart should still answer.
