@@ -178,6 +178,28 @@ def routes_for(branch: dict, level3_map: dict[str, dict]) -> list[dict]:
     return routes
 
 
+def level3_text(level3_item: dict, say: str | None = None) -> str:
+    """Build the Level 3 prompt.
+
+    Only 'title' is required. A node may carry a question to ask, a reveal
+    after the child answers, a line to read out, or any mix — the open
+    ending has no question at all, only text.
+    """
+    text = ""
+    if say:
+        text += f"Скажите ребёнку:\n\n_«{say}»_\n\n"
+    text += f"🌊 *{level3_item['title']}*"
+    if level3_item.get("question"):
+        text += f"\n\nСпросите:\n\n*«{level3_item['question']}»*"
+    if level3_item.get("follow_up"):
+        text += f"\n\nПодождите. Потом:\n\n*«{level3_item['follow_up']}»*"
+    if level3_item.get("reveal"):
+        text += f"\n\nСкажите ребёнку:\n\n_{level3_item['reveal']}_"
+    if level3_item.get("text"):
+        text += f"\n\nСкажите ребёнку:\n\n_{level3_item['text']}_"
+    return text
+
+
 def next_lesson_for(lesson: dict) -> dict | None:
     """The following lesson in the same age group, in menu order."""
     siblings = lessons_for_age(lesson["age_group"])
@@ -325,17 +347,7 @@ async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     level3_item = level3_map[route["to"]]
     ctx.user_data["level3_id"] = route["to"]
 
-    text = ""
-    if route["say"]:
-        text += f"Скажите ребёнку:\n\n_«{route['say']}»_\n\n"
-    text += f"🌊 *{level3_item['title']}*\n\nСпросите:\n\n*«{level3_item['question']}»*"
-
-    if level3_item.get("follow_up"):
-        text += f"\n\nПодождите. Потом:\n\n*«{level3_item['follow_up']}»*"
-    if level3_item.get("reveal"):
-        text += f"\n\nСкажите ребёнку:\n\n_{level3_item['reveal']}_"
-    if level3_item.get("text"):
-        text += f"\n\nСкажите ребёнку:\n\n_{level3_item['text']}_"
+    text = level3_text(level3_item, route["say"])
 
     buttons = [("Завершить урок 🎯", "closing")]
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
@@ -495,6 +507,27 @@ async def stale_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     await q.answer("Это сообщение устарело. Отправьте /start, чтобы начать заново.", show_alert=True)
 
 
+# ── Errors ───────────────────────────────────────────────────────────
+async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Tell the parent something broke, instead of leaving a silent button.
+
+    A callback was already answered by its handler before most failures, so
+    an alert would not reach anyone — send a fresh message to the chat.
+    """
+    logger.error("Handler failed on %s", update, exc_info=ctx.error)
+    chat = update.effective_chat if isinstance(update, Update) else None
+    if chat is None:
+        return
+    try:
+        await ctx.bot.send_message(
+            chat.id,
+            "Что-то пошло не так 😕\n\nОтправьте /start, чтобы начать заново — "
+            "разговор продолжится с начала урока.",
+        )
+    except Exception:  # never let the error handler raise another error
+        logger.exception("Could not deliver the error notice to chat %s", chat.id)
+
+
 # ── Restart ──────────────────────────────────────────────────────────
 async def restart(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     return await start(update, ctx)
@@ -567,6 +600,7 @@ def main() -> None:
     app.add_handler(CommandHandler("help", help_command))
     app.add_handler(MessageHandler(filters.ALL, nudge))
     app.add_handler(CallbackQueryHandler(stale_button))
+    app.add_error_handler(on_error)
 
     logger.info("Bot started. Polling...")
     app.run_polling(allowed_updates=Update.ALL_TYPES)
