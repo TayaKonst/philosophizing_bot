@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .venv/
+users.json
+users.json.tmp

@@ -6,17 +6,20 @@
 import json
 import logging
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from dotenv import load_dotenv
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram import BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Update
 from telegram.ext import (
     Application,
     CallbackQueryHandler,
     CommandHandler,
     ContextTypes,
     ConversationHandler,
+    MessageHandler,
+    filters,
 )
 
 load_dotenv()
@@ -84,6 +87,56 @@ def load_lessons() -> None:
         logger.info("Loaded lesson: %s (%s)", data["lesson_id"], data["title"])
 
 
+# ── Audience ─────────────────────────────────────────────────────────
+USERS_FILE = Path(__file__).parent / "users.json"
+
+
+def remember_user(update: Update) -> None:
+    """Record who talked to the bot, so they can be reached later.
+
+    Telegram has no API for listing a bot's users: a chat_id is only
+    learnable when the person writes first. Losing this file means losing
+    the audience for good. Failures are logged, never raised — bookkeeping
+    must not cost anyone their lesson.
+    """
+    user, chat = update.effective_user, update.effective_chat
+    if user is None or chat is None:
+        return
+
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        users = json.loads(USERS_FILE.read_text(encoding="utf-8")) if USERS_FILE.exists() else {}
+        record = users.get(str(chat.id)) or {"first_seen": now, "starts": 0}
+        record.update(
+            username=user.username,
+            first_name=user.first_name,
+            last_seen=now,
+            starts=record.get("starts", 0) + 1,
+        )
+        users[str(chat.id)] = record
+        # Write through a temp file: a crash mid-write must not truncate the list.
+        tmp = USERS_FILE.with_name(USERS_FILE.name + ".tmp")
+        tmp.write_text(json.dumps(users, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(USERS_FILE)
+    except (OSError, ValueError) as exc:
+        logger.warning("Could not record chat %s: %s", chat.id, exc)
+
+
+# ── Onboarding ───────────────────────────────────────────────────────
+HOW_IT_WORKS = (
+    "🦉 *Как это работает*\n\n"
+    "Бот не разговаривает с ребёнком — разговариваете вы. Бот даёт вам сценарий "
+    "и подсказывает, куда вести разговор.\n\n"
+    "1️⃣ Вы читаете ребёнку короткую историю вслух.\n"
+    "2️⃣ Задаёте вопрос, который предложит бот.\n"
+    "3️⃣ Отмечаете кнопкой, что ответил ребёнок — и получаете следующий вопрос, "
+    "подобранный под его ответ.\n"
+    "4️⃣ В конце — что вы обсудили, и раздел для родителей: философы, книги, видео.\n\n"
+    "Один разговор занимает 10-20 минут. Правильных ответов здесь нет: "
+    "думает ребёнок, а бот помогает вам не растеряться."
+)
+
+
 # ── Helpers ──────────────────────────────────────────────────────────
 def kbd(buttons: list[tuple[str, str]], columns: int = 1) -> InlineKeyboardMarkup:
     """Build an InlineKeyboardMarkup from (text, callback_data) pairs."""
@@ -102,6 +155,7 @@ def lessons_for_age(age_group: str) -> list[dict]:
 # ── /start ───────────────────────────────────────────────────────────
 async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     """Greet the user and ask for the age group."""
+    remember_user(update)
     ctx.user_data.clear()
     text = (
         "🦉 *Философия для детей*\n\n"
@@ -111,6 +165,7 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     buttons = [
         ("5-8 лет  ·  Первые вопросы", "age:5-8"),
         ("9-12 лет  ·  Глубже", "age:9-12"),
+        ("❓ Как это работает", "how"),
     ]
     if update.message:
         await update.message.reply_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
@@ -350,6 +405,52 @@ async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) ->
     return PARENT_SECTION
 
 
+# ── How it works ─────────────────────────────────────────────────────
+async def show_how_it_works(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
+    """Explain the format before the parent commits to a lesson."""
+    q = update.callback_query
+    await q.answer()
+    buttons = [("⬅️ Назад", "back:start")]
+    await q.edit_message_text(HOW_IT_WORKS, reply_markup=kbd(buttons), parse_mode="Markdown")
+    return CHOOSE_AGE
+
+
+async def help_command(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """/help works anywhere, including in the middle of a lesson."""
+    await update.message.reply_text(
+        HOW_IT_WORKS,
+        reply_markup=kbd([("🦉 Начать разговор", "go_start")]),
+        parse_mode="Markdown",
+    )
+
+
+# ── Nothing reaches the parent as silence ────────────────────────────
+async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Reply to anything the conversation did not claim.
+
+    Without this the bot simply ignores stray text and unknown commands,
+    which reads as broken rather than as "wrong input".
+    """
+    if update.message is None:
+        return
+    await update.message.reply_text(
+        "Я понимаю только кнопки и команды 🙂\n\n"
+        "Нажмите «Начать разговор» или отправьте /start.",
+        reply_markup=kbd([("🦉 Начать разговор", "go_start")]),
+    )
+
+
+async def stale_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Answer a button whose conversation no longer exists.
+
+    Conversation state lives in memory, so every restart orphans the
+    buttons already sitting in people's chats. Unanswered, they spin
+    forever; answered, they explain themselves.
+    """
+    q = update.callback_query
+    await q.answer("Это сообщение устарело. Отправьте /start, чтобы начать заново.", show_alert=True)
+
+
 # ── Restart ──────────────────────────────────────────────────────────
 async def restart(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     return await start(update, ctx)
@@ -362,6 +463,16 @@ async def cancel(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
 
 # ── Main ─────────────────────────────────────────────────────────────
+async def set_commands(app: Application) -> None:
+    """Fill the in-app command menu so /start and /help are discoverable."""
+    await app.bot.set_my_commands(
+        [
+            BotCommand("start", "Начать разговор"),
+            BotCommand("help", "Как это работает"),
+        ]
+    )
+
+
 def main() -> None:
     token = os.getenv("BOT_TOKEN")
     if not token:
@@ -372,12 +483,20 @@ def main() -> None:
         raise RuntimeError(f"No usable lessons found in {LESSONS_DIR} — refusing to start")
     logger.info("Loaded %d lessons", len(LESSONS))
 
-    app = Application.builder().token(token).build()
+    app = Application.builder().token(token).post_init(set_commands).build()
 
     conv = ConversationHandler(
-        entry_points=[CommandHandler("start", start)],
+        entry_points=[
+            CommandHandler("start", start),
+            # Lets the buttons in /help and nudge actually open the conversation.
+            CallbackQueryHandler(start, pattern=r"^go_start$"),
+        ],
         states={
-            CHOOSE_AGE: [CallbackQueryHandler(choose_age, pattern=r"^age:")],
+            CHOOSE_AGE: [
+                CallbackQueryHandler(choose_age, pattern=r"^age:"),
+                CallbackQueryHandler(show_how_it_works, pattern=r"^how$"),
+                CallbackQueryHandler(start, pattern=r"^back:start$"),
+            ],
             CHOOSE_LESSON: [
                 CallbackQueryHandler(choose_lesson, pattern=r"^(lesson:|back:)"),
             ],
@@ -398,6 +517,12 @@ def main() -> None:
     )
 
     app.add_handler(conv)
+    # Checked only after the conversation declines an update, so these never
+    # interfere with a lesson in progress.
+    app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(MessageHandler(filters.ALL, nudge))
+    app.add_handler(CallbackQueryHandler(stale_button))
+
     logger.info("Bot started. Polling...")
     app.run_polling(allowed_updates=Update.ALL_TYPES)
 
