@@ -269,27 +269,30 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     remember_user(update)
     ctx.user_data.clear()
 
-    # A reply keyboard rides along with a message, and a message carries
-    # either reply or inline markup — never both. So it gets its own short
-    # message, sent before the greeting so the age buttons stay at the
-    # bottom of the chat where the thumb already is.
-    if update.message is not None:
-        await update.message.reply_text("Кнопки снизу всегда под рукой 👇", reply_markup=MAIN_KEYBOARD)
-    text = (
+    greeting = (
         "🦉 *Философия для детей*\n\n"
-        "Этот бот поможет вам провести философский разговор с ребёнком.\n\n"
-        "Выберите возрастную группу:"
+        "Этот бот поможет вам провести философский разговор с ребёнком."
     )
+    age_prompt = "Выберите возрастную группу:"
     buttons = [
         ("5-8 лет  ·  Первые вопросы", "age:5-8"),
         ("9-12 лет  ·  Глубже", "age:9-12"),
         ("❓ Как это работает", "how"),
     ]
+
     if update.message:
-        await update.message.reply_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
+        # A message carries either reply or inline markup, never both, so the
+        # greeting installs the standing keyboard and the age prompt follows
+        # with its own buttons. Two messages, both of them saying something.
+        await update.message.reply_text(
+            greeting, reply_markup=MAIN_KEYBOARD, parse_mode="Markdown"
+        )
+        await update.message.reply_text(age_prompt, reply_markup=kbd(buttons))
     elif update.callback_query:
+        # The keyboard is already installed by now; edit in place instead of
+        # piling up another pair of messages.
         await update.callback_query.edit_message_text(
-            text, reply_markup=kbd(buttons), parse_mode="Markdown"
+            f"{greeting}\n\n{age_prompt}", reply_markup=kbd(buttons), parse_mode="Markdown"
         )
     return CHOOSE_AGE
 
