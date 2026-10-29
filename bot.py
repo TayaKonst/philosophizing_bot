@@ -129,6 +129,57 @@ def remember_user(update: Update) -> None:
         logger.warning("Could not record chat %s: %s", chat.id, exc)
 
 
+# ── What the child said ──────────────────────────────────────────────
+NOTES_FILE = Path(__file__).parent / "notes.jsonl"
+
+NOTE_PROMPT = (
+    "✍️ Напишите одним сообщением, что сказал ребёнок.\n\n"
+    "Лучше дословно — дословные ответы и есть самое интересное. "
+    "Имя ребёнка писать не нужно.\n\n"
+    "Эти ответы собираются в коллекцию — из них вырастают новые уроки. "
+    "Свои записи можно посмотреть командой /notes."
+)
+
+
+def append_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -> int:
+    """Append one answer to the corpus. Returns how many this chat has saved.
+
+    Append-only JSON Lines rather than one rewritten JSON: the file only ever
+    grows, and a crash mid-write can cost the last line instead of the lot.
+    """
+    chat = update.effective_chat
+    lesson = ctx.user_data.get("lesson") or {}
+    branch = ctx.user_data.get("current_branch") or {}
+    record = {
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "chat_id": chat.id if chat else None,
+        "lesson_id": lesson.get("lesson_id"),
+        "lesson_title": lesson.get("title"),
+        "age_group": lesson.get("age_group"),
+        "branch": branch.get("label"),
+        "text": text,
+    }
+    with open(NOTES_FILE, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return len(own_notes(chat.id)) if chat else 0
+
+
+def own_notes(chat_id: int) -> list[dict]:
+    """Everything this chat has saved, oldest first."""
+    if not NOTES_FILE.exists():
+        return []
+    notes = []
+    with open(NOTES_FILE, encoding="utf-8") as f:
+        for line in f:
+            try:
+                record = json.loads(line)
+            except ValueError:
+                continue  # a torn line must not hide the rest
+            if record.get("chat_id") == chat_id:
+                notes.append(record)
+    return notes
+
+
 # ── Onboarding ───────────────────────────────────────────────────────
 HOW_IT_WORKS = (
     "🦉 *Как это работает*\n\n"
@@ -461,7 +512,10 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         text += f"*Философы за этой темой:* {names}\n"
         text += "Нажмите «Подробнее», чтобы узнать их идеи, книги и видео.\n"
 
-    buttons = [("📚 Подробнее для родителей", "parent")]
+    buttons = [
+        ("✍️ Записать, что сказал ребёнок", "note"),
+        ("📚 Подробнее для родителей", "parent"),
+    ]
     following = next_lesson_for(lesson)
     if following:
         buttons.append((f"🔔 Следующий урок: {following['title']}", f"lesson:{following['lesson_id']}"))
@@ -552,6 +606,17 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """
     if update.message is None:
         return
+
+    if ctx.user_data.pop("awaiting_note", False):
+        text = (update.message.text or "").strip()
+        if text:
+            total = append_note(update, ctx, text)
+            await update.message.reply_text(
+                f"Записала. Всего у вас сохранено ответов: {total}.\n\n"
+                f"Посмотреть — /notes"
+            )
+            return
+
     await update.message.reply_text(
         "Я понимаю только кнопки и команды 🙂\n\n"
         "Нажмите «Начать разговор» или отправьте /start.",
@@ -584,6 +649,39 @@ async def show_probes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         await q.message.reply_text(PROBES, parse_mode="Markdown")
     elif update.message is not None:
         await update.message.reply_text(PROBES, parse_mode="Markdown")
+
+
+# ── Notes ────────────────────────────────────────────────────────────
+async def ask_for_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Arm the next plain message to be saved rather than nudged."""
+    ctx.user_data["awaiting_note"] = True
+    q = update.callback_query
+    if q is not None:
+        await q.answer()
+        await q.message.reply_text(NOTE_PROMPT)
+    elif update.message is not None:
+        await update.message.reply_text(NOTE_PROMPT)
+
+
+async def show_notes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Let the parent see, and therefore trust, what has been kept."""
+    chat = update.effective_chat
+    notes = own_notes(chat.id) if chat else []
+    if not notes:
+        await update.message.reply_text(
+            "Пока ничего не записано.\n\n"
+            "В конце урока есть кнопка «Записать, что сказал ребёнок» — "
+            "или отправьте /note в любой момент."
+        )
+        return
+
+    lines = [f"✍️ Ваши записи — {len(notes)}\n"]
+    for note in notes[-20:]:
+        where = note.get("lesson_title") or "вне урока"
+        lines.append(f"• {where}\n  {note['text']}\n")
+    if len(notes) > 20:
+        lines.append(f"…показаны последние 20 из {len(notes)}.")
+    await update.message.reply_text("\n".join(lines))
 
 
 # ── Errors ───────────────────────────────────────────────────────────
@@ -626,6 +724,8 @@ async def set_commands(app: Application) -> None:
             BotCommand("start", "Начать разговор"),
             BotCommand("help", "Как это работает"),
             BotCommand("probes", "Что спросить, если разговор ушёл в сторону"),
+            BotCommand("note", "Записать, что сказал ребёнок"),
+            BotCommand("notes", "Мои записи"),
         ]
     )
 
@@ -675,6 +775,7 @@ def main() -> None:
                 CallbackQueryHandler(show_probes, pattern=r"^probes$"),
             ],
             CLOSING: [
+                CallbackQueryHandler(ask_for_note, pattern=r"^note$"),
                 CallbackQueryHandler(show_parent_section, pattern=r"^parent$"),
                 CallbackQueryHandler(choose_lesson, pattern=r"^lesson:"),
                 CallbackQueryHandler(restart, pattern=r"^restart$"),
@@ -698,6 +799,8 @@ def main() -> None:
     # interfere with a lesson in progress.
     app.add_handler(CommandHandler("help", help_command))
     app.add_handler(CommandHandler("probes", show_probes))
+    app.add_handler(CommandHandler("note", ask_for_note))
+    app.add_handler(CommandHandler("notes", show_notes))
     # Probes and help change no conversation state, so the standing buttons
     # work mid-lesson and leave the parent exactly where they were.
     app.add_handler(MessageHandler(filters.Regex(f"^{BTN_PROBES}$"), show_probes))
@@ -706,6 +809,7 @@ def main() -> None:
     # Before stale_button: these questions need no conversation state, so a
     # probes button from before a restart should still answer.
     app.add_handler(CallbackQueryHandler(show_probes, pattern=r"^probes$"))
+    app.add_handler(CallbackQueryHandler(ask_for_note, pattern=r"^note$"))
     app.add_handler(CallbackQueryHandler(stale_button))
     app.add_error_handler(on_error)
 
