@@ -3,6 +3,7 @@
 Ведёт родителей через философские диалоги с детьми.
 """
 
+import html
 import json
 import logging
 import os
@@ -28,6 +29,7 @@ from telegram.ext import (
     ConversationHandler,
     ChatMemberHandler,
     MessageHandler,
+    PicklePersistence,
     filters,
 )
 
@@ -222,6 +224,28 @@ def record_completion(update: Update, lesson: dict) -> None:
     except OSError as exc:
         logger.warning("Could not record completion: %s", exc)
 
+    # Also kept per family, so the menu can show what is already behind them.
+    lesson_id = lesson.get("lesson_id")
+    if not chat or not lesson_id:
+        return
+    try:
+        users = load_users()
+        record = users.get(str(chat.id))
+        if record is None:
+            return
+        done = record.setdefault("completed", [])
+        if lesson_id not in done:
+            done.append(lesson_id)
+            save_users(users)
+    except (OSError, ValueError) as exc:
+        logger.warning("Could not mark %s complete for %s: %s", lesson_id, chat.id, exc)
+
+
+def completed_lessons(chat_id: int) -> set[str]:
+    """Which lessons this family has already finished."""
+    record = load_users().get(str(chat_id)) or {}
+    return set(record.get("completed", []))
+
 
 def read_lines(path: Path) -> list[dict]:
     """Every intact record in an append-only file."""
@@ -241,9 +265,9 @@ def read_lines(path: Path) -> list[dict]:
 SIGNUPS_FILE = Path(__file__).parent / "signups.jsonl"
 
 SIGNUP_PROMPT = (
-    "🎓 *Занятия с автором бота*\n\n"
+    "🎓 <b>Занятия с автором бота</b>\n\n"
     "Это живые занятия онлайн: небольшая группа, раз в неделю, ведёт автор бота.\n\n"
-    "Напишите одним сообщением *город или часовой пояс* и *возраст ребёнка*. "
+    "Напишите одним сообщением <b>город или часовой пояс</b> и <b>возраст ребёнка</b>. "
     "Например: «Бали, 9 лет».\n\n"
     "Это ещё не запись и не оплата. Пока собираются заявки, чтобы понять, "
     "в каких часовых поясах живут семьи и какое время подойдёт всем. "
@@ -316,7 +340,7 @@ async def track_membership(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> No
 
 # ── Onboarding ───────────────────────────────────────────────────────
 HOW_IT_WORKS = (
-    "🦉 *Как это работает*\n\n"
+    "🦉 <b>Как это работает</b>\n\n"
     "Бот не разговаривает с ребёнком — разговариваете вы. Бот даёт вам сценарий "
     "и подсказывает, куда вести разговор.\n\n"
     "1️⃣ Вы читаете ребёнку короткую историю вслух.\n"
@@ -330,24 +354,24 @@ HOW_IT_WORKS = (
 
 
 PROBES = (
-    "🧭 *Что спросить, если разговор ушёл в сторону*\n\n"
+    "🧭 <b>Что спросить, если разговор ушёл в сторону</b>\n\n"
     "Эти вопросы работают в любой момент и с любым ответом ребёнка — "
     "в том числе с тем, которого нет в списке кнопок.\n\n"
-    "*Чтобы понять, что он имел в виду:*\n"
+    "<b>Чтобы понять, что он имел в виду:</b>\n"
     "«Что ты имел в виду, когда сказал…?»\n"
     "«Можешь сказать это как-нибудь по-другому?»\n\n"
-    "*Чтобы он сам поискал основание:*\n"
+    "<b>Чтобы он сам поискал основание:</b>\n"
     "«А почему ты так думаешь?»\n"
     "«Как ты к этому пришёл?»\n\n"
-    "*Чтобы проверить мысль на прочность:*\n"
+    "<b>Чтобы проверить мысль на прочность:</b>\n"
     "«А это всегда так? Придумай случай, когда не так»\n"
     "«А если наоборот — что тогда?»\n\n"
-    "*Чтобы стало конкретнее:*\n"
+    "<b>Чтобы стало конкретнее:</b>\n"
     "«Можешь привести пример?»\n"
     "«А с тобой такое было?»\n\n"
-    "*Чтобы связать с уже сказанным:*\n"
+    "<b>Чтобы связать с уже сказанным:</b>\n"
     "«А как это связано с тем, что ты говорил раньше?»\n\n"
-    "*И три вещи, которых лучше не делать:*\n"
+    "<b>И три вещи, которых лучше не делать:</b>\n"
     "— не подсказывать правильный ответ, даже когда очень хочется;\n"
     "— не соглашаться со всем подряд: «интересно, а почему?» работает лучше, чем «молодец»;\n"
     "— не бояться пауз. Ребёнку нужно время подумать, и тишина — это тоже работа."
@@ -379,6 +403,17 @@ MAIN_KEYBOARD = ReplyKeyboardMarkup(
     resize_keyboard=True,
     is_persistent=True,
 )
+
+
+def e(value: object) -> str:
+    """Escape lesson text for HTML.
+
+    Formatting lives in the code, content lives in the lessons, and this is
+    the line between them. Telegram's HTML mode only reserves three
+    characters, which Russian prose never contains — unlike Markdown, where
+    a single asterisk in a story silently killed the whole message.
+    """
+    return html.escape(str(value), quote=True)
 
 
 def with_probes(buttons: list[tuple[str, str]]) -> list[tuple[str, str]]:
@@ -425,16 +460,16 @@ def level3_text(level3_item: dict, say: str | None = None) -> str:
     """
     text = ""
     if say:
-        text += f"Скажите ребёнку:\n\n_«{say}»_\n\n"
-    text += f"🌊 *{level3_item['title']}*"
+        text += f"Скажите ребёнку:\n\n<i>«{e(say)}»</i>\n\n"
+    text += f"🌊 <b>{e(level3_item['title'])}</b>"
     if level3_item.get("question"):
-        text += f"\n\nСпросите:\n\n*«{level3_item['question']}»*"
+        text += f"\n\nСпросите:\n\n<b>«{e(level3_item['question'])}»</b>"
     if level3_item.get("follow_up"):
-        text += f"\n\nПодождите. Потом:\n\n*«{level3_item['follow_up']}»*"
+        text += f"\n\nПодождите. Потом:\n\n<b>«{e(level3_item['follow_up'])}»</b>"
     if level3_item.get("reveal"):
-        text += f"\n\nСкажите ребёнку:\n\n_{level3_item['reveal']}_"
+        text += f"\n\nСкажите ребёнку:\n\n<i>{e(level3_item['reveal'])}</i>"
     if level3_item.get("text"):
-        text += f"\n\nСкажите ребёнку:\n\n_{level3_item['text']}_"
+        text += f"\n\nСкажите ребёнку:\n\n<i>{e(level3_item['text'])}</i>"
     return text
 
 
@@ -455,7 +490,7 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     ctx.user_data.clear()
 
     greeting = (
-        "🦉 *Философия для детей*\n\n"
+        "🦉 <b>Философия для детей</b>\n\n"
         "Этот бот поможет вам провести философский разговор с ребёнком."
     )
     age_prompt = "Выберите возрастную группу:"
@@ -470,14 +505,14 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         # greeting installs the standing keyboard and the age prompt follows
         # with its own buttons. Two messages, both of them saying something.
         await update.message.reply_text(
-            greeting, reply_markup=MAIN_KEYBOARD, parse_mode="Markdown"
+            greeting, reply_markup=MAIN_KEYBOARD, parse_mode="HTML"
         )
         await update.message.reply_text(age_prompt, reply_markup=kbd(buttons))
     elif update.callback_query:
         # The keyboard is already installed by now; edit in place instead of
         # piling up another pair of messages.
         await update.callback_query.edit_message_text(
-            f"{greeting}\n\n{age_prompt}", reply_markup=kbd(buttons), parse_mode="Markdown"
+            f"{greeting}\n\n{age_prompt}", reply_markup=kbd(buttons), parse_mode="HTML"
         )
     return CHOOSE_AGE
 
@@ -494,11 +529,21 @@ async def choose_age(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         await q.edit_message_text("Уроки для этой группы пока готовятся 🚧")
         return ConversationHandler.END
 
+    chat = update.effective_chat
+    done = completed_lessons(chat.id) if chat else set()
+    finished = sum(1 for l in available if l["lesson_id"] in done)
+
     group_name = "Первые вопросы" if age == "5-8" else "Глубже"
-    text = f"📚 *{group_name}* ({age} лет)\n\nВыберите урок:"
-    buttons = [(f"🔹 {l['title']}", f"lesson:{l['lesson_id']}") for l in available]
+    text = f"📚 <b>{e(group_name)}</b> ({e(age)} лет)\n\n"
+    if finished:
+        text += f"Пройдено: {finished} из {len(available)}\n\n"
+    text += "Выберите урок:"
+    buttons = [
+        (("✅ " if l["lesson_id"] in done else "🔹 ") + l["title"], f"lesson:{l['lesson_id']}")
+        for l in available
+    ]
     buttons.append(("⬅️ Назад", "back:start"))
-    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
+    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
     return CHOOSE_LESSON
 
 
@@ -518,16 +563,16 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     # Intro
     duration = lesson.get("duration_minutes", "10-15")
     intro = (
-        f"🦉 *{lesson['title']}*\n"
-        f"Тема: {lesson['theme']}  ·  {duration} минут\n\n"
-        f"{lesson['intro_text']}"
+        f"🦉 <b>{e(lesson['title'])}</b>\n"
+        f"Тема: {e(lesson['theme'])}  ·  {e(duration)} минут\n\n"
+        f"{e(lesson['intro_text'])}"
     )
-    await q.edit_message_text(intro, parse_mode="Markdown")
+    await q.edit_message_text(intro, parse_mode="HTML")
 
     # Story + button to proceed
-    story_text = f"📖 *Прочитайте ребёнку вслух:*\n\n{lesson['story']}"
+    story_text = f"📖 <b>Прочитайте ребёнку вслух:</b>\n\n{e(lesson['story'])}"
     buttons = with_probes([("Готово, прочитали! ✅", "story_read")])
-    await q.message.reply_text(story_text, reply_markup=kbd(buttons), parse_mode="Markdown")
+    await q.message.reply_text(story_text, reply_markup=kbd(buttons), parse_mode="HTML")
     return SHOW_STORY
 
 
@@ -537,9 +582,9 @@ async def story_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     await q.answer()
     lesson = ctx.user_data["lesson"]
 
-    text = f"❓ Спросите ребёнка:\n\n*«{lesson['main_question']}»*\n\nВыберите, что ответил ребёнок:"
+    text = f"❓ Спросите ребёнка:\n\n<b>«{e(lesson['main_question'])}»</b>\n\nВыберите, что ответил ребёнок:"
     buttons = with_probes([(b["label"], f"branch:{b['id']}") for b in lesson["branches"]])
-    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
+    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
     return LEVEL1
 
 
@@ -560,12 +605,12 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     # Build follow-up text
     text = ""
     if branch.get("reaction"):
-        text += f"{branch['reaction']}\n\n"
+        text += f"{e(branch['reaction'])}\n\n"
     if branch.get("parent_hint"):
-        text += f"_{branch['parent_hint']}_\n\n"
-    text += f"🌿 Спросите дальше:\n\n*«{branch['follow_up_1']}»*"
+        text += f"<i>{e(branch['parent_hint'])}</i>\n\n"
+    text += f"🌿 Спросите дальше:\n\n<b>«{e(branch['follow_up_1'])}»</b>"
     if branch.get("follow_up_2"):
-        text += f"\n\nПодождите ответа. Потом:\n\n*«{branch['follow_up_2']}»*"
+        text += f"\n\nПодождите ответа. Потом:\n\n<b>«{e(branch['follow_up_2'])}»</b>"
 
     # Buttons are labelled with what the child might have said, so the parent
     # recognises the answer instead of guessing which topic fits it.
@@ -574,7 +619,7 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     buttons = with_probes([(f"➡️ {r['label']}", f"l3:{i}") for i, r in enumerate(routes)])
 
     text += "\n\nЧто ответил ребёнок?"
-    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
+    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
     return LEVEL2
 
 
@@ -598,7 +643,7 @@ async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     text = level3_text(level3_item, route["say"])
 
     buttons = with_probes([("Завершить урок 🎯", "closing")])
-    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
+    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
     return LEVEL3
 
 
@@ -610,10 +655,10 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     record_completion(update, lesson)
     closing = lesson["closing"]
 
-    text = f"🎯 *{closing.get('celebration', 'Отлично!')}*\n\n"
+    text = f"🎯 <b>{e(closing.get('celebration', 'Отлично!'))}</b>\n\n"
 
     # ── Summary: what we discussed today ──
-    text += f"*Сегодня мы обсуждали:* {lesson['theme']}\n\n"
+    text += f"<b>Сегодня мы обсуждали:</b> {e(lesson['theme'])}\n\n"
 
     # For 9-12 lessons with philosopher conclusions — show the matching one
     phil_conclusions = lesson.get("philosopher_conclusions")
@@ -623,28 +668,28 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         conclusion_key = conclusion_keys[0] if conclusion_keys else "open"
         conclusion = phil_conclusions.get(conclusion_key, phil_conclusions.get("open", {}))
         if conclusion and conclusion.get("text"):
-            text += f"*Скажите ребёнку:*\n_{conclusion['text']}_\n\n"
+            text += f"<b>Скажите ребёнку:</b>\n<i>{e(conclusion['text'])}</i>\n\n"
         common = phil_conclusions.get("common_ending")
         if common:
-            text += f"_{common}_\n\n"
+            text += f"<i>{e(common)}</i>\n\n"
 
     takeaways = closing.get("takeaways", [])
     if takeaways:
-        text += "*Что мы узнали:*\n"
+        text += "<b>Что мы узнали:</b>\n"
         for t in takeaways:
-            text += f"💡 {t}\n"
+            text += f"💡 {e(t)}\n"
         text += "\n"
 
     thought = closing.get("thought_prompt") or closing.get("dinner_question")
     if thought:
-        text += f"💬 *Вопрос на потом:*\n_{thought}_\n\n"
+        text += f"💬 <b>Вопрос на потом:</b>\n<i>{e(thought)}</i>\n\n"
 
     # ── Brief philosopher summary for parents ──
     parent = lesson.get("parent_section", {})
     philosophers = parent.get("philosophers", [])
     if philosophers:
-        names = ", ".join(p["name"] for p in philosophers[:4])
-        text += f"*Философы за этой темой:* {names}\n"
+        names = ", ".join(e(p["name"]) for p in philosophers[:4])
+        text += f"<b>Философы за этой темой:</b> {names}\n"
         text += "Нажмите «Подробнее», чтобы узнать их идеи, книги и видео.\n"
 
     buttons = [("✍️ Записать, что сказал ребёнок", "note")]
@@ -657,60 +702,78 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         buttons.append((f"🔔 Следующий урок: {following['title']}", f"lesson:{following['lesson_id']}"))
     buttons.append(("🏠 Главное меню", "restart"))
 
-    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="Markdown")
+    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
     return CLOSING
 
 
 # ── Parent section ───────────────────────────────────────────────────
+def chunk_blocks(blocks: list[str], limit: int = 3500) -> list[str]:
+    """Join blocks into messages, never splitting inside one.
+
+    The parent section is the only screen that outgrows a single message.
+    Cutting at a flat character count could land inside a tag and make
+    Telegram reject the whole thing, so the seam goes between paragraphs.
+    """
+    chunks: list[str] = []
+    current = ""
+    for block in blocks:
+        candidate = f"{current}\n\n{block}" if current else block
+        if current and len(candidate) > limit:
+            chunks.append(current)
+            current = block
+        else:
+            current = candidate
+    if current:
+        chunks.append(current)
+    return chunks
+
+
 async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
     lesson = ctx.user_data["lesson"]
     parent = lesson.get("parent_section", {})
 
-    # Philosophers
-    text = "📚 *Подробнее для родителей*\n\n"
-    text += "*Философы за этим уроком:*\n\n"
-    for p in parent.get("philosophers", []):
-        text += f"*{p['name']}* ({p['years']})\n{p['idea']}\n\n"
+    blocks = ["📚 <b>Подробнее для родителей</b>"]
 
-    # Modern applications (if any)
+    philosophers = parent.get("philosophers", [])
+    if philosophers:
+        blocks.append("<b>Философы за этим уроком</b>")
+        blocks += [
+            f"<b>{e(p['name'])}</b> ({e(p['years'])})\n{e(p['idea'])}"
+            for p in philosophers
+        ]
+
     apps = parent.get("modern_applications", [])
     if apps:
-        text += "*Современные применения:*\n"
-        for a in apps:
-            text += f"• {a}\n"
-        text += "\n"
+        blocks.append("<b>Современные применения</b>\n" + "\n".join(f"• {e(a)}" for a in apps))
 
-    # Books
     books = parent.get("books", [])
     if books:
-        text += "*Что почитать:*\n"
-        for b in books:
-            text += f"📖 {b}\n"
-        text += "\n"
+        blocks.append("<b>Что почитать</b>\n" + "\n".join(f"📖 {e(b)}" for b in books))
 
-    # Videos
     videos = parent.get("videos", [])
     if videos:
-        text += "*🎥 Видео:*\n"
+        lines = []
         for v in videos:
-            audience = f" ({v['audience']})" if v.get("audience") else ""
-            text += f"• [{v['title']}]({v['url']}){audience}\n"
+            audience = f" ({e(v['audience'])})" if v.get("audience") else ""
+            lines.append(f'• <a href="{e(v["url"])}">{e(v["title"])}</a>{audience}')
+        blocks.append("🎥 <b>Видео</b>\n" + "\n".join(lines))
 
     buttons = [("🏠 Главное меню", "restart")]
+    chunks = chunk_blocks(blocks)
 
-    # Telegram has 4096 char limit — split if needed
-    if len(text) > 4000:
-        # Send first part without buttons
-        await q.edit_message_text(text[:4000], parse_mode="Markdown", disable_web_page_preview=True)
-        await q.message.reply_text(
-            text[4000:], reply_markup=kbd(buttons), parse_mode="Markdown", disable_web_page_preview=True
-        )
-    else:
-        await q.edit_message_text(
-            text, reply_markup=kbd(buttons), parse_mode="Markdown", disable_web_page_preview=True
-        )
+    for i, chunk in enumerate(chunks):
+        last = i == len(chunks) - 1
+        markup = kbd(buttons) if last else None
+        if i == 0:
+            await q.edit_message_text(
+                chunk, reply_markup=markup, parse_mode="HTML", disable_web_page_preview=True
+            )
+        else:
+            await q.message.reply_text(
+                chunk, reply_markup=markup, parse_mode="HTML", disable_web_page_preview=True
+            )
     return PARENT_SECTION
 
 
@@ -720,7 +783,7 @@ async def show_how_it_works(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> i
     q = update.callback_query
     await q.answer()
     buttons = [("⬅️ Назад", "back:start")]
-    await q.edit_message_text(HOW_IT_WORKS, reply_markup=kbd(buttons), parse_mode="Markdown")
+    await q.edit_message_text(HOW_IT_WORKS, reply_markup=kbd(buttons), parse_mode="HTML")
     return CHOOSE_AGE
 
 
@@ -729,7 +792,7 @@ async def help_command(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text(
         HOW_IT_WORKS,
         reply_markup=kbd([("🦉 Начать разговор", "go_start")]),
-        parse_mode="Markdown",
+        parse_mode="HTML",
     )
 
 
@@ -789,9 +852,9 @@ async def show_probes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     q = update.callback_query
     if q is not None:
         await q.answer()
-        await q.message.reply_text(PROBES, parse_mode="Markdown")
+        await q.message.reply_text(PROBES, parse_mode="HTML")
     elif update.message is not None:
-        await update.message.reply_text(PROBES, parse_mode="Markdown")
+        await update.message.reply_text(PROBES, parse_mode="HTML")
 
 
 # ── Notes ────────────────────────────────────────────────────────────
@@ -812,9 +875,9 @@ async def ask_for_signup(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None
     q = update.callback_query
     if q is not None:
         await q.answer()
-        await q.message.reply_text(SIGNUP_PROMPT, parse_mode="Markdown")
+        await q.message.reply_text(SIGNUP_PROMPT, parse_mode="HTML")
     elif update.message is not None:
-        await update.message.reply_text(SIGNUP_PROMPT, parse_mode="Markdown")
+        await update.message.reply_text(SIGNUP_PROMPT, parse_mode="HTML")
 
 
 async def show_notes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
@@ -897,7 +960,8 @@ async def admin_report(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     if len(ordered) > 20:
         lines.append(f"  …показаны последние 20 из {len(ordered)}")
 
-    # Plain text on purpose: a username with an underscore would break Markdown.
+    # Plain text on purpose: usernames and whatever parents typed go straight
+    # in, and none of it is worth escaping for the sake of bold headings.
     await update.message.reply_text("\n".join(lines))
 
 
@@ -958,7 +1022,16 @@ def main() -> None:
         raise RuntimeError(f"No usable lessons found in {LESSONS_DIR} — refusing to start")
     logger.info("Loaded %d lessons", len(LESSONS))
 
-    app = Application.builder().token(token).post_init(set_commands).build()
+    # Conversation state lived only in memory, so every restart orphaned the
+    # buttons in people's chats mid-lesson. This keeps the place they were at.
+    persistence = PicklePersistence(filepath=Path(__file__).parent / "conversations.pickle")
+    app = (
+        Application.builder()
+        .token(token)
+        .persistence(persistence)
+        .post_init(set_commands)
+        .build()
+    )
 
     conv = ConversationHandler(
         entry_points=[
@@ -1003,6 +1076,8 @@ def main() -> None:
                 CallbackQueryHandler(restart, pattern=r"^restart$"),
             ],
         },
+        name="lesson",
+        persistent=True,
         fallbacks=[
             CommandHandler("cancel", cancel),
             CommandHandler("start", start),

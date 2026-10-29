@@ -34,11 +34,6 @@ REQUIRED_FIELDS = (
     "closing",
 )
 
-# Legacy "Markdown" parse mode reads these as entity markers, so a stray one
-# in lesson text makes Telegram reject the whole message — the parent sees
-# nothing at all. Keep them out of anything that reaches a message.
-MARKDOWN_CHARS = "*_`[]"
-
 # Keys whose values never reach a message, so their content is unconstrained.
 NOT_RENDERED = {
     "lesson_id",
@@ -84,21 +79,10 @@ class Report:
 
 
 # ── Text checks ──────────────────────────────────────────────────────
-def check_strings(node: Any, path: str, rep: Report) -> None:
-    """Walk the lesson and flag Markdown-hostile characters in rendered text."""
-    if isinstance(node, dict):
-        for key, value in node.items():
-            if key in NOT_RENDERED:
-                continue
-            check_strings(value, f"{path}.{key}" if path else key, rep)
-    elif isinstance(node, list):
-        for i, value in enumerate(node):
-            check_strings(value, f"{path}[{i}]", rep)
-    elif isinstance(node, str):
-        found = sorted({c for c in node if c in MARKDOWN_CHARS})
-        if found:
-            rep.error(f"{path}: Markdown character(s) {' '.join(found)} in text — "
-                      f"Telegram will reject the message")
+# There used to be a scan for Markdown characters here. bot.py now sends
+# HTML and escapes every value it takes from a lesson, so no character in
+# lesson text can break a message any more, and flagging asterisks would
+# only reject legitimate prose.
 
 
 def check_lengths(lesson: dict, rep: Report) -> None:
@@ -226,8 +210,6 @@ def check_structure(lesson: dict, rep: Report) -> None:
             if field not in v:
                 rep.error(f"parent_section.videos[{i}]: missing {field!r}")
         url = v.get("url", "")
-        if ")" in url:
-            rep.error(f"parent_section.videos[{i}]: ')' in url breaks the Markdown link")
         # A search-results page is a placeholder. A parent can work with one;
         # handing one to a child is handing them nothing.
         if SEARCH_URL in url and v.get("audience") == "ребёнок":
@@ -278,7 +260,6 @@ def main() -> int:
             seen_ids[lesson_id] = path.name
 
         check_structure(lesson, rep)
-        check_strings(lesson, "", rep)
         check_lengths(lesson, rep)
 
     for rep in reports:
