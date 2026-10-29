@@ -168,8 +168,8 @@ def append_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -> in
     grows, and a crash mid-write can cost the last line instead of the lot.
     """
     chat = update.effective_chat
-    lesson = ctx.user_data.get("lesson") or {}
-    branch = ctx.user_data.get("current_branch") or {}
+    lesson = current_lesson(ctx) or {}
+    branch = current_branch(ctx, lesson) or {}
     record = {
         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "chat_id": chat.id if chat else None,
@@ -282,7 +282,7 @@ def append_signup(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -> 
     write back. The parent asked to be contacted by tapping the button.
     """
     user, chat = update.effective_user, update.effective_chat
-    lesson = ctx.user_data.get("lesson") or {}
+    lesson = current_lesson(ctx) or {}
     record = {
         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "chat_id": chat.id if chat else None,
@@ -425,6 +425,32 @@ def lessons_for_age(age_group: str) -> list[dict]:
     return [l for l in LESSONS.values() if l["age_group"] == age_group]
 
 
+def current_lesson(ctx: ContextTypes.DEFAULT_TYPE) -> dict | None:
+    """The lesson this family is in the middle of.
+
+    Only the id is persisted. Keeping the whole lesson froze a copy of it
+    per family: an edited lesson would never reach anyone already inside it,
+    and every active family cost twelve kilobytes instead of a few dozen
+    bytes. Conversations saved before this change are still understood.
+    """
+    lesson = LESSONS.get(ctx.user_data.get("lesson_id") or "")
+    if lesson is not None:
+        return lesson
+    stale = ctx.user_data.get("lesson")
+    if isinstance(stale, dict):
+        return LESSONS.get(stale.get("lesson_id") or "") or stale
+    return None
+
+
+def current_branch(ctx: ContextTypes.DEFAULT_TYPE, lesson: dict) -> dict | None:
+    """The branch the child's answer put them on."""
+    branch_id = ctx.user_data.get("branch_id")
+    if branch_id:
+        return next((b for b in lesson.get("branches", []) if b["id"] == branch_id), None)
+    stale = ctx.user_data.get("current_branch")
+    return stale if isinstance(stale, dict) else None
+
+
 def routes_for(branch: dict, level3_map: dict[str, dict]) -> list[dict]:
     """Normalise a branch's leads_to into [{label, to, say}].
 
@@ -557,7 +583,8 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
     lesson_id = q.data.split(":")[1]
     lesson = LESSONS[lesson_id]
-    ctx.user_data["lesson"] = lesson
+    ctx.user_data["lesson_id"] = lesson_id
+    ctx.user_data.pop("branch_id", None)
     ctx.user_data["branch_path"] = []  # track which branches child took
 
     # Intro
@@ -580,7 +607,9 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 async def story_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
-    lesson = ctx.user_data["lesson"]
+    lesson = current_lesson(ctx)
+    if lesson is None:
+        return await start(update, ctx)
 
     text = f"❓ Спросите ребёнка:\n\n<b>«{e(lesson['main_question'])}»</b>\n\nВыберите, что ответил ребёнок:"
     buttons = with_probes([(b["label"], f"branch:{b['id']}") for b in lesson["branches"]])
@@ -592,15 +621,17 @@ async def story_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
-    lesson = ctx.user_data["lesson"]
+    lesson = current_lesson(ctx)
+    if lesson is None:
+        return await start(update, ctx)
     branch_id = q.data.split(":")[1]
 
     branch = next((b for b in lesson["branches"] if b["id"] == branch_id), None)
     if branch is None:  # stale button from a previous version of the lesson
         logger.warning("Unknown branch %r in lesson %r", branch_id, lesson["lesson_id"])
         return await start(update, ctx)
-    ctx.user_data["current_branch"] = branch
-    ctx.user_data["branch_path"].append(branch_id)
+    ctx.user_data["branch_id"] = branch_id
+    ctx.user_data.setdefault("branch_path", []).append(branch_id)
 
     # Build follow-up text
     text = ""
@@ -627,9 +658,11 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
-    lesson = ctx.user_data["lesson"]
+    lesson = current_lesson(ctx)
+    if lesson is None:
+        return await start(update, ctx)
     level3_map = {item["id"]: item for item in lesson["level3"]}
-    routes = routes_for(ctx.user_data.get("current_branch", {}), level3_map)
+    routes = routes_for(current_branch(ctx, lesson) or {}, level3_map)
 
     try:
         route = routes[int(q.data.split(":")[1])]
@@ -651,7 +684,9 @@ async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
-    lesson = ctx.user_data["lesson"]
+    lesson = current_lesson(ctx)
+    if lesson is None:
+        return await start(update, ctx)
     record_completion(update, lesson)
     closing = lesson["closing"]
 
@@ -663,7 +698,7 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     # For 9-12 lessons with philosopher conclusions — show the matching one
     phil_conclusions = lesson.get("philosopher_conclusions")
     if phil_conclusions:
-        branch = ctx.user_data.get("current_branch", {})
+        branch = current_branch(ctx, lesson) or {}
         conclusion_keys = branch.get("child_conclusion_maps_to", ["open"])
         conclusion_key = conclusion_keys[0] if conclusion_keys else "open"
         conclusion = phil_conclusions.get(conclusion_key, phil_conclusions.get("open", {}))
@@ -731,7 +766,9 @@ def chunk_blocks(blocks: list[str], limit: int = 3500) -> list[str]:
 async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
-    lesson = ctx.user_data["lesson"]
+    lesson = current_lesson(ctx)
+    if lesson is None:
+        return await start(update, ctx)
     parent = lesson.get("parent_section", {})
 
     blocks = ["📚 <b>Подробнее для родителей</b>"]
