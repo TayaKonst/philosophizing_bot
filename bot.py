@@ -180,6 +180,55 @@ def own_notes(chat_id: int) -> list[dict]:
     return notes
 
 
+# ── Interest in a live group ─────────────────────────────────────────
+SIGNUPS_FILE = Path(__file__).parent / "signups.jsonl"
+
+SIGNUP_PROMPT = (
+    "🎓 *Занятия с автором бота*\n\n"
+    "Это живые занятия онлайн: небольшая группа, раз в неделю, ведёт автор бота.\n\n"
+    "Напишите одним сообщением *город или часовой пояс* и *возраст ребёнка*. "
+    "Например: «Бали, 9 лет».\n\n"
+    "Это ещё не запись и не оплата. Пока собираются заявки, чтобы понять, "
+    "в каких часовых поясах живут семьи и какое время подойдёт всем. "
+    "Когда группа соберётся, вам напишут лично."
+)
+
+
+def append_signup(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -> None:
+    """Record interest in a live group.
+
+    Unlike a note, this keeps the username: the whole point is being able to
+    write back. The parent asked to be contacted by tapping the button.
+    """
+    user, chat = update.effective_user, update.effective_chat
+    lesson = ctx.user_data.get("lesson") or {}
+    record = {
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "chat_id": chat.id if chat else None,
+        "username": user.username if user else None,
+        "first_name": user.first_name if user else None,
+        "answer": text,
+        "after_lesson": lesson.get("title"),
+        "age_group": lesson.get("age_group"),
+    }
+    with open(SIGNUPS_FILE, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+def has_signed_up(chat_id: int) -> bool:
+    """So the button stops showing to someone who already asked."""
+    if not SIGNUPS_FILE.exists():
+        return False
+    with open(SIGNUPS_FILE, encoding="utf-8") as f:
+        for line in f:
+            try:
+                if json.loads(line).get("chat_id") == chat_id:
+                    return True
+            except ValueError:
+                continue
+    return False
+
+
 # ── Onboarding ───────────────────────────────────────────────────────
 HOW_IT_WORKS = (
     "🦉 *Как это работает*\n\n"
@@ -512,10 +561,11 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         text += f"*Философы за этой темой:* {names}\n"
         text += "Нажмите «Подробнее», чтобы узнать их идеи, книги и видео.\n"
 
-    buttons = [
-        ("✍️ Записать, что сказал ребёнок", "note"),
-        ("📚 Подробнее для родителей", "parent"),
-    ]
+    buttons = [("✍️ Записать, что сказал ребёнок", "note")]
+    chat = update.effective_chat
+    if chat and not has_signed_up(chat.id):
+        buttons.append(("🎓 Хочу записать ребёнка в группу", "signup"))
+    buttons.append(("📚 Подробнее для родителей", "parent"))
     following = next_lesson_for(lesson)
     if following:
         buttons.append((f"🔔 Следующий урок: {following['title']}", f"lesson:{following['lesson_id']}"))
@@ -607,15 +657,22 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     if update.message is None:
         return
 
-    if ctx.user_data.pop("awaiting_note", False):
-        text = (update.message.text or "").strip()
-        if text:
+    awaiting = ctx.user_data.pop("awaiting", None)
+    text = (update.message.text or "").strip()
+    if awaiting and text:
+        if awaiting == "note":
             total = append_note(update, ctx, text)
             await update.message.reply_text(
                 f"Записала. Всего у вас сохранено ответов: {total}.\n\n"
                 f"Посмотреть — /notes"
             )
-            return
+        elif awaiting == "signup":
+            append_signup(update, ctx, text)
+            await update.message.reply_text(
+                f"Спасибо, заявка сохранена: «{text}»\n\n"
+                f"Вам напишут лично, когда соберётся группа под ваше время."
+            )
+        return
 
     await update.message.reply_text(
         "Я понимаю только кнопки и команды 🙂\n\n"
@@ -654,13 +711,24 @@ async def show_probes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
 # ── Notes ────────────────────────────────────────────────────────────
 async def ask_for_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """Arm the next plain message to be saved rather than nudged."""
-    ctx.user_data["awaiting_note"] = True
+    ctx.user_data["awaiting"] = "note"
     q = update.callback_query
     if q is not None:
         await q.answer()
         await q.message.reply_text(NOTE_PROMPT)
     elif update.message is not None:
         await update.message.reply_text(NOTE_PROMPT)
+
+
+async def ask_for_signup(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Collect where the family lives before promising them a schedule."""
+    ctx.user_data["awaiting"] = "signup"
+    q = update.callback_query
+    if q is not None:
+        await q.answer()
+        await q.message.reply_text(SIGNUP_PROMPT, parse_mode="Markdown")
+    elif update.message is not None:
+        await update.message.reply_text(SIGNUP_PROMPT, parse_mode="Markdown")
 
 
 async def show_notes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
@@ -726,6 +794,7 @@ async def set_commands(app: Application) -> None:
             BotCommand("probes", "Что спросить, если разговор ушёл в сторону"),
             BotCommand("note", "Записать, что сказал ребёнок"),
             BotCommand("notes", "Мои записи"),
+            BotCommand("group", "Занятия с автором бота"),
         ]
     )
 
@@ -776,6 +845,7 @@ def main() -> None:
             ],
             CLOSING: [
                 CallbackQueryHandler(ask_for_note, pattern=r"^note$"),
+                CallbackQueryHandler(ask_for_signup, pattern=r"^signup$"),
                 CallbackQueryHandler(show_parent_section, pattern=r"^parent$"),
                 CallbackQueryHandler(choose_lesson, pattern=r"^lesson:"),
                 CallbackQueryHandler(restart, pattern=r"^restart$"),
@@ -801,6 +871,7 @@ def main() -> None:
     app.add_handler(CommandHandler("probes", show_probes))
     app.add_handler(CommandHandler("note", ask_for_note))
     app.add_handler(CommandHandler("notes", show_notes))
+    app.add_handler(CommandHandler("group", ask_for_signup))
     # Probes and help change no conversation state, so the standing buttons
     # work mid-lesson and leave the parent exactly where they were.
     app.add_handler(MessageHandler(filters.Regex(f"^{BTN_PROBES}$"), show_probes))
@@ -810,6 +881,7 @@ def main() -> None:
     # probes button from before a restart should still answer.
     app.add_handler(CallbackQueryHandler(show_probes, pattern=r"^probes$"))
     app.add_handler(CallbackQueryHandler(ask_for_note, pattern=r"^note$"))
+    app.add_handler(CallbackQueryHandler(ask_for_signup, pattern=r"^signup$"))
     app.add_handler(CallbackQueryHandler(stale_button))
     app.add_error_handler(on_error)
 
