@@ -15,11 +15,23 @@
       "reaction": "Точное наблюдение.",
       "follow_up_1": "Как так выходит — вокруг двести человек, а одиноко?",
       "follow_up_2": "Чего именно ей не хватает, если людей хватает с избытком?",
-      "child_conclusion_maps_to": ["crowd"],
+      "child_conclusion_maps_to": [
+        "crowd"
+      ],
       "leads_to": [
-        {"when": "Не хватает близких, а не любых", "to": "level3b"},
-        {"when": "Ей некогда побыть собой", "say": "Получается, одиночество бывает от того, что тебя слишком много для других?", "to": "level3a"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Не хватает близких, а не любых",
+          "to": "level3b"
+        },
+        {
+          "when": "Ей некогда побыть собой",
+          "say": "Получается, одиночество бывает от того, что тебя слишком много для других?",
+          "to": "level3a"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -28,11 +40,22 @@
       "reaction": "Понятный ответ.",
       "follow_up_1": "Но он сказал, что нет. Он притворяется — или правда не одинок?",
       "follow_up_2": "Можно ли быть одному и при этом не быть одиноким?",
-      "child_conclusion_maps_to": ["social"],
+      "child_conclusion_maps_to": [
+        "social"
+      ],
       "leads_to": [
-        {"when": "Можно, если тебе хорошо с собой", "to": "level3a"},
-        {"when": "Нельзя, человеку нужны люди", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Можно, если тебе хорошо с собой",
+          "to": "level3a"
+        },
+        {
+          "when": "Нельзя, человеку нужны люди",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -41,11 +64,22 @@
       "reaction": "Спокойный ответ.",
       "follow_up_1": "Тогда почему Кира не нашлась, что ответить?",
       "follow_up_2": "Бывает, что человек сам не знает, одиноко ему или нет?",
-      "child_conclusion_maps_to": ["solitude"],
+      "child_conclusion_maps_to": [
+        "solitude"
+      ],
       "leads_to": [
-        {"when": "Бывает, пока не остановишься и не заметишь", "to": "level3a"},
-        {"when": "Нет, это всегда чувствуешь", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Бывает, пока не остановишься и не заметишь",
+          "to": "level3a"
+        },
+        {
+          "when": "Нет, это всегда чувствуешь",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -54,11 +88,23 @@
       "reaction": "Сложный и сильный ответ.",
       "follow_up_1": "А чем их одиночество отличается?",
       "follow_up_2": "Кому из них проще что-то с этим сделать?",
-      "child_conclusion_maps_to": ["restless"],
+      "child_conclusion_maps_to": [
+        "restless"
+      ],
       "leads_to": [
-        {"when": "Марку проще, он к этому привык", "to": "level3a"},
-        {"when": "Кире проще, вокруг же люди", "say": "А помогают ли люди вокруг, если дело не в их количестве?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Марку проще, он к этому привык",
+          "to": "level3a"
+        },
+        {
+          "when": "Кире проще, вокруг же люди",
+          "say": "А помогают ли люди вокруг, если дело не в их количестве?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -67,9 +113,14 @@
       "reaction": "Отлично!",
       "parent_hint": "Запишите ответ ребёнка — необычные ответы самые ценные.",
       "follow_up_1": "А почему ты так думаешь?",
-      "child_conclusion_maps_to": ["open"],
+      "child_conclusion_maps_to": [
+        "open"
+      ],
       "leads_to": [
-        {"when": "Любой ответ — продолжаем", "to": "level3v"}
+        {
+          "when": "Любой ответ — продолжаем",
+          "to": "level3v"
+        }
       ]
     }
   ],
@@ -159,16 +210,16 @@
     ],
     "videos": [
       {
-        "title": "Разница между одиночеством и уединением",
-        "url": "https://www.youtube.com/results?search_query=solitude+vs+loneliness+philosophy",
+        "title": "Why We are Fated to be Lonely",
+        "url": "https://www.youtube.com/watch?v=AtCR6P5rsXU",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "The School of Life"
       },
       {
-        "title": "Ханна Арендт об одиночестве",
-        "url": "https://www.youtube.com/results?search_query=hannah+arendt+loneliness+solitude",
+        "title": "Solitude is not loneliness",
+        "url": "https://www.youtube.com/watch?v=WtEf4ECb9V4",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "TEDx"
       }
     ],
     "books": [

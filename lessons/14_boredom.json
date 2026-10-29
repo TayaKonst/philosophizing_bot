@@ -15,11 +15,23 @@
       "reaction": "Честный ответ — так оно и чувствуется.",
       "follow_up_1": "А что именно в ней противно? Что ты чувствуешь, когда скучно?",
       "follow_up_2": "Но ведь потом Вася что-то придумал. Значит, скука была зря или не зря?",
-      "child_conclusion_maps_to": ["unpleasant"],
+      "child_conclusion_maps_to": [
+        "unpleasant"
+      ],
       "leads_to": [
-        {"when": "Не зря, раз придумал", "to": "level3a"},
-        {"when": "Всё равно зря, можно было сразу придумать", "say": "А получается сразу? Попробуй вспомнить.", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Не зря, раз придумал",
+          "to": "level3a"
+        },
+        {
+          "when": "Всё равно зря, можно было сразу придумать",
+          "say": "А получается сразу? Попробуй вспомнить.",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -28,11 +40,22 @@
       "reaction": "Интересный ответ!",
       "follow_up_1": "А почему из скуки что-то получается? Что происходит в голове, пока скучно?",
       "follow_up_2": "Если бы мама сразу дала Васе телефон — он построил бы ту штуку из коробки?",
-      "child_conclusion_maps_to": ["source"],
+      "child_conclusion_maps_to": [
+        "source"
+      ],
       "leads_to": [
-        {"when": "Не построил бы", "to": "level3a"},
-        {"when": "Построил бы, но потом", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Не построил бы",
+          "to": "level3a"
+        },
+        {
+          "when": "Построил бы, но потом",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -41,11 +64,23 @@
       "reaction": "Понятное решение — взрослые так и делают.",
       "follow_up_1": "А что будет, когда и это закончится? Снова искать, чем занять?",
       "follow_up_2": "Бывает так, что развлечений много, а всё равно скучно?",
-      "child_conclusion_maps_to": ["escape"],
+      "child_conclusion_maps_to": [
+        "escape"
+      ],
       "leads_to": [
-        {"when": "Бывает, и это самое противное", "say": "Выходит, скуку не всегда получается просто заполнить.", "to": "level3a"},
-        {"when": "Нет, если занять — проходит", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Бывает, и это самое противное",
+          "say": "Выходит, скуку не всегда получается просто заполнить.",
+          "to": "level3a"
+        },
+        {
+          "when": "Нет, если занять — проходит",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -54,11 +89,22 @@
       "reaction": "Очень тонко! Ты заметил то, что замечают не все взрослые.",
       "follow_up_1": "А какая бывает? Чем скучно ждать в очереди отличается от того, что было у Васи?",
       "follow_up_2": "В какой из них что-то придумывается, а в какой нет?",
-      "child_conclusion_maps_to": ["own_time"],
+      "child_conclusion_maps_to": [
+        "own_time"
+      ],
       "leads_to": [
-        {"when": "Когда ждёшь — ничего не придумывается", "to": "level3a"},
-        {"when": "Когда свободен — придумывается", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Когда ждёшь — ничего не придумывается",
+          "to": "level3a"
+        },
+        {
+          "when": "Когда свободен — придумывается",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -67,9 +113,14 @@
       "reaction": "Отлично!",
       "parent_hint": "Запишите ответ ребёнка — необычные ответы самые ценные.",
       "follow_up_1": "А почему ты так думаешь?",
-      "child_conclusion_maps_to": ["open"],
+      "child_conclusion_maps_to": [
+        "open"
+      ],
       "leads_to": [
-        {"when": "Любой ответ — продолжаем", "to": "level3v"}
+        {
+          "when": "Любой ответ — продолжаем",
+          "to": "level3v"
+        }
       ]
     }
   ],
@@ -159,16 +210,22 @@
     ],
     "videos": [
       {
-        "title": "Почему скука полезна для детей",
-        "url": "https://www.youtube.com/results?search_query=why+boredom+is+good+for+kids+creativity",
+        "title": "You Need to Be Bored. Here is Why.",
+        "url": "https://www.youtube.com/watch?v=orQKfIXMiA8",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "Harvard Business Review"
       },
       {
-        "title": "Философия скуки",
-        "url": "https://www.youtube.com/results?search_query=philosophy+of+boredom+pascal+kierkegaard",
+        "title": "What Boredom Teaches Us — James Danckert",
+        "url": "https://www.youtube.com/watch?v=ncIwhKk3smM",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "TEDx, исследователь скуки"
+      },
+      {
+        "title": "The Benefits of Boredom — Cindy Foley",
+        "url": "https://www.youtube.com/watch?v=ckxiJDnlmeA",
+        "audience": "родитель",
+        "duration": "TEDx"
       }
     ],
     "books": [

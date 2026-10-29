@@ -15,11 +15,23 @@
       "reaction": "Смелый ответ!",
       "follow_up_1": "А если бы, пока он перелезал, птенца всё равно унесли — он поступил правильно или зря?",
       "follow_up_2": "Получается, правильно это было или нет, мы понимаем только потом, когда уже видно, чем всё кончилось?",
-      "child_conclusion_maps_to": ["result"],
+      "child_conclusion_maps_to": [
+        "result"
+      ],
       "leads_to": [
-        {"when": "Всё равно правильно", "to": "level3a"},
-        {"when": "Тогда получается зря", "say": "Значит, важно не только то, что ты хотел, но и то, что вышло?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Всё равно правильно",
+          "to": "level3a"
+        },
+        {
+          "when": "Тогда получается зря",
+          "say": "Значит, важно не только то, что ты хотел, но и то, что вышло?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -28,11 +40,23 @@
       "reaction": "Осторожный ответ, и это тоже важно.",
       "follow_up_1": "А если бы он не успел и птенца унесли — он бы жалел?",
       "follow_up_2": "Что важнее: не нарушить правило или успеть вовремя?",
-      "child_conclusion_maps_to": ["rule"],
+      "child_conclusion_maps_to": [
+        "rule"
+      ],
       "leads_to": [
-        {"when": "Жалел бы", "say": "Даже когда поступаешь по правилам, бывает тяжело. Это нормально.", "to": "level3a"},
-        {"when": "Не жалел бы, он сделал как надо", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Жалел бы",
+          "say": "Даже когда поступаешь по правилам, бывает тяжело. Это нормально.",
+          "to": "level3a"
+        },
+        {
+          "when": "Не жалел бы, он сделал как надо",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -41,11 +65,23 @@
       "reaction": "Очень взрослый ход.",
       "follow_up_1": "А зачем рассказывать? Никто же не видел.",
       "follow_up_2": "Что меняется от того, что он рассказал сам, а не попался?",
-      "child_conclusion_maps_to": ["civil"],
+      "child_conclusion_maps_to": [
+        "civil"
+      ],
       "leads_to": [
-        {"when": "Чтобы правило осталось правилом", "say": "Получается, можно нарушить и при этом ничего не разрушить?", "to": "level3b"},
-        {"when": "Чтобы потом не было стыдно", "to": "level3a"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Чтобы правило осталось правилом",
+          "say": "Получается, можно нарушить и при этом ничего не разрушить?",
+          "to": "level3b"
+        },
+        {
+          "when": "Чтобы потом не было стыдно",
+          "to": "level3a"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -54,11 +90,22 @@
       "reaction": "Отличный вопрос — ты сейчас думаешь как настоящий философ.",
       "follow_up_1": "От чего это правило защищает? И кого?",
       "follow_up_2": "В тот день оно защищало Тиму — или мешало?",
-      "child_conclusion_maps_to": ["universal"],
+      "child_conclusion_maps_to": [
+        "universal"
+      ],
       "leads_to": [
-        {"when": "Защищает от опасности", "to": "level3a"},
-        {"when": "В тот день мешало", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Защищает от опасности",
+          "to": "level3a"
+        },
+        {
+          "when": "В тот день мешало",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -67,9 +114,14 @@
       "reaction": "Отлично!",
       "parent_hint": "Запишите ответ ребёнка — необычные ответы самые ценные.",
       "follow_up_1": "А почему ты так думаешь?",
-      "child_conclusion_maps_to": ["open"],
+      "child_conclusion_maps_to": [
+        "open"
+      ],
       "leads_to": [
-        {"when": "Любой ответ — продолжаем", "to": "level3v"}
+        {
+          "when": "Любой ответ — продолжаем",
+          "to": "level3v"
+        }
       ]
     }
   ],
@@ -158,16 +210,16 @@
     ],
     "videos": [
       {
-        "title": "Сократ и диалог «Критон»",
-        "url": "https://www.youtube.com/results?search_query=socrates+crito+summary",
+        "title": "The world needs more civil disobedience, not less",
+        "url": "https://www.youtube.com/watch?v=T-tgDCQdsJY",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "TEDx"
       },
       {
-        "title": "Гражданское неповиновение: Торо и Кинг",
-        "url": "https://www.youtube.com/results?search_query=civil+disobedience+thoreau+martin+luther+king",
+        "title": "Мартин Лютер Кинг о справедливых и несправедливых законах",
+        "url": "https://www.youtube.com/watch?v=jBkgdGIBv00",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "фрагмент речи"
       }
     ],
     "books": [

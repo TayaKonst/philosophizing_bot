@@ -15,11 +15,22 @@
       "reaction": "Твёрдый ответ.",
       "follow_up_1": "А как тогда быть сове? Виноватый не признаётся, а картины больше нет.",
       "follow_up_2": "Лучше не наказывать совсем — или наказать всех, лишь бы виноватому тоже досталось?",
-      "child_conclusion_maps_to": ["innocent"],
+      "child_conclusion_maps_to": [
+        "innocent"
+      ],
       "leads_to": [
-        {"when": "Лучше совсем не наказывать", "to": "level3a"},
-        {"when": "Надо как-то искать виноватого", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Лучше совсем не наказывать",
+          "to": "level3a"
+        },
+        {
+          "when": "Надо как-то искать виноватого",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -28,11 +39,23 @@
       "reaction": "Понятная логика.",
       "follow_up_1": "А если виноватый так и не признается? Тогда всем досталось зря?",
       "follow_up_2": "И как после этого класс будет относиться к тому, кто разлил краску?",
-      "child_conclusion_maps_to": ["deterrence"],
+      "child_conclusion_maps_to": [
+        "deterrence"
+      ],
       "leads_to": [
-        {"when": "Его будут травить", "say": "Получается, сова передала наказание классу.", "to": "level3a"},
-        {"when": "Так ему и надо", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Его будут травить",
+          "say": "Получается, сова передала наказание классу.",
+          "to": "level3a"
+        },
+        {
+          "when": "Так ему и надо",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -41,11 +64,22 @@
       "reaction": "Неожиданный ответ.",
       "follow_up_1": "А что тогда делать вместо наказания? Картину-то испортили.",
       "follow_up_2": "Если виноватый поможет нарисовать новую — этого достаточно?",
-      "child_conclusion_maps_to": ["repair"],
+      "child_conclusion_maps_to": [
+        "repair"
+      ],
       "leads_to": [
-        {"when": "Достаточно, главное исправить", "to": "level3a"},
-        {"when": "Этого мало, он должен понять", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Достаточно, главное исправить",
+          "to": "level3a"
+        },
+        {
+          "when": "Этого мало, он должен понять",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -54,11 +88,23 @@
       "reaction": "Разумно.",
       "follow_up_1": "А как его найти, если никто не видел и никто не признаётся?",
       "follow_up_2": "Допустим, кто-то указал на соседа. Можно ли наказывать, если не уверен до конца?",
-      "child_conclusion_maps_to": ["justice"],
+      "child_conclusion_maps_to": [
+        "justice"
+      ],
       "leads_to": [
-        {"when": "Нельзя, пока не уверен", "to": "level3a"},
-        {"when": "Можно, если очень похоже", "say": "А если бы так решали про тебя?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Нельзя, пока не уверен",
+          "to": "level3a"
+        },
+        {
+          "when": "Можно, если очень похоже",
+          "say": "А если бы так решали про тебя?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -67,9 +113,14 @@
       "reaction": "Отлично!",
       "parent_hint": "Запишите ответ ребёнка — необычные ответы самые ценные.",
       "follow_up_1": "А почему ты так думаешь?",
-      "child_conclusion_maps_to": ["open"],
+      "child_conclusion_maps_to": [
+        "open"
+      ],
       "leads_to": [
-        {"when": "Любой ответ — продолжаем", "to": "level3v"}
+        {
+          "when": "Любой ответ — продолжаем",
+          "to": "level3v"
+        }
       ]
     }
   ],
@@ -154,16 +205,16 @@
     ],
     "videos": [
       {
-        "title": "Зачем нужны наказания: философия права",
-        "url": "https://www.youtube.com/results?search_query=philosophy+of+punishment+retribution+deterrence",
+        "title": "How restorative justice could end mass incarceration",
+        "url": "https://www.youtube.com/watch?v=wPA-p6UUDl4",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "TEDx, восстановительное правосудие"
       },
       {
-        "title": "Восстановительное правосудие в школе",
-        "url": "https://www.youtube.com/results?search_query=restorative+justice+in+schools",
+        "title": "Who Belongs In Prison? — Erin Kelly",
+        "url": "https://www.youtube.com/watch?v=rvhOm8THysM",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "TEDx, философ о наказании"
       }
     ],
     "books": [

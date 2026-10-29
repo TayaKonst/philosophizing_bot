@@ -15,11 +15,23 @@
       "reaction": "Тёплый ответ.",
       "follow_up_1": "А если бы Тоша не осталась, а побежала звать на помощь и вернулась только утром — она была бы меньшим другом?",
       "follow_up_2": "Что важнее — быть рядом или суметь помочь?",
-      "child_conclusion_maps_to": ["virtue"],
+      "child_conclusion_maps_to": [
+        "virtue"
+      ],
       "leads_to": [
-        {"when": "Быть рядом", "to": "level3a"},
-        {"when": "Суметь помочь", "say": "Значит, друг — это тот, от кого есть польза?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Быть рядом",
+          "to": "level3a"
+        },
+        {
+          "when": "Суметь помочь",
+          "say": "Значит, друг — это тот, от кого есть польза?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -28,11 +40,23 @@
       "reaction": "Интересно! Это непростой ответ.",
       "follow_up_1": "А с кем из них ты бы поделился секретом?",
       "follow_up_2": "Почему именно с ним, а не с другим?",
-      "child_conclusion_maps_to": ["kinds"],
+      "child_conclusion_maps_to": [
+        "kinds"
+      ],
       "leads_to": [
-        {"when": "С Тошей", "to": "level3a"},
-        {"when": "С Рыжиком", "say": "А что бы ты сделал, если бы Рыжик рассказал секрет другим?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "С Тошей",
+          "to": "level3a"
+        },
+        {
+          "when": "С Рыжиком",
+          "say": "А что бы ты сделал, если бы Рыжик рассказал секрет другим?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -41,11 +65,23 @@
       "reaction": "Великодушно.",
       "follow_up_1": "А что Рыжик должен сделать, чтобы ты снова назвал его настоящим другом?",
       "follow_up_2": "Достаточно ли сказать «прости»?",
-      "child_conclusion_maps_to": ["responsibility"],
+      "child_conclusion_maps_to": [
+        "responsibility"
+      ],
       "leads_to": [
-        {"when": "Достаточно извиниться", "to": "level3a"},
-        {"when": "Надо что-то сделать, а не сказать", "say": "Получается, дружба — это поступки, а не слова?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Достаточно извиниться",
+          "to": "level3a"
+        },
+        {
+          "when": "Надо что-то сделать, а не сказать",
+          "say": "Получается, дружба — это поступки, а не слова?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -54,11 +90,23 @@
       "reaction": "Строгий ответ.",
       "follow_up_1": "А раньше, до этого случая, он был другом?",
       "follow_up_2": "Может ли дружба закончиться за один день?",
-      "child_conclusion_maps_to": ["loyalty"],
+      "child_conclusion_maps_to": [
+        "loyalty"
+      ],
       "leads_to": [
-        {"when": "Был, а теперь нет", "to": "level3a"},
-        {"when": "Никогда и не был", "say": "Значит, весело вместе — это ещё не дружба?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Был, а теперь нет",
+          "to": "level3a"
+        },
+        {
+          "when": "Никогда и не был",
+          "say": "Значит, весело вместе — это ещё не дружба?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -67,9 +115,14 @@
       "reaction": "Отлично!",
       "parent_hint": "Запишите ответ ребёнка — необычные ответы самые ценные.",
       "follow_up_1": "А почему ты так думаешь?",
-      "child_conclusion_maps_to": ["open"],
+      "child_conclusion_maps_to": [
+        "open"
+      ],
       "leads_to": [
-        {"when": "Любой ответ — продолжаем", "to": "level3v"}
+        {
+          "when": "Любой ответ — продолжаем",
+          "to": "level3v"
+        }
       ]
     }
   ],
@@ -149,22 +202,22 @@
     ],
     "videos": [
       {
+        "title": "For the Birds — короткометражка Pixar про то, как не приняли чужого",
+        "url": "https://www.youtube.com/watch?v=ibEmXooPRA4",
+        "audience": "ребёнок",
+        "duration": "3 минуты, без слов"
+      },
+      {
         "title": "How Aristotle can help us be better Friends",
         "url": "https://www.youtube.com/watch?v=gAVZ0aANDvQ",
         "audience": "родитель",
-        "duration": "короткое"
+        "duration": "коротко"
       },
       {
         "title": "The Three Kinds of Friendship and Where to Find Them",
         "url": "https://www.youtube.com/watch?v=jemxYEyHYnY",
         "audience": "родитель",
         "duration": "разбор"
-      },
-      {
-        "title": "Мультфильмы про дружбу для обсуждения с ребёнком",
-        "url": "https://www.youtube.com/results?search_query=мультфильм+про+настоящую+дружбу",
-        "audience": "ребёнок",
-        "duration": "подборка"
       }
     ],
     "books": [

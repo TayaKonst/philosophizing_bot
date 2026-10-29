@@ -15,11 +15,23 @@
       "reaction": "Честный ответ про неправду — так сказали бы очень многие.",
       "follow_up_1": "А если бабушка потом заметит, что Маша его ни разу не надела — что тогда?",
       "follow_up_2": "Выходит, одна неправда тянет за собой следующую?",
-      "child_conclusion_maps_to": ["kindness"],
+      "child_conclusion_maps_to": [
+        "kindness"
+      ],
       "leads_to": [
-        {"when": "Придётся носить", "say": "Значит, за доброе враньё иногда приходится расплачиваться.", "to": "level3a"},
-        {"when": "Можно придумать ещё что-нибудь", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Придётся носить",
+          "say": "Значит, за доброе враньё иногда приходится расплачиваться.",
+          "to": "level3a"
+        },
+        {
+          "when": "Можно придумать ещё что-нибудь",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -28,11 +40,23 @@
       "reaction": "Смелый ответ.",
       "follow_up_1": "А что при этом почувствует бабушка, которая вязала два месяца больными руками?",
       "follow_up_2": "Правду сказать было правильно — а вот так ли её надо было сказать?",
-      "child_conclusion_maps_to": ["duty"],
+      "child_conclusion_maps_to": [
+        "duty"
+      ],
       "leads_to": [
-        {"when": "Можно было помягче", "to": "level3a"},
-        {"when": "Правда есть правда", "say": "А бывает правда, которую лучше не говорить вслух?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Можно было помягче",
+          "to": "level3a"
+        },
+        {
+          "when": "Правда есть правда",
+          "say": "А бывает правда, которую лучше не говорить вслух?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -41,11 +65,23 @@
       "reaction": "Хитрый и добрый ход одновременно.",
       "follow_up_1": "А что в этом шарфе можно похвалить, не соврав ни капли?",
       "follow_up_2": "Это считается враньём или нет? Ведь главного Маша не сказала.",
-      "child_conclusion_maps_to": ["kind_truth"],
+      "child_conclusion_maps_to": [
+        "kind_truth"
+      ],
       "leads_to": [
-        {"when": "Не враньё, она же не соврала", "to": "level3a"},
-        {"when": "Всё-таки чуть-чуть враньё", "say": "Получается, промолчать о чём-то — это тоже поступок?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Не враньё, она же не соврала",
+          "to": "level3a"
+        },
+        {
+          "when": "Всё-таки чуть-чуть враньё",
+          "say": "Получается, промолчать о чём-то — это тоже поступок?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -54,11 +90,22 @@
       "reaction": "Расчётливый ответ — и очень взрослый.",
       "follow_up_1": "То есть врать можно, если не поймают?",
       "follow_up_2": "А если бы Маша точно знала, что никто никогда не узнает, — что-нибудь изменилось бы внутри неё?",
-      "child_conclusion_maps_to": ["consequences"],
+      "child_conclusion_maps_to": [
+        "consequences"
+      ],
       "leads_to": [
-        {"when": "Внутри всё равно останется", "to": "level3a"},
-        {"when": "Нет, ничего бы не изменилось", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Внутри всё равно останется",
+          "to": "level3a"
+        },
+        {
+          "when": "Нет, ничего бы не изменилось",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -67,9 +114,14 @@
       "reaction": "Отлично!",
       "parent_hint": "Запишите ответ ребёнка — необычные ответы самые ценные.",
       "follow_up_1": "А почему ты так думаешь?",
-      "child_conclusion_maps_to": ["open"],
+      "child_conclusion_maps_to": [
+        "open"
+      ],
       "leads_to": [
-        {"when": "Любой ответ — продолжаем", "to": "level3v"}
+        {
+          "when": "Любой ответ — продолжаем",
+          "to": "level3v"
+        }
       ]
     }
   ],
@@ -159,16 +211,16 @@
     ],
     "videos": [
       {
-        "title": "Кант и ложь во спасение: знаменитый спор",
-        "url": "https://www.youtube.com/results?search_query=kant+lying+murderer+at+the+door",
+        "title": "Ethical dilemma: Would you lie? — Sarah Stroud",
+        "url": "https://www.youtube.com/watch?v=OI-G23HF6Sw",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "TED-Ed, анимация"
       },
       {
-        "title": "Почему дети врут: детская психология",
-        "url": "https://www.youtube.com/results?search_query=why+children+lie+developmental+psychology",
+        "title": "The language of lying — Noah Zandan",
+        "url": "https://www.youtube.com/watch?v=H0-WkpmTPrM",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "TED-Ed"
       }
     ],
     "books": [

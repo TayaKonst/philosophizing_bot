@@ -56,6 +56,9 @@ NOT_RENDERED = {
 
 TELEGRAM_LIMIT = 4096
 
+# Marks a YouTube search-results page rather than a specific video.
+SEARCH_URL = "results?search_query"
+
 
 class Report:
     """Collects findings for one file."""
@@ -217,12 +220,22 @@ def check_structure(lesson: dict, rep: Report) -> None:
         if "book" in p:
             rep.warn(f"parent_section.philosophers[{p.get('name', i)}]: 'book' is never "
                      f"rendered — list it in parent_section.books instead")
-    for i, v in enumerate(parent.get("videos", [])):
+    videos = parent.get("videos", [])
+    for i, v in enumerate(videos):
         for field in ("title", "url"):
             if field not in v:
                 rep.error(f"parent_section.videos[{i}]: missing {field!r}")
-        if ")" in v.get("url", ""):
+        url = v.get("url", "")
+        if ")" in url:
             rep.error(f"parent_section.videos[{i}]: ')' in url breaks the Markdown link")
+        # A search-results page is a placeholder. A parent can work with one;
+        # handing one to a child is handing them nothing.
+        if SEARCH_URL in url and v.get("audience") == "ребёнок":
+            rep.error(f"parent_section.videos[{i}]: a search-results link cannot be "
+                      f"marked for a child — find an actual video or drop the entry")
+    if videos and not any(SEARCH_URL not in v.get("url", "") for v in videos):
+        rep.warn("parent_section.videos: every link is a search-results page, so the "
+                 "lesson offers no actual video")
 
 
 # ── Main ─────────────────────────────────────────────────────────────

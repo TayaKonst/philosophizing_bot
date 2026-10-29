@@ -15,11 +15,23 @@
       "reaction": "Справедливый ответ.",
       "follow_up_1": "А если бы Пых рисовал три дня, а получилось некрасиво — старание бы считалось?",
       "follow_up_2": "Значит, красота и труд — это не одно и то же?",
-      "child_conclusion_maps_to": ["effort"],
+      "child_conclusion_maps_to": [
+        "effort"
+      ],
       "leads_to": [
-        {"when": "Не одно и то же", "to": "level3a"},
-        {"when": "Всё равно считается", "say": "А если бы ты не знал, сколько времени он рисовал?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Не одно и то же",
+          "to": "level3a"
+        },
+        {
+          "when": "Всё равно считается",
+          "say": "А если бы ты не знал, сколько времени он рисовал?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -28,11 +40,22 @@
       "reaction": "Тонкий ответ.",
       "follow_up_1": "А что именно в нём цепляет? Попробуй объяснить словами.",
       "follow_up_2": "Если объяснить не получается — это значит, что красоты там нет?",
-      "child_conclusion_maps_to": ["feeling"],
+      "child_conclusion_maps_to": [
+        "feeling"
+      ],
       "leads_to": [
-        {"when": "Есть, просто словами не скажешь", "to": "level3b"},
-        {"when": "Если не объяснить, то и доказать нельзя", "to": "level3a"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Есть, просто словами не скажешь",
+          "to": "level3b"
+        },
+        {
+          "when": "Если не объяснить, то и доказать нельзя",
+          "to": "level3a"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -41,11 +64,23 @@
       "reaction": "Мирный ответ.",
       "follow_up_1": "А если нужно выбрать один и дать ему приз? Тогда что?",
       "follow_up_2": "По чему ты будешь выбирать, если оба красивые?",
-      "child_conclusion_maps_to": ["kinds"],
+      "child_conclusion_maps_to": [
+        "kinds"
+      ],
       "leads_to": [
-        {"when": "По тому, что больше нравится мне", "to": "level3a"},
-        {"when": "По тому, что понравится всем", "say": "А разве красота решается голосованием?", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "По тому, что больше нравится мне",
+          "to": "level3a"
+        },
+        {
+          "when": "По тому, что понравится всем",
+          "say": "А разве красота решается голосованием?",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -54,11 +89,23 @@
       "reaction": "Понятная мысль — давай её проверим.",
       "follow_up_1": "Если у каждого своё, то ошибиться нельзя совсем? Что бы человек ни назвал красивым?",
       "follow_up_2": "А если кто-то скажет, что куча мусора красивее заката — он тоже прав?",
-      "child_conclusion_maps_to": ["taste"],
+      "child_conclusion_maps_to": [
+        "taste"
+      ],
       "leads_to": [
-        {"when": "Нет, тут он неправ", "say": "Значит, граница всё-таки есть. Где она?", "to": "level3a"},
-        {"when": "Прав, это же его вкус", "to": "level3b"},
-        {"when": "Задумался", "to": "level3v"}
+        {
+          "when": "Нет, тут он неправ",
+          "say": "Значит, граница всё-таки есть. Где она?",
+          "to": "level3a"
+        },
+        {
+          "when": "Прав, это же его вкус",
+          "to": "level3b"
+        },
+        {
+          "when": "Задумался",
+          "to": "level3v"
+        }
       ]
     },
     {
@@ -67,9 +114,14 @@
       "reaction": "Отлично!",
       "parent_hint": "Запишите ответ ребёнка — необычные ответы самые ценные.",
       "follow_up_1": "А почему ты так думаешь?",
-      "child_conclusion_maps_to": ["open"],
+      "child_conclusion_maps_to": [
+        "open"
+      ],
       "leads_to": [
-        {"when": "Любой ответ — продолжаем", "to": "level3v"}
+        {
+          "when": "Любой ответ — продолжаем",
+          "to": "level3v"
+        }
       ]
     }
   ],
@@ -154,16 +206,22 @@
     ],
     "videos": [
       {
-        "title": "Философия красоты для детей",
-        "url": "https://www.youtube.com/results?search_query=philosophy+for+kids+what+is+beauty",
+        "title": "Art Appreciation for Kids — портреты Фриды Кало, Пикассо, Боттеро",
+        "url": "https://www.youtube.com/watch?v=N35bY7EVAyg",
         "audience": "ребёнок",
-        "duration": "подборка"
+        "duration": "смотреть вместе"
       },
       {
-        "title": "Кант о суждении вкуса",
-        "url": "https://www.youtube.com/results?search_query=kant+judgment+of+taste+beauty+explained",
+        "title": "A Darwinian theory of beauty — Denis Dutton",
+        "url": "https://www.youtube.com/watch?v=PktUzdnBqWI",
         "audience": "родитель",
-        "duration": "подборка"
+        "duration": "TED, с анимацией"
+      },
+      {
+        "title": "How your brain decides what is beautiful",
+        "url": "https://www.youtube.com/watch?v=Wgt8QUHQjw8",
+        "audience": "родитель",
+        "duration": "TED"
       }
     ],
     "books": [
