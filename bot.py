@@ -6,7 +6,8 @@
 import json
 import logging
 import os
-from datetime import datetime, timezone
+from collections import Counter
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,7 @@ from telegram.ext import (
     CommandHandler,
     ContextTypes,
     ConversationHandler,
+    ChatMemberHandler,
     MessageHandler,
     filters,
 )
@@ -98,6 +100,24 @@ def load_lessons() -> None:
 USERS_FILE = Path(__file__).parent / "users.json"
 
 
+def load_users() -> dict:
+    """Everyone the bot has met, or an empty dict if nobody yet."""
+    if not USERS_FILE.exists():
+        return {}
+    try:
+        return json.loads(USERS_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        logger.warning("Could not read %s: %s", USERS_FILE, exc)
+        return {}
+
+
+def save_users(users: dict) -> None:
+    """Write through a temp file: a crash must not truncate the audience."""
+    tmp = USERS_FILE.with_name(USERS_FILE.name + ".tmp")
+    tmp.write_text(json.dumps(users, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp.replace(USERS_FILE)
+
+
 def remember_user(update: Update) -> None:
     """Record who talked to the bot, so they can be reached later.
 
@@ -112,19 +132,17 @@ def remember_user(update: Update) -> None:
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
-        users = json.loads(USERS_FILE.read_text(encoding="utf-8")) if USERS_FILE.exists() else {}
+        users = load_users()
         record = users.get(str(chat.id)) or {"first_seen": now, "starts": 0}
         record.update(
             username=user.username,
             first_name=user.first_name,
             last_seen=now,
             starts=record.get("starts", 0) + 1,
+            blocked=False,
         )
         users[str(chat.id)] = record
-        # Write through a temp file: a crash mid-write must not truncate the list.
-        tmp = USERS_FILE.with_name(USERS_FILE.name + ".tmp")
-        tmp.write_text(json.dumps(users, ensure_ascii=False, indent=2), encoding="utf-8")
-        tmp.replace(USERS_FILE)
+        save_users(users)
     except (OSError, ValueError) as exc:
         logger.warning("Could not record chat %s: %s", chat.id, exc)
 
@@ -180,6 +198,45 @@ def own_notes(chat_id: int) -> list[dict]:
     return notes
 
 
+# ── Finished lessons ─────────────────────────────────────────────────
+COMPLETIONS_FILE = Path(__file__).parent / "completions.jsonl"
+
+
+def record_completion(update: Update, lesson: dict) -> None:
+    """Note that a family reached the end of a lesson.
+
+    Starts were already counted; finishes are the number that actually says
+    whether a lesson works. Failures are swallowed: no statistic is worth
+    interrupting the closing screen.
+    """
+    chat = update.effective_chat
+    try:
+        with open(COMPLETIONS_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps({
+                "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "chat_id": chat.id if chat else None,
+                "lesson_id": lesson.get("lesson_id"),
+                "lesson_title": lesson.get("title"),
+                "age_group": lesson.get("age_group"),
+            }, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        logger.warning("Could not record completion: %s", exc)
+
+
+def read_lines(path: Path) -> list[dict]:
+    """Every intact record in an append-only file."""
+    if not path.exists():
+        return []
+    records = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            try:
+                records.append(json.loads(line))
+            except ValueError:
+                continue
+    return records
+
+
 # ── Interest in a live group ─────────────────────────────────────────
 SIGNUPS_FILE = Path(__file__).parent / "signups.jsonl"
 
@@ -227,6 +284,34 @@ def has_signed_up(chat_id: int) -> bool:
             except ValueError:
                 continue
     return False
+
+
+async def track_membership(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Record a block or an unblock the moment it happens.
+
+    Telegram reports this as my_chat_member; without it the only way to learn
+    that someone left is a failed broadcast, which can be months late.
+    """
+    member = update.my_chat_member
+    chat = update.effective_chat
+    if member is None or chat is None or chat.type != "private":
+        return
+
+    blocked = member.new_chat_member.status == "kicked"
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        users = load_users()
+        record = users.get(str(chat.id)) or {"first_seen": now, "starts": 0}
+        record["blocked"] = blocked
+        record["blocked_at" if blocked else "unblocked_at"] = now
+        if member.from_user:
+            record.setdefault("first_name", member.from_user.first_name)
+            record.setdefault("username", member.from_user.username)
+        users[str(chat.id)] = record
+        save_users(users)
+    except (OSError, ValueError) as exc:
+        logger.warning("Could not record membership for %s: %s", chat.id, exc)
+    logger.info("%s %s the bot", chat.id, "blocked" if blocked else "unblocked")
 
 
 # ── Onboarding ───────────────────────────────────────────────────────
@@ -522,6 +607,7 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
     lesson = ctx.user_data["lesson"]
+    record_completion(update, lesson)
     closing = lesson["closing"]
 
     text = f"🎯 *{closing.get('celebration', 'Отлично!')}*\n\n"
@@ -752,6 +838,69 @@ async def show_notes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     await update.message.reply_text("\n".join(lines))
 
 
+# ── Admin ────────────────────────────────────────────────────────────
+ADMIN_CHAT_ID = os.getenv("ADMIN_CHAT_ID", "")
+
+
+async def admin_report(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Everything the bot knows, in one message, for the author only."""
+    chat = update.effective_chat
+    if not chat or not ADMIN_CHAT_ID or str(chat.id) != ADMIN_CHAT_ID:
+        await nudge(update, ctx)  # not an error, just not a command they have
+        return
+
+    users = load_users()
+    signups = read_lines(SIGNUPS_FILE)
+    notes = read_lines(NOTES_FILE)
+    done = read_lines(COMPLETIONS_FILE)
+
+    starts = sum(r.get("starts", 0) for r in users.values())
+    week = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+    fresh = sum(1 for r in users.values() if (r.get("first_seen") or "") > week)
+
+    left = [r for r in users.values() if r.get("blocked")]
+    lines = [
+        "📊 Сводка",
+        "",
+        f"Семей в боте: {len(users)}" + (f" (+{fresh} за неделю)" if fresh else ""),
+        f"Из них заблокировали бота: {len(left)}",
+        f"Запусков всего: {starts}",
+        f"Уроков пройдено до конца: {len(done)}",
+        "",
+        f"🎓 Заявок в группу: {len(signups)}",
+    ]
+    for r in signups[-10:]:
+        who = r.get("first_name") or "без имени"
+        handle = f"@{r['username']}" if r.get("username") else f"id {r.get('chat_id')}"
+        lines.append(f"  • {who} {handle} — {r.get('answer')}")
+
+    lines += ["", f"✍️ Записанных детских ответов: {len(notes)}"]
+    if notes:
+        top = Counter(r.get("lesson_title") or "вне урока" for r in notes).most_common(5)
+        lines += [f"  • {title} — {n}" for title, n in top]
+
+    if done:
+        lines += ["", "Чаще всего доходят до конца:"]
+        top = Counter(r.get("lesson_title") or "?" for r in done).most_common(5)
+        lines += [f"  • {title} — {n}" for title, n in top]
+
+    ordered = sorted(users.items(), key=lambda kv: kv[1].get("first_seen") or "")
+    lines += ["", f"👥 Кто запустил бота ({len(ordered)}):"]
+    for cid, r in ordered[-20:]:
+        handle = f"@{r['username']}" if r.get("username") else f"id {cid}"
+        mark = " ⛔️ заблокировал" if r.get("blocked") else ""
+        seen = (r.get("last_seen") or "")[:10]
+        lines.append(
+            f"  • {r.get('first_name') or 'без имени'} {handle} — "
+            f"запусков {r.get('starts', 0)}, был {seen}{mark}"
+        )
+    if len(ordered) > 20:
+        lines.append(f"  …показаны последние 20 из {len(ordered)}")
+
+    # Plain text on purpose: a username with an underscore would break Markdown.
+    await update.message.reply_text("\n".join(lines))
+
+
 # ── Errors ───────────────────────────────────────────────────────────
 async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """Tell the parent something broke, instead of leaving a silent button.
@@ -872,6 +1021,10 @@ def main() -> None:
     app.add_handler(CommandHandler("note", ask_for_note))
     app.add_handler(CommandHandler("notes", show_notes))
     app.add_handler(CommandHandler("group", ask_for_signup))
+    # Not in the command menu: it is only for the author, and advertising it
+    # to everyone else would invite poking at it.
+    app.add_handler(CommandHandler("admin", admin_report))
+    app.add_handler(ChatMemberHandler(track_membership, ChatMemberHandler.MY_CHAT_MEMBER))
     # Probes and help change no conversation state, so the standing buttons
     # work mid-lesson and leave the parent exactly where they were.
     app.add_handler(MessageHandler(filters.Regex(f"^{BTN_PROBES}$"), show_probes))
