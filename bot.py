@@ -598,7 +598,10 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
     # Story + button to proceed
     story_text = f"📖 <b>Прочитайте ребёнку вслух:</b>\n\n{e(lesson['story'])}"
-    buttons = with_probes([("Готово, прочитали! ✅", "story_read")])
+    story_buttons = [("Готово, прочитали! ✅", "story_read")]
+    if lesson.get("stimulus"):
+        story_buttons.append(("📚 Чем заменить историю", "stimulus"))
+    buttons = with_probes(story_buttons)
     await q.message.reply_text(story_text, reply_markup=kbd(buttons), parse_mode="HTML")
     return SHOW_STORY
 
@@ -812,6 +815,29 @@ async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) ->
                 chunk, reply_markup=markup, parse_mode="HTML", disable_web_page_preview=True
             )
     return PARENT_SECTION
+
+
+# ── Ready-made stimulus ──────────────────────────────────────────────
+async def show_stimulus(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Existing books that pose the same question as the lesson's own story.
+
+    Some families would rather read something they already own, or already
+    love. Sent as a new message so the story stays on screen.
+    """
+    q = update.callback_query
+    await q.answer()
+    lesson = current_lesson(ctx)
+    works = (lesson or {}).get("stimulus") or []
+    if not works:
+        return
+
+    lines = ["📚 <b>Чем можно заменить историю</b>\n",
+             "Эти книги задают тот же вопрос. Прочитайте любую — и возвращайтесь "
+             "к кнопке «Готово, прочитали».\n"]
+    for w in works:
+        author = f" — {e(w['author'])}" if w.get("author") else ""
+        lines.append(f"<b>«{e(w['title'])}»</b>{author}\n{e(w.get('why', ''))}\n")
+    await q.message.reply_text("\n".join(lines), parse_mode="HTML")
 
 
 # ── How it works ─────────────────────────────────────────────────────
@@ -1088,6 +1114,7 @@ def main() -> None:
             ],
             SHOW_STORY: [
                 CallbackQueryHandler(story_read, pattern=r"^story_read$"),
+                CallbackQueryHandler(show_stimulus, pattern=r"^stimulus$"),
                 CallbackQueryHandler(show_probes, pattern=r"^probes$"),
             ],
             LEVEL1: [
