@@ -46,6 +46,7 @@ NOT_RENDERED = {
     "philosopher",
     "audience",
     "url",
+    "one_question_per_screen",
     "book",
 }
 
@@ -87,9 +88,22 @@ class Report:
 
 def check_lengths(lesson: dict, rep: Report) -> None:
     """Flag text that would exceed Telegram's per-message limit."""
-    story_block = f"📖 *Прочитайте ребёнку вслух:*\n\n{lesson.get('story', '')}"
+    src = lesson.get("source")
+    if src is not None:
+        if not isinstance(src, dict) or not all(src.get(k) for k in ("author", "title")):
+            rep.error("source: needs 'author' and 'title' — the excerpt would go uncredited")
+            src = {}
+    else:
+        src = {}
+    # Mirrors story_message() in bot.py.
+    story_block = (f"📖 *Прочитайте ребёнку вслух:*\n{src.get('author', '')}, «{src.get('title', '')}» — "
+                   f"{src.get('part', '')}\n\n{lesson.get('story', '')}\n\n{src.get('note', '')}")
     if len(story_block) > TELEGRAM_LIMIT:
         rep.error(f"story: {len(story_block)} chars rendered, limit is {TELEGRAM_LIMIT}")
+
+    setup = lesson.get("parent_setup", "")
+    if len(setup) + 120 > TELEGRAM_LIMIT:
+        rep.error(f"parent_setup: about {len(setup) + 120} chars rendered, limit is {TELEGRAM_LIMIT}")
 
     intro = (
         f"🦉 *{lesson.get('title', '')}*\n"

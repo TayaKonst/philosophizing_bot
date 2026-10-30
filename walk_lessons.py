@@ -30,7 +30,9 @@ def main() -> int:
             for route in bot.routes_for(branch, level3_map):
                 total += 1
                 try:
-                    text = bot.level3_text(level3_map[route["to"]], route["say"])
+                    item = level3_map[route["to"]]
+                    text = bot.level3_text(item, route["say"])
+                    bot.level3_screens(lesson, item, route["say"])
                 except Exception as exc:  # noqa: BLE001 — report, don't crash the walk
                     failed += 1
                     print(f'  FAIL {branch["id"]:<14} → {route["to"]:<9} '

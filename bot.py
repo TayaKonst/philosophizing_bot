@@ -477,26 +477,63 @@ def routes_for(branch: dict, level3_map: dict[str, dict]) -> list[dict]:
     return routes
 
 
-def level3_text(level3_item: dict, say: str | None = None) -> str:
-    """Build the Level 3 prompt.
+def level3_parts(level3_item: dict, say: str | None = None,
+                 split: bool = False) -> list[tuple[str, str]]:
+    """Build the Level 3 prompt as blocks of (kind, text).
 
-    Only 'title' is required. A node may carry a question to ask, a reveal
-    after the child answers, a line to read out, or any mix — the open
-    ending has no question at all, only text.
+    Only 'title' is required. A node may carry the parent's own example, a
+    question to ask, a reveal after the child answers, a line to read out,
+    hints for the parent, or any mix — the open ending has no question at
+    all, only text. The first block is the opening; each later block is
+    'ask' or 'say', which is what a button leading to it should promise.
+    With split, the blocks are worded to stand as screens of their own.
     """
-    text = ""
+    head = ""
     if say:
-        text += f"Скажите ребёнку:\n\n<i>«{e(say)}»</i>\n\n"
-    text += f"🌊 <b>{e(level3_item['title'])}</b>"
+        head += f"Скажите ребёнку:\n\n<i>«{e(say)}»</i>\n\n"
+    head += f"🌊 <b>{e(level3_item['title'])}</b>"
+    if level3_item.get("hint"):
+        head += f"\n\n<i>{e(level3_item['hint'])}</i>"
+    # The parent's own example first: a child new to this finds a case of
+    # their own more easily once they have heard one.
+    if level3_item.get("say"):
+        head += f"\n\nСкажите ребёнку:\n\n<i>«{e(level3_item['say'])}»</i>"
     if level3_item.get("question"):
-        text += f"\n\nСпросите:\n\n<b>«{e(level3_item['question'])}»</b>"
+        head += f"\n\nСпросите:\n\n<b>«{e(level3_item['question'])}»</b>"
+    parts = [("head", head)]
     if level3_item.get("follow_up"):
-        text += f"\n\nПодождите. Потом:\n\n<b>«{e(level3_item['follow_up'])}»</b>"
+        lead = "🌿 Спросите дальше:" if split else "Подождите. Потом:"
+        block = f"{lead}\n\n<b>«{e(level3_item['follow_up'])}»</b>"
+        if level3_item.get("follow_up_hint"):
+            block += f"\n\n<i>{e(level3_item['follow_up_hint'])}</i>"
+        parts.append(("ask", block))
     if level3_item.get("reveal"):
-        text += f"\n\nСкажите ребёнку:\n\n<i>{e(level3_item['reveal'])}</i>"
+        block = f"Скажите ребёнку:\n\n<i>{e(level3_item['reveal'])}</i>"
+        if level3_item.get("reveal_hint"):
+            block = f"<i>{e(level3_item['reveal_hint'])}</i>\n\n{block}"
+        parts.append(("say", block))
     if level3_item.get("text"):
-        text += f"\n\nСкажите ребёнку:\n\n<i>{e(level3_item['text'])}</i>"
-    return text
+        parts.append(("say", f"Скажите ребёнку:\n\n<i>{e(level3_item['text'])}</i>"))
+    return parts
+
+
+def level3_text(level3_item: dict, say: str | None = None) -> str:
+    """The whole Level 3 prompt on one screen."""
+    return "\n\n".join(text for _, text in level3_parts(level3_item, say))
+
+
+def level3_screens(lesson: dict, level3_item: dict, say: str | None) -> list[tuple[str, str]]:
+    """One screen per question when the lesson asks for it, else one screen.
+
+    A node without a question is only something to read out, so it stays
+    whole either way.
+    """
+    if not (lesson.get("one_question_per_screen") and level3_item.get("question")):
+        return [("head", level3_text(level3_item, say))]
+    return level3_parts(level3_item, say, split=True)
+
+
+NEXT_LABELS = {"ask": "Следующий вопрос ➡️", "say": "Дальше ➡️"}
 
 
 def next_lesson_for(lesson: dict) -> dict | None:
@@ -585,6 +622,7 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     lesson = LESSONS[lesson_id]
     ctx.user_data["lesson_id"] = lesson_id
     ctx.user_data.pop("branch_id", None)
+    ctx.user_data.pop("next_pending", None)
     ctx.user_data["branch_path"] = []  # track which branches child took
 
     # Intro
@@ -596,14 +634,41 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     )
     await q.edit_message_text(intro, parse_mode="HTML")
 
+    # How to hold the conversation — for the parent's eyes, before the child joins
+    if lesson.get("parent_setup"):
+        setup = (
+            "🧭 <b>Настройка на разговор</b>\n"
+            "<i>Сначала прочитайте это и отрывок сами, а потом садитесь разговаривать с ребёнком.</i>\n\n"
+            f"{e(lesson['parent_setup'])}"
+        )
+        await q.message.reply_text(setup, parse_mode="HTML")
+
     # Story + button to proceed
-    story_text = f"📖 <b>Прочитайте ребёнку вслух:</b>\n\n{e(lesson['story'])}"
     story_buttons = [("Готово, прочитали! ✅", "story_read")]
     if lesson.get("stimulus"):
-        story_buttons.append(("📚 Чем заменить историю", "stimulus"))
+        label = "📚 Что ещё почитать" if lesson.get("source") else "📚 Чем заменить историю"
+        story_buttons.append((label, "stimulus"))
     buttons = with_probes(story_buttons)
-    await q.message.reply_text(story_text, reply_markup=kbd(buttons), parse_mode="HTML")
+    await q.message.reply_text(story_message(lesson), reply_markup=kbd(buttons), parse_mode="HTML")
     return SHOW_STORY
+
+
+def story_message(lesson: dict) -> str:
+    """The text to read aloud, credited when it is an excerpt from a real book.
+
+    Lessons with a `source` open with a known author's text instead of one
+    written for the bot; the credit goes on top so the parent can say it.
+    """
+    src = lesson.get("source")
+    if not src:
+        return f"📖 <b>Прочитайте ребёнку вслух:</b>\n\n{e(lesson['story'])}"
+    credit = f"{e(src['author'])}, «{e(src['title'])}»"
+    if src.get("part"):
+        credit += f" — {e(src['part'])}"
+    text = f"📖 <b>Прочитайте ребёнку вслух</b>\n{credit}\n\n{e(lesson['story'])}"
+    if src.get("note"):
+        text += f"\n\n<i>{e(src['note'])}</i>"
+    return text
 
 
 # ── Story read → Level 1 question ────────────────────────────────────
@@ -642,18 +707,61 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         text += f"{e(branch['reaction'])}\n\n"
     if branch.get("parent_hint"):
         text += f"<i>{e(branch['parent_hint'])}</i>\n\n"
+    # A child new to this often gives a bare answer with no reason, so the
+    # parent agrees and supplies one before asking anything further.
+    if branch.get("say"):
+        text += f"💬 Скажите:\n\n<b>«{e(branch['say'])}»</b>\n\n"
     text += f"🌿 Спросите дальше:\n\n<b>«{e(branch['follow_up_1'])}»</b>"
+
+    # A question about the child's own life gets its own screen: nothing to
+    # branch on, just room to answer and a chance to keep what was said.
+    if lesson.get("one_question_per_screen") and branch.get("follow_up_2"):
+        if branch.get("follow_up_1_hint"):
+            text += f"\n\n<i>{e(branch['follow_up_1_hint'])}</i>"
+        await q.edit_message_text(text, reply_markup=next_keyboard(ctx, "next_q", "ask"),
+                                  parse_mode="HTML")
+        return LEVEL2
+
     if branch.get("follow_up_2"):
         text += f"\n\nПодождите ответа. Потом:\n\n<b>«{e(branch['follow_up_2'])}»</b>"
+    await q.edit_message_text(text + "\n\nЧто ответил ребёнок?",
+                              reply_markup=route_keyboard(lesson, branch), parse_mode="HTML")
+    return LEVEL2
 
-    # Buttons are labelled with what the child might have said, so the parent
-    # recognises the answer instead of guessing which topic fits it.
+
+def next_keyboard(ctx: ContextTypes.DEFAULT_TYPE, data: str, kind: str) -> InlineKeyboardMarkup:
+    """Record-or-continue buttons under a question that has nothing to branch on.
+
+    Remembers the way on, so the note confirmation can offer it again.
+    """
+    label = NEXT_LABELS[kind]
+    ctx.user_data["next_pending"] = {"data": data, "label": label}
+    return kbd(with_probes([("✍️ Записать ответ", "note"), (label, data)]))
+
+
+def route_keyboard(lesson: dict, branch: dict) -> InlineKeyboardMarkup:
+    """Buttons are labelled with what the child might have said, so the parent
+    recognises the answer instead of guessing which topic fits it."""
     level3_map = {item["id"]: item for item in lesson["level3"]}
     routes = routes_for(branch, level3_map)
-    buttons = with_probes([(f"➡️ {r['label']}", f"l3:{i}") for i, r in enumerate(routes)])
+    buttons = [(f"➡️ {r['label']}", f"l3:{i}") for i, r in enumerate(routes)]
+    if lesson.get("one_question_per_screen"):
+        buttons.append(("✍️ Записать ответ", "note"))
+    return kbd(with_probes(buttons))
 
-    text += "\n\nЧто ответил ребёнок?"
-    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
+
+async def follow_up_2(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
+    """Second question of a paused branch, after the child answered the first."""
+    q = update.callback_query
+    await q.answer()
+    lesson = current_lesson(ctx)
+    branch = current_branch(ctx, lesson) if lesson else None
+    if branch is None or not branch.get("follow_up_2"):
+        return await start(update, ctx)
+    ctx.user_data.pop("next_pending", None)
+    text = (f"🌿 Спросите дальше:\n\n<b>«{e(branch['follow_up_2'])}»</b>"
+            "\n\nЧто ответил ребёнок?")
+    await q.edit_message_text(text, reply_markup=route_keyboard(lesson, branch), parse_mode="HTML")
     return LEVEL2
 
 
@@ -673,13 +781,33 @@ async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         logger.warning("Unresolvable route %r in lesson %r", q.data, lesson["lesson_id"])
         return await show_closing(update, ctx)
 
-    level3_item = level3_map[route["to"]]
     ctx.user_data["level3_id"] = route["to"]
+    ctx.user_data["level3_say"] = route["say"]
+    return await show_level3_screen(update, ctx, 0)
 
-    text = level3_text(level3_item, route["say"])
 
-    buttons = with_probes([("Завершить урок 🎯", "closing")])
-    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
+async def next_level3_screen(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
+    await update.callback_query.answer()
+    return await show_level3_screen(update, ctx, ctx.user_data.get("level3_screen", 0) + 1)
+
+
+async def show_level3_screen(update: Update, ctx: ContextTypes.DEFAULT_TYPE, index: int) -> int:
+    q = update.callback_query
+    lesson = current_lesson(ctx)
+    level3_item = {item["id"]: item for item in (lesson or {}).get("level3", [])}.get(
+        ctx.user_data.get("level3_id"))
+    if level3_item is None:
+        return await show_closing(update, ctx)
+    screens = level3_screens(lesson, level3_item, ctx.user_data.get("level3_say"))
+    index = min(index, len(screens) - 1)
+    ctx.user_data["level3_screen"] = index
+
+    if index + 1 < len(screens):
+        markup = next_keyboard(ctx, "next_l3", screens[index + 1][0])
+    else:
+        ctx.user_data.pop("next_pending", None)
+        markup = kbd(with_probes([("Завершить урок 🎯", "closing")]))
+    await q.edit_message_text(screens[index][1], reply_markup=markup, parse_mode="HTML")
     return LEVEL3
 
 
@@ -687,6 +815,7 @@ async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
+    ctx.user_data.pop("next_pending", None)
     lesson = current_lesson(ctx)
     if lesson is None:
         return await start(update, ctx)
@@ -831,9 +960,14 @@ async def show_stimulus(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     if not works:
         return
 
-    lines = ["📚 <b>Чем можно заменить историю</b>\n",
-             "Эти книги задают тот же вопрос. Прочитайте любую — и возвращайтесь "
-             "к кнопке «Готово, прочитали».\n"]
+    if lesson.get("source"):
+        # The questions follow the excerpt, so these are for another evening.
+        lines = ["📚 <b>Что ещё почитать на эту тему</b>\n",
+                 "Эти книги задают тот же вопрос — для другого вечера.\n"]
+    else:
+        lines = ["📚 <b>Чем можно заменить историю</b>\n",
+                 "Эти книги задают тот же вопрос. Прочитайте любую — и возвращайтесь "
+                 "к кнопке «Готово, прочитали».\n"]
     for w in works:
         author = f" — {e(w['author'])}" if w.get("author") else ""
         lines.append(f"<b>«{e(w['title'])}»</b>{author}\n{e(w.get('why', ''))}\n")
@@ -874,9 +1008,14 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     if awaiting and text:
         if awaiting == "note":
             total = append_note(update, ctx, text)
+            # Mid-lesson, carry the way on down here so the parent need not
+            # scroll back up to the question for it.
+            pending = ctx.user_data.get("next_pending")
+            onward = kbd([(pending["label"], pending["data"])]) if isinstance(pending, dict) else None
             await update.message.reply_text(
                 f"Записала. Всего у вас сохранено ответов: {total}.\n\n"
-                f"Посмотреть — /notes"
+                f"Посмотреть — /notes",
+                reply_markup=onward,
             )
         elif awaiting == "signup":
             append_signup(update, ctx, text)
@@ -1123,10 +1262,14 @@ def main() -> None:
             ],
             LEVEL2: [
                 CallbackQueryHandler(level2_answer, pattern=r"^l3:"),
+                CallbackQueryHandler(follow_up_2, pattern=r"^next_q$"),
+                CallbackQueryHandler(ask_for_note, pattern=r"^note$"),
                 CallbackQueryHandler(show_probes, pattern=r"^probes$"),
             ],
             LEVEL3: [
                 CallbackQueryHandler(show_closing, pattern=r"^closing$"),
+                CallbackQueryHandler(next_level3_screen, pattern=r"^next_l3$"),
+                CallbackQueryHandler(ask_for_note, pattern=r"^note$"),
                 CallbackQueryHandler(show_probes, pattern=r"^probes$"),
             ],
             CLOSING: [
