@@ -132,7 +132,7 @@
       "title": "Ахиллес и черепаха",
       "question": "Ахиллес бежит в десять раз быстрее черепахи и даёт ей фору. Пока он добегает до её места, она чуть-чуть уползла вперёд. Он добегает туда — она снова чуть уползла. И так без конца. Как ты думаешь, догонит ли он её?",
       "follow_up": "В жизни догонит, это видно на любой беговой дорожке. Как ты думаешь, где ошибка в рассуждении?",
-      "follow_up_hint": "Если ребёнок ответит «не знаю», ничего страшного. Не подсказывайте ответ — просто подождите немного, мысль часто приходит не сразу."
+      "follow_up_hint": "Правильного ответа здесь нет — его не знают и философы. «Не знаю» — тоже нормальный ответ. Можно порассуждать вместе: поделитесь своей догадкой и спросите, что ребёнок о ней думает."
     },
     {
       "id": "level3b",
@@ -217,19 +217,23 @@
         "title": "The Infinite Hotel Paradox — TED-Ed",
         "url": "https://www.youtube.com/watch?v=Uj3_KqkI9Zo",
         "audience": "ребёнок",
-        "duration": "анимация, 6 минут"
+        "duration": "анимация, 6 минут",
+        "lang": "en",
+        "subs_ru": true
       },
       {
         "title": "Hilbert's Infinite Hotel — 60-Second Adventures in Thought",
         "url": "https://www.youtube.com/watch?v=faQBrAQ87l4",
         "audience": "ребёнок",
-        "duration": "одна минута"
+        "duration": "одна минута",
+        "lang": "en"
       },
       {
         "title": "Zeno's Paradox — Achilles And The Tortoise",
         "url": "https://www.youtube.com/watch?v=3vNlf2zGLaE",
         "audience": "ребёнок",
-        "duration": "короткая анимация"
+        "duration": "короткая анимация",
+        "lang": "en"
       }
     ],
     "books": [

@@ -133,7 +133,7 @@
       "say": "Со мной так бывает: когда я жду в очереди без телефона, я вдруг замечаю то, чего обычно не вижу. Например, какие смешные шапки у людей вокруг.",
       "question": "А что ты замечаешь, когда тебе нечего делать?",
       "follow_up": "Как ты думаешь, почему так получается?",
-      "follow_up_hint": "Если ребёнок ответит «не знаю», ничего страшного. Не подсказывайте ответ — просто подождите немного, мысль часто приходит не сразу.",
+      "follow_up_hint": "Правильного ответа здесь нет — его не знают и философы. «Не знаю» — тоже нормальный ответ. Можно порассуждать вместе: поделитесь своей догадкой и спросите, что ребёнок о ней думает.",
       "hint": "Пример ниже — образец. Если у вас есть похожий случай из жизни, расскажите лучше его."
     },
     {
@@ -221,19 +221,22 @@
         "title": "You Need to Be Bored. Here is Why.",
         "url": "https://www.youtube.com/watch?v=orQKfIXMiA8",
         "audience": "родитель",
-        "duration": "Harvard Business Review"
+        "duration": "Harvard Business Review",
+        "lang": "en"
       },
       {
         "title": "What Boredom Teaches Us — James Danckert",
         "url": "https://www.youtube.com/watch?v=ncIwhKk3smM",
         "audience": "родитель",
-        "duration": "TEDx, исследователь скуки"
+        "duration": "TEDx, исследователь скуки",
+        "lang": "en"
       },
       {
         "title": "The Benefits of Boredom — Cindy Foley",
         "url": "https://www.youtube.com/watch?v=ckxiJDnlmeA",
         "audience": "родитель",
-        "duration": "TEDx"
+        "duration": "TEDx",
+        "lang": "en"
       }
     ],
     "books": [

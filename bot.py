@@ -895,6 +895,23 @@ def chunk_blocks(blocks: list[str], limit: int = 3500) -> list[str]:
     return chunks
 
 
+VIDEO_LANGUAGES = {"ru": "рус.", "en": "англ.", "none": "без слов"}
+
+
+def video_language(video: dict) -> str:
+    """What the parent will hear, so an English video is no surprise.
+
+    YouTube may auto-dub a video into Russian for a Russian viewer, so the
+    original language alone would mislead; say what else is on offer.
+    """
+    label = VIDEO_LANGUAGES[video["lang"]]
+    if video.get("subs_ru"):
+        label += ", есть русские субтитры"
+    elif video.get("dub_ru"):
+        label += ", есть русская автоозвучка"
+    return label
+
+
 async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     q = update.callback_query
     await q.answer()
@@ -925,8 +942,9 @@ async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) ->
     if videos:
         lines = []
         for v in videos:
-            audience = f" ({e(v['audience'])})" if v.get("audience") else ""
-            lines.append(f'• <a href="{e(v["url"])}">{e(v["title"])}</a>{audience}')
+            audience = f" · {e(v['audience'])}" if v.get("audience") else ""
+            lines.append(f'• <a href="{e(v["url"])}">{e(v["title"])}</a>'
+                         f' ({video_language(v)}){audience}')
         blocks.append("🎥 <b>Видео</b>\n" + "\n".join(lines))
 
     buttons = [("🏠 Главное меню", "restart")]

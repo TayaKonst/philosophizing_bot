@@ -138,7 +138,7 @@
       "title": "Собака-робот",
       "question": "Представь собаку-робота: она виляет хвостом, лает, приносит мячик, никогда не болеет и не просится гулять. Как ты думаешь, она может заменить живую собаку?",
       "follow_up": "А чего у неё не будет, что есть у живой?",
-      "follow_up_hint": "Если ребёнок ответит «не знаю», ничего страшного. Не подсказывайте ответ — просто подождите немного, мысль часто приходит не сразу."
+      "follow_up_hint": "Правильного ответа здесь нет — его не знают и философы. «Не знаю» — тоже нормальный ответ. Можно порассуждать вместе: поделитесь своей догадкой и спросите, что ребёнок о ней думает."
     },
     {
       "id": "level3b",
@@ -230,19 +230,22 @@
         "title": "Artificial Intelligence & Personhood: Crash Course Philosophy #23",
         "url": "https://www.youtube.com/watch?v=39EdqUbj92U",
         "audience": "родитель",
-        "duration": "9 минут, на английском"
+        "duration": "9 минут",
+        "lang": "en"
       },
       {
         "title": "Nozick's Experience Machine",
         "url": "https://www.youtube.com/watch?v=Ox70HnoyQe8",
         "audience": "родитель",
-        "duration": "короткая лекция"
+        "duration": "короткая лекция",
+        "lang": "en"
       },
       {
         "title": "The Experience Machine — разбор возражений",
         "url": "https://www.youtube.com/watch?v=YQgeUfDoAmA",
         "audience": "родитель",
-        "duration": "подробно"
+        "duration": "подробно",
+        "lang": "en"
       }
     ],
     "books": [

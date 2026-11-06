@@ -115,7 +115,7 @@
       "say": "В детстве мне не нравилась одна картина у бабушки, а сейчас я вижу, какая она красивая.",
       "question": "Как ты думаешь, можно ошибиться, когда говоришь, что что-то некрасивое?",
       "follow_up": "А как это понять?",
-      "follow_up_hint": "Если ребёнок ответит «не знаю», ничего страшного. Не подсказывайте ответ — просто подождите немного, мысль часто приходит не сразу."
+      "follow_up_hint": "Правильного ответа здесь нет — его не знают и философы. «Не знаю» — тоже нормальный ответ. Можно порассуждать вместе: поделитесь своей догадкой и спросите, что ребёнок о ней думает."
     },
     {
       "id": "level3b",
@@ -195,19 +195,24 @@
         "title": "Art Appreciation for Kids — портреты Фриды Кало, Пикассо, Боттеро",
         "url": "https://www.youtube.com/watch?v=N35bY7EVAyg",
         "audience": "ребёнок",
-        "duration": "смотреть вместе"
+        "duration": "смотреть вместе",
+        "lang": "en"
       },
       {
         "title": "A Darwinian theory of beauty — Denis Dutton",
         "url": "https://www.youtube.com/watch?v=PktUzdnBqWI",
         "audience": "родитель",
-        "duration": "TED, с анимацией"
+        "duration": "TED, с анимацией",
+        "lang": "en",
+        "subs_ru": true
       },
       {
         "title": "How your brain decides what is beautiful",
         "url": "https://www.youtube.com/watch?v=Wgt8QUHQjw8",
         "audience": "родитель",
-        "duration": "TED"
+        "duration": "TED",
+        "lang": "en",
+        "subs_ru": true
       }
     ],
     "books": [

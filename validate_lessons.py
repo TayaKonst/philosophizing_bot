@@ -48,12 +48,18 @@ NOT_RENDERED = {
     "url",
     "one_question_per_screen",
     "book",
+    "lang",
+    "subs_ru",
+    "dub_ru",
 }
 
 TELEGRAM_LIMIT = 4096
 
 # Marks a YouTube search-results page rather than a specific video.
 SEARCH_URL = "results?search_query"
+
+# Must match bot.VIDEO_LANGUAGES.
+VIDEO_LANGS = {"ru", "en", "none"}
 
 
 class Report:
@@ -220,9 +226,12 @@ def check_structure(lesson: dict, rep: Report) -> None:
                      f"rendered — list it in parent_section.books instead")
     videos = parent.get("videos", [])
     for i, v in enumerate(videos):
-        for field in ("title", "url"):
+        for field in ("title", "url", "lang"):
             if field not in v:
                 rep.error(f"parent_section.videos[{i}]: missing {field!r}")
+        # The bot names the language next to each link; an unknown code would crash it.
+        if v.get("lang") not in VIDEO_LANGS:
+            rep.error(f"parent_section.videos[{i}]: lang must be one of {sorted(VIDEO_LANGS)}")
         url = v.get("url", "")
         # A search-results page is a placeholder. A parent can work with one;
         # handing one to a child is handing them nothing.
