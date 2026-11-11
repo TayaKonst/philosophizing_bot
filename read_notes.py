@@ -70,7 +70,8 @@ def main() -> int:
             continue
         for r in items:
             branch = f" [{r['branch']}]" if r.get("branch") else ""
-            print(f"  · {r['text']}{branch}")
+            mark = "вопрос ребёнка: " if r.get("kind") == "question" else ""
+            print(f"  · {mark}{r['text']}{branch}")
 
     return 0
 

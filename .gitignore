@@ -8,3 +8,5 @@ notes.jsonl
 signups.jsonl
 completions.jsonl
 conversations.pickle
+steps.jsonl
+feedback.jsonl

@@ -3,6 +3,7 @@
 Ведёт родителей через философские диалоги с детьми.
 """
 
+import asyncio
 import html
 import json
 import logging
@@ -120,21 +121,25 @@ def save_users(users: dict) -> None:
     tmp.replace(USERS_FILE)
 
 
-def remember_user(update: Update) -> None:
+def remember_user(update: Update) -> bool:
     """Record who talked to the bot, so they can be reached later.
 
     Telegram has no API for listing a bot's users: a chat_id is only
     learnable when the person writes first. Losing this file means losing
     the audience for good. Failures are logged, never raised — bookkeeping
     must not cost anyone their lesson.
+
+    Returns True for someone the bot has never met, so they get the whole
+    introduction once.
     """
     user, chat = update.effective_user, update.effective_chat
     if user is None or chat is None:
-        return
+        return False
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     try:
         users = load_users()
+        first = str(chat.id) not in users
         record = users.get(str(chat.id)) or {"first_seen": now, "starts": 0}
         record.update(
             username=user.username,
@@ -147,6 +152,8 @@ def remember_user(update: Update) -> None:
         save_users(users)
     except (OSError, ValueError) as exc:
         logger.warning("Could not record chat %s: %s", chat.id, exc)
+        return False
+    return first
 
 
 # ── What the child said ──────────────────────────────────────────────
@@ -161,11 +168,20 @@ NOTE_PROMPT = (
 )
 
 
-def append_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -> int:
-    """Append one answer to the corpus. Returns how many this chat has saved.
+QUESTION_PROMPT = (
+    "🙋 Напишите одним сообщением, какой вопрос задал ребёнок.\n\n"
+    "Лучше дословно. Отвечать на него сразу не нужно: к нему можно вернуться "
+    "в другой раз — а из таких вопросов вырастают новые уроки."
+)
 
-    Append-only JSON Lines rather than one rewritten JSON: the file only ever
-    grows, and a crash mid-write can cost the last line instead of the lot.
+
+def append_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str,
+                kind: str = "answer") -> int:
+    """Append one answer, or one of the child's own questions, to the corpus.
+
+    Returns how many this chat has saved. Append-only JSON Lines rather than
+    one rewritten JSON: the file only ever grows, and a crash mid-write can
+    cost the last line instead of the lot.
     """
     chat = update.effective_chat
     lesson = current_lesson(ctx) or {}
@@ -177,6 +193,7 @@ def append_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -> in
         "lesson_title": lesson.get("title"),
         "age_group": lesson.get("age_group"),
         "branch": branch.get("label"),
+        "kind": kind,
         "text": text,
     }
     with open(NOTES_FILE, "a", encoding="utf-8") as f:
@@ -239,6 +256,30 @@ def record_completion(update: Update, lesson: dict) -> None:
             save_users(users)
     except (OSError, ValueError) as exc:
         logger.warning("Could not mark %s complete for %s: %s", lesson_id, chat.id, exc)
+
+
+STEPS_FILE = Path(__file__).parent / "steps.jsonl"
+
+
+def record_step(update: Update, lesson: dict, step: str, detail: str | None = None) -> None:
+    """Note how far into a lesson a family got.
+
+    Completions alone say which lessons get finished, not where the others
+    stop. One line per screen reached — story read, answer chosen, ending
+    reached — is enough to see where a lesson loses people.
+    """
+    chat = update.effective_chat
+    try:
+        with open(STEPS_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps({
+                "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "chat_id": chat.id if chat else None,
+                "lesson_id": lesson.get("lesson_id"),
+                "step": step,
+                "detail": detail,
+            }, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        logger.warning("Could not record step: %s", exc)
 
 
 def completed_lessons(chat_id: int) -> set[str]:
@@ -310,6 +351,166 @@ def has_signed_up(chat_id: int) -> bool:
     return False
 
 
+# ── How the conversation went ────────────────────────────────────────
+FEEDBACK_FILE = Path(__file__).parent / "feedback.jsonl"
+
+RATE_PROMPT = "Как прошёл разговор? Одно нажатие — так уроки становятся лучше."
+
+RATINGS = {
+    "good": "🔥 Разговорились",
+    "short": "🙂 Отвечал коротко",
+    "bad": "😕 Не получилось",
+}
+
+REMIND_AFTER = timedelta(days=2)
+
+
+def rating_reply(rating: str, lesson: dict) -> str:
+    """What to try next, given how this one went."""
+    if rating == "good":
+        return (
+            "Здорово! Если ребёнок сказал что-то, что хочется сохранить, — "
+            "запишите это кнопкой выше.\n\n"
+            "Следующий разговор можно через несколько дней: регулярность важнее, "
+            "чем длина."
+        )
+    if rating == "short":
+        return (
+            "Короткие ответы — это нормально, особенно в первых разговорах.\n\n"
+            "В следующий раз попробуйте две вещи: подольше ждать после вопроса "
+            "и хотя бы раз спросить «А почему ты так думаешь?». Если ребёнок "
+            "говорит «не знаю», откройте подсказку «🤷 Если «не знаю»»."
+        )
+    thought = (lesson.get("closing") or {}).get("thought_prompt")
+    text = "Так бывает, и это не провал: не каждый вечер подходит для разговора.\n\n"
+    if thought:
+        text += (
+            "Попробуйте мини-версию: в другой день, за ужином или по дороге, "
+            f"задайте только один вопрос — <b>«{e(thought)}»</b> — и просто "
+            "послушайте. Пять минут разговора — уже философия."
+        )
+    else:
+        text += "Попробуйте в другой день задать только главный вопрос и просто послушать."
+    return text
+
+
+async def rate_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Record how the conversation went and answer with what to try next.
+
+    Works outside the conversation, so the buttons still answer after the
+    parent has moved on to the menu or another lesson.
+    """
+    q = update.callback_query
+    await q.answer()
+    try:
+        _, lesson_id, rating = q.data.split(":")
+    except ValueError:
+        return
+    if rating not in RATINGS:
+        return
+    lesson = LESSONS.get(lesson_id) or {}
+    chat = update.effective_chat
+    try:
+        with open(FEEDBACK_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps({
+                "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "chat_id": chat.id if chat else None,
+                "lesson_id": lesson_id,
+                "rating": rating,
+            }, ensure_ascii=False) + "\n")
+    except OSError as exc:
+        logger.warning("Could not record feedback: %s", exc)
+
+    text = f"{RATINGS[rating]}\n\n{rating_reply(rating, lesson)}"
+    markup = kbd([("⏰ Напомнить через два дня", f"remind:{lesson_id}")])
+    await q.edit_message_text(text, reply_markup=markup, parse_mode="HTML")
+
+
+async def set_reminder(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Ask to be reminded: one message, two days later, then nothing more.
+
+    Opt-in and one-off on purpose. Kept in users.json rather than in the job
+    queue, so a restart of the bot does not forget it.
+    """
+    q = update.callback_query
+    await q.answer()
+    chat = update.effective_chat
+    lesson_id = q.data.split(":", 1)[1]
+    if chat is None:
+        return
+    try:
+        users = load_users()
+        record = users.get(str(chat.id))
+        if record is None:
+            return
+        due = datetime.now(timezone.utc) + REMIND_AFTER
+        record["remind_at"] = due.isoformat(timespec="seconds")
+        record["remind_lesson"] = lesson_id
+        save_users(users)
+    except (OSError, ValueError) as exc:
+        logger.warning("Could not set reminder for %s: %s", chat.id, exc)
+        return
+    await q.edit_message_text(
+        "⏰ Хорошо, напомню через два дня — один раз.\n\n"
+        "Маленькая привычка работает лучше большой: пять минут разговора "
+        "за ужином — уже достаточно."
+    )
+
+
+def reminder_message(lesson: dict) -> tuple[str, InlineKeyboardMarkup]:
+    """The reminder itself: a tiny version first, a whole lesson second."""
+    text = "🦉 <b>Напоминание</b>\n\nСегодня можно поговорить с ребёнком — хватит пяти минут.\n\n"
+    thought = (lesson.get("closing") or {}).get("thought_prompt")
+    if thought:
+        text += f"Мини-версия — один вопрос за ужином или по дороге:\n<b>«{e(thought)}»</b>\n\n"
+    following = next_lesson_for(lesson) if lesson else None
+    if following:
+        text += f"А если есть время на целый урок — следующий: «{e(following['title'])}»."
+    return text, kbd([("🦉 Начать разговор", "go_start")])
+
+
+async def send_due_reminders(app: Application) -> None:
+    """Deliver every reminder whose time has come.
+
+    Due entries are cleared and saved before anything is sent, with no await
+    in between, so a slow or failing send can never deliver one twice.
+    """
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    try:
+        users = load_users()
+        due = [(cid, r.get("remind_lesson")) for cid, r in users.items()
+               if r.get("remind_at") and r["remind_at"] <= now and not r.get("blocked")]
+        if not due:
+            return
+        for cid, _ in due:
+            users[cid].pop("remind_at", None)
+            users[cid].pop("remind_lesson", None)
+        save_users(users)
+    except (OSError, ValueError) as exc:
+        logger.warning("Could not read reminders: %s", exc)
+        return
+
+    for cid, lesson_id in due:
+        text, markup = reminder_message(LESSONS.get(lesson_id or "") or {})
+        try:
+            await app.bot.send_message(int(cid), text, reply_markup=markup, parse_mode="HTML")
+        except Exception as exc:  # a blocked chat must not stop the others
+            logger.warning("Could not deliver reminder to %s: %s", cid, exc)
+
+
+REMINDER_CHECK_SECONDS = 600
+
+
+async def reminder_loop(app: Application) -> None:
+    """Check for due reminders every few minutes, for as long as the bot runs."""
+    while True:
+        await asyncio.sleep(REMINDER_CHECK_SECONDS)
+        try:
+            await send_due_reminders(app)
+        except Exception:  # the loop must outlive any one bad pass
+            logger.exception("Reminder pass failed")
+
+
 async def track_membership(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """Record a block or an unblock the moment it happens.
 
@@ -339,18 +540,112 @@ async def track_membership(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> No
 
 
 # ── Onboarding ───────────────────────────────────────────────────────
-HOW_IT_WORKS = (
-    "🦉 <b>Как это работает</b>\n\n"
-    "Бот не разговаривает с ребёнком — разговариваете вы. Бот даёт вам сценарий "
-    "и подсказывает, куда вести разговор.\n\n"
-    "1️⃣ Вы читаете ребёнку короткую историю вслух.\n"
-    "2️⃣ Задаёте вопрос, который предложит бот.\n"
-    "3️⃣ Отмечаете кнопкой, что ответил ребёнок — и получаете следующий вопрос, "
-    "подобранный под его ответ.\n"
-    "4️⃣ В конце — что вы обсудили, и раздел для родителей: философы, книги, видео.\n\n"
-    "Один разговор занимает 10-20 минут. Правильных ответов здесь нет: "
-    "думает ребёнок, а бот помогает вам не растеряться."
+# What the bot is, how the course climbs, and what matters most. Shown in
+# full on the first /start and again under "Как это работает".
+ONBOARDING = (
+    "🦉 <b>Философия для детей</b>\n\n"
+    "Этот бот помогает вести с ребёнком философские разговоры: о дружбе, правде, "
+    "страхе, красоте, о том, что честно, а что нет.\n\n"
+    "Бот не разговаривает с ребёнком — разговариваете вы. Вы читаете вслух короткую "
+    "историю, задаёте вопрос, отмечаете кнопкой, что ответил ребёнок, — и бот "
+    "подсказывает, куда повести разговор дальше. Один разговор занимает 10–20 минут.\n\n"
+    "🤝 <b>Здесь умышленно нет искусственного интеллекта.</b> Мне как автору курса "
+    "важно, чтобы это был живой разговор родителя и ребёнка. Основа философской "
+    "практики — умение думать самому, по-человечески, и учиться этому должны оба. "
+    "Поэтому здесь нет готовых ответов: только схема и подсказки, как можно повести "
+    "разговор. А все истории, вопросы, примеры и подсказки заранее написаны "
+    "и проверены мной — автором курса и преподавателем философии.\n\n"
+    "Правильных ответов здесь нет. Цель не в том, чтобы ребёнок узнал, «как правильно», "
+    "а в том, чтобы он научился думать сам: замечать свою мысль, объяснять её "
+    "и проверять. И учится здесь не только ребёнок: вести такой разговор — тоже "
+    "умение, и вы будете осваивать его от урока к уроку.",
+
+    "📚 <b>Уроки идут от простого к сложному</b>\n\n"
+    "В каждой возрастной группе 12 уроков. Каждые три урока вы осваиваете одно новое "
+    "умение ведущего — так устроена философская практика с детьми. Откуда взялся "
+    "этот метод, можно прочитать по кнопке «📖 Откуда этот метод».\n\n"
+    "1️⃣ <b>Пересказать ответ</b> (уроки 1–3). Вы повторяете мысль ребёнка своими "
+    "словами: «Ты говоришь, что…» Ребёнок слышит, что его поняли, а не оценили, "
+    "и сам замечает, что именно сказал.\n\n"
+    "2️⃣ <b>Спросить «почему?»</b> (уроки 4–6). Мнение становится мыслью, когда "
+    "у него появляется причина. Причина, которую ребёнок нашёл сам, — это и есть "
+    "рассуждение.\n\n"
+    "3️⃣ <b>Попросить пример</b> (уроки 7–9). «А можешь привести пример?», «А бывает, "
+    "что не так?» Пример показывает, что ребёнок имел в виду, а случай «не так» "
+    "проверяет мысль на прочность.\n\n"
+    "4️⃣ <b>Найти возражение</b> (уроки 10–12). «А кто мог бы с тобой не согласиться? "
+    "Что бы он сказал?» Мысль становится крепче, когда её проверили чужим "
+    "возражением, а не только согласием.\n\n"
+    "В первых уроках бот даёт готовые реплики — их можно просто прочитать. Потом он "
+    "всё больше доверяет вам: сначала вы спрашиваете ребёнка сами, а реплика "
+    "остаётся запасной.\n\n"
+    "Умения вырастают одно из другого, поэтому, если хочется освоить философский "
+    "разговор целиком, лучше идти по порядку, с первого урока. Но это совет, "
+    "а не правило: любой урок можно открыть когда угодно — например, если его тема "
+    "волнует ребёнка прямо сейчас.",
+
+    "🎯 <b>Если пройти все уроки</b>\n\n"
+    "<b>Ребёнок научится</b> объяснять, почему он так думает, подбирать примеры "
+    "и замечать, где мысль не работает, слушать другое мнение и отвечать "
+    "на возражения — и задавать свои вопросы.\n\n"
+    "<b>Вы научитесь</b> вести разговор без готового сценария, задавать вопросы "
+    "вместо ответов и не оценивать ответ ребёнка, а помогать ему думать дальше.\n\n"
+    "🌱 <b>Главное правило: живой разговор важнее урока</b>\n\n"
+    "Если история зацепила ребёнка, если у него сразу появились свои вопросы, если "
+    "вы разговорились — идите за этим разговором. Вопросы в уроке нужны, чтобы помочь "
+    "начать, а не чтобы пройти их все по порядку. Можно уйти в сторону, можно "
+    "не дойти до конца: хороший разговор ценнее пройденного урока.\n\n"
+    "А после разговора, когда будет время, загляните в «Подробнее для родителей» "
+    "и «Подробнее о методе»: там философы, книги и приёмы, которые помогут "
+    "в следующий раз.",
 )
+
+
+# Where the practice comes from, told once, so the skill texts need no names.
+ORIGINS = (
+    "📖 <b>Откуда этот метод</b>\n\n"
+    "Философию с детьми как отдельное направление придумал американский философ "
+    "<b>Мэтью Липман</b> (1923–2010). Он заметил, что даже студенты университета "
+    "плохо умеют рассуждать, и решил, что учиться этому нужно гораздо раньше — "
+    "в детстве. Он написал для детей философскую повесть «Открытие Гарри "
+    "Стоттлмейера», а в 1974 году вместе с <b>Энн Маргарет Шарп</b> основал "
+    "Институт развития философии для детей. Их подход так и называется — "
+    "«Философия для детей». Главное в нём — сообщество исследования: дети вместе "
+    "с ведущим обсуждают вопросы, которые сами нашли в тексте.\n\n"
+    "<b>Гарет Мэтьюз</b>, американский философ, показал, что дети сами задают "
+    "настоящие философские вопросы — без подсказки взрослых. В книгах «Философия "
+    "и маленький ребёнок» и «Диалоги с детьми» он записал свои разговоры с детьми "
+    "о времени, знании, добре и зле.\n\n"
+    "<b>Оскар Бренифье</b>, французский философ-практик, ведёт философские занятия "
+    "с детьми и взрослыми во многих странах. Его метод строгий: ведущий просит "
+    "уточнить мысль, обосновать её и найти к ней возражение — и не даёт отделаться "
+    "общими словами. Для детей он написал серию книг с вопросами вроде «Что такое "
+    "жизнь?» и «Что такое свобода?».\n\n"
+    "<b>Питер Уорли</b> основал в Лондоне фонд The Philosophy Foundation, который "
+    "проводит философские занятия в школах. Его книга «Машина „если“» (The If "
+    "Machine) — готовые планы занятий для детей от 5 до 13 лет.\n\n"
+    "<b>Томас Вартенберг</b>, профессор философии из американского колледжа "
+    "Маунт-Холиок, предложил говорить с детьми о философии по книжкам с картинками. "
+    "Об этом его книга «Большие идеи для маленьких детей».\n\n"
+    "<b>Джана Мор Лоун</b> (Jana Mohr Lone) основала Центр философии для детей "
+    "при Вашингтонском университете в Сиэтле и написала книгу «Философский ребёнок».\n\n"
+    "Уроки этого бота опираются на то, что у них общее: правильных ответов нет; "
+    "ведущий не оценивает, а спрашивает; ребёнок сам ищет причины, примеры "
+    "и возражения; а лучший разговор начинается с вопроса, который зацепил ребёнка."
+)
+
+
+async def show_origins(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Sent as a new message, so whatever the parent was reading stays put."""
+    q = update.callback_query
+    if q is not None:
+        await q.answer()
+        await q.message.reply_text(ORIGINS, parse_mode="HTML")
+    elif update.message is not None:
+        await update.message.reply_text(ORIGINS, parse_mode="HTML")
+
+
+BTN_ORIGINS = ("📖 Откуда этот метод", "origins")
 
 
 PROBES = (
@@ -358,11 +653,11 @@ PROBES = (
     "Эти вопросы работают в любой момент и с любым ответом ребёнка — "
     "в том числе с тем, которого нет в списке кнопок.\n\n"
     "<b>Чтобы понять, что он имел в виду:</b>\n"
-    "«Что ты имел в виду, когда сказал…?»\n"
+    "«Что ты имеешь в виду?»\n"
     "«Можешь сказать это как-нибудь по-другому?»\n\n"
     "<b>Чтобы он сам поискал основание:</b>\n"
     "«А почему ты так думаешь?»\n"
-    "«Как ты к этому пришёл?»\n\n"
+    "«Что навело тебя на эту мысль?»\n\n"
     "<b>Чтобы проверить мысль на прочность:</b>\n"
     "«А это всегда так? Придумай случай, когда не так»\n"
     "«А если наоборот — что тогда?»\n\n"
@@ -378,14 +673,202 @@ PROBES = (
 )
 
 
+STUCK = (
+    "🤷 <b>Если ребёнок говорит «не знаю», молчит или шутит</b>\n\n"
+    "Это нормально, особенно в первых разговорах.\n\n"
+    "<b>«Не знаю»</b>\n"
+    "— Подождите пять–десять секунд. Часто «не знаю» значит «я ещё думаю».\n"
+    "— Сделайте вопрос меньше: «А если бы пришлось выбрать — да или нет?»\n"
+    "— Дайте два варианта: «Одни думают так, а другие — так. Тебе что ближе?»\n"
+    "— Скажите свою догадку и спросите: «А ты как думаешь, так может быть?»\n\n"
+    "<b>Молчит</b>\n"
+    "— Не повторяйте вопрос сразу: тишина — это тоже работа.\n"
+    "— Спросите про героя истории, а не про самого ребёнка: про героя говорить легче.\n\n"
+    "<b>Шутит</b>\n"
+    "— Примите шутку всерьёз: «А если правда так — что тогда?» В шутке часто есть мысль.\n\n"
+    "<b>Ребёнок устал или отвлекается</b>\n"
+    "— Остановитесь. Хороший разговор на пять минут лучше, чем трудный на пятнадцать. "
+    "К вопросу можно вернуться завтра за ужином.\n\n"
+    "<b>Ответа нет среди кнопок</b>\n"
+    "— Выберите самый похожий или «Другой ответ»: дальше подойдёт любой."
+)
+
+
+# One facilitation skill per stretch of the course, so a parent learns to
+# lead the talk instead of reading 24 scripts. Each lesson names its skill
+# in "skill"; the later the skill, the less the bot says for the parent.
+#   full      the ready reason is shown as a line to say
+#   ask_first the parent asks "why?" first, the line is a fallback
+#   hidden    the same, with the fallback under a spoiler
+SKILLS = {
+    "rephrase": {
+        "step": 1,
+        "name": "Пересказать ответ",
+        "how": "Прежде чем идти дальше, повторите мысль ребёнка своими словами: "
+               "«Ты говоришь, что…» — и проверьте: «Так?»",
+        "why": "Так ребёнок слышит, что его поняли, а не оценили, и сам замечает, "
+               "что именно сказал.",
+        "scaffold": "full",
+    },
+    "why": {
+        "step": 2,
+        "name": "Спросить «почему?»",
+        "how": "После ответа ребёнка спросите: «А почему ты так думаешь?» — и подождите. "
+               "Готовая реплика в этом уроке — запасная.",
+        "why": "Причина, которую ребёнок нашёл сам, — это и есть рассуждение. "
+               "Готовую он просто запомнит.",
+        "scaffold": "ask_first",
+    },
+    "example": {
+        "step": 3,
+        "name": "Попросить пример",
+        "how": "Когда ребёнок говорит что-то общее — «всегда», «никогда», «все», — "
+               "спросите: «А можешь привести пример?» или «А бывает, что не так?»",
+        "why": "Пример показывает, что ребёнок имел в виду, а случай «не так» "
+               "проверяет мысль на прочность.",
+        "scaffold": "ask_first",
+    },
+    "objection": {
+        "step": 4,
+        "name": "Найти возражение",
+        "how": "Спросите: «А кто мог бы с тобой не согласиться? Что бы он сказал?» "
+               "В конце урока бот подскажет, как возражал бы философ. Готовые "
+               "реплики в этом уроке спрятаны: откройте их, если понадобятся.",
+        "why": "Мысль становится крепче, когда её проверили чужим возражением, "
+               "а не только согласием.",
+        "scaffold": "hidden",
+    },
+}
+
+
+# The practice behind each skill, for the parent who wants to read up after
+# a talk: where it comes from, how to do it, what to avoid, how to see it work.
+METHOD = {
+    "rephrase": (
+        "Философская практика начинается не со спора, а с понимания: прежде чем "
+        "спорить с мыслью, её нужно услышать. И взрослые, и дети часто сами не замечают, "
+        "что именно сказали, — пересказ помогает это увидеть.",
+        ["Повторите ответ ребёнка его словами или чуть короче: «Ты говоришь, что…»",
+         "Проверьте: «Так?» — и дайте ребёнку себя поправить.",
+         "Если ответ длинный, спросите: «А если сказать это одной фразой?»"],
+        ["Не добавляйте в пересказ свою мысль: «Ты говоришь, что… и это правильно».",
+         "Не хвалите и не оценивайте ответ. «Молодец» звучит приятно, но ребёнок "
+         "быстро понимает, какой ответ вам нравится, и начинает угадывать."],
+        "Ребёнок поправляет ваш пересказ: «Нет, не так!» Это хороший знак: он следит "
+        "за своей мыслью.",
+    ),
+    "why": (
+        "Одно из главных умений мышления — давать основания, то есть объяснять, "
+        "почему ты так думаешь. Мнение без причины — это ещё не мысль, а только ответ.",
+        ["Спрашивайте «А почему ты так думаешь?» после любого ответа — и того, "
+         "с которым согласны, и того, с которым нет. Иначе ребёнок решит, что "
+         "«почему» значит «ты ошибся».",
+         "Подождите. Пауза в пять–десять секунд — это нормально.",
+         "Если причина названа, можно спросить ещё раз: «А почему это важно?»"],
+        ["Не подсказывайте причину сразу: сначала дайте ребёнку поискать её самому.",
+         "Не спорьте с причиной — сначала перескажите её."],
+        "Ребёнок сам начинает говорить «потому что…», не дожидаясь вопроса.",
+    ),
+    "example": (
+        "Пример — мост между общей мыслью и жизнью. Он показывает, что человек имел "
+        "в виду. А пример, где всё не так, — контрпример — проверяет, всегда ли мысль верна.",
+        ["Ловите общие слова: «всегда», «никогда», «все», «никто». После них "
+         "спрашивайте: «А можешь привести пример?»",
+         "Потом: «А бывает, что не так?»",
+         "Если пример не находится, предложите свой и спросите, подходит ли он."],
+        ["Не превращайте контрпример в ловушку: «Вот видишь, ты ошибся!» Если ребёнок "
+         "нашёл случай «не так», он не проиграл, а уточнил мысль."],
+        "Ребёнок начинает говорить «бывает, но не всегда» или «кроме…».",
+    ),
+    "objection": (
+        "Мысль крепнет, когда её проверяют чужой точкой зрения: нужно представить того, "
+        "кто не согласен, и ответить ему. Если после этого мысль изменилась, это не "
+        "поражение, а работа мышления.",
+        ["«А кто мог бы с тобой не согласиться? Что бы он сказал?»",
+         "«А что ты ему скажешь?»",
+         "Если ребёнок не может придумать возражение, предложите своё — и честно "
+         "выслушайте ответ."],
+        ["Не выдавайте возражение за правильный ответ: это проверка, а не приговор.",
+         "Не обязательно приходить к согласию. Честное «мы так и не решили» — тоже "
+         "хороший конец разговора."],
+        "Ребёнок сам говорит «а кто-то сказал бы…» — или меняет мысль и объясняет почему.",
+    ),
+}
+
+
+def method_text(skill_key: str) -> str:
+    """The longer read on one skill, as a philosophical practitioner sees it."""
+    skill, method = SKILLS[skill_key], METHOD[skill_key]
+    about, how, avoid, sign = method
+    return (
+        f"🎓 <b>{e(skill['name'])} — подробнее о методе</b>\n\n{e(about)}\n\n"
+        "<b>Как это делать</b>\n" + "\n".join(f"— {e(t)}" for t in how) + "\n\n"
+        "<b>Чего избегать</b>\n" + "\n".join(f"— {e(t)}" for t in avoid) + "\n\n"
+        f"<b>Как понять, что получается</b>\n{e(sign)}"
+    )
+
+
+async def show_method(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Sent as a new message, so the lesson step stays where it was."""
+    q = update.callback_query
+    await q.answer()
+    key = q.data.split(":", 1)[1]
+    if key in METHOD:
+        await q.message.reply_text(method_text(key), reply_markup=kbd([BTN_ORIGINS]),
+                                   parse_mode="HTML")
+
+
+def method_button(lesson: dict) -> list[tuple[str, str]]:
+    key = lesson.get("skill") or ""
+    return [("🎓 Подробнее о методе", f"method:{key}")] if key in METHOD else []
+
+
+def skill_text(lesson: dict) -> str:
+    """The facilitation skill of this lesson, for the parent before the talk."""
+    skill = SKILLS.get(lesson.get("skill") or "")
+    if not skill:
+        return ""
+    return (
+        f"🎓 <b>Умение этого урока: {e(skill['name'])}</b> "
+        f"(шаг {skill['step']} из {len(SKILLS)})\n\n"
+        f"{e(skill['how'])}\n\n"
+        f"<i>Зачем: {e(skill['why'])}</i>"
+    )
+
+
+def scaffold_of(lesson: dict) -> str:
+    return (SKILLS.get(lesson.get("skill") or "") or {}).get("scaffold", "full")
+
+
+def say_block(lesson: dict, say: str) -> str:
+    """The parent's ready reason, faded out as the course goes on."""
+    scaffold = scaffold_of(lesson)
+    if scaffold == "full":
+        return f"💬 Скажите:\n\n<b>«{e(say)}»</b>\n\n"
+    text = ("💬 Сначала спросите: <b>«А почему ты так думаешь?»</b>\n"
+            "<i>Подождите ответа. Запасная реплика, если понадобится")
+    if scaffold == "hidden":
+        return text + " (нажмите, чтобы открыть):</i>\n\n<tg-spoiler>«" + e(say) + "»</tg-spoiler>\n\n"
+    return text + ":</i>\n\n<b>«" + e(say) + "»</b>\n\n"
+
+
 # ── Helpers ──────────────────────────────────────────────────────────
+# The two help buttons share the last row, so help stays one tap away
+# without doubling the height of every keyboard.
+HELP_DATA = ("probes", "stuck")
+
+
 def kbd(buttons: list[tuple[str, str]], columns: int = 1) -> InlineKeyboardMarkup:
     """Build an InlineKeyboardMarkup from (text, callback_data) pairs."""
+    footer = [b for b in buttons if b[1] in HELP_DATA]
+    buttons = [b for b in buttons if b[1] not in HELP_DATA]
     rows = []
     for i in range(0, len(buttons), columns):
         rows.append(
             [InlineKeyboardButton(t, callback_data=d) for t, d in buttons[i : i + columns]]
         )
+    if footer:
+        rows.append([InlineKeyboardButton(t, callback_data=d) for t, d in footer])
     return InlineKeyboardMarkup(rows)
 
 
@@ -393,12 +876,13 @@ def kbd(buttons: list[tuple[str, str]], columns: int = 1) -> InlineKeyboardMarku
 # are reachable without scrolling up through a long lesson.
 BTN_START = "🦉 Начать разговор"
 BTN_PROBES = "🧭 Что спросить"
+BTN_STUCK = "🤷 Если «не знаю»"
 BTN_HELP = "❓ Как это работает"
 
 MAIN_KEYBOARD = ReplyKeyboardMarkup(
     [
-        [KeyboardButton(BTN_START)],
-        [KeyboardButton(BTN_PROBES), KeyboardButton(BTN_HELP)],
+        [KeyboardButton(BTN_START), KeyboardButton(BTN_HELP)],
+        [KeyboardButton(BTN_PROBES), KeyboardButton(BTN_STUCK)],
     ],
     resize_keyboard=True,
     is_persistent=True,
@@ -417,8 +901,8 @@ def e(value: object) -> str:
 
 
 def with_probes(buttons: list[tuple[str, str]]) -> list[tuple[str, str]]:
-    """Append the probes button, so help is one tap away at every step."""
-    return buttons + [("🧭 Что спросить", "probes")]
+    """Append the help buttons, so help is one tap away at every step."""
+    return buttons + [(BTN_PROBES, "probes"), (BTN_STUCK, "stuck")]
 
 
 def lessons_for_age(age_group: str) -> list[dict]:
@@ -549,7 +1033,7 @@ def next_lesson_for(lesson: dict) -> dict | None:
 # ── /start ───────────────────────────────────────────────────────────
 async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     """Greet the user and ask for the age group."""
-    remember_user(update)
+    first_visit = remember_user(update)
     ctx.user_data.clear()
 
     greeting = (
@@ -558,8 +1042,8 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     )
     age_prompt = "Выберите возрастную группу:"
     buttons = [
-        ("5-8 лет  ·  Первые вопросы", "age:5-8"),
-        ("9-12 лет  ·  Глубже", "age:9-12"),
+        ("5–8 лет  ·  Первые вопросы", "age:5-8"),
+        ("9–12 лет  ·  Глубже", "age:9-12"),
         ("❓ Как это работает", "how"),
     ]
 
@@ -567,9 +1051,14 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         # A message carries either reply or inline markup, never both, so the
         # greeting installs the standing keyboard and the age prompt follows
         # with its own buttons. Two messages, both of them saying something.
+        # Someone new gets the whole introduction in place of the greeting:
+        # what the bot is for, how the course climbs, what matters most.
+        intro = ONBOARDING if first_visit else (greeting,)
         await update.message.reply_text(
-            greeting, reply_markup=MAIN_KEYBOARD, parse_mode="HTML"
+            intro[0], reply_markup=MAIN_KEYBOARD, parse_mode="HTML"
         )
+        for text in intro[1:]:
+            await update.message.reply_text(text, parse_mode="HTML")
         await update.message.reply_text(age_prompt, reply_markup=kbd(buttons))
     elif update.callback_query:
         # The keyboard is already installed by now; edit in place instead of
@@ -597,9 +1086,12 @@ async def choose_age(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     finished = sum(1 for l in available if l["lesson_id"] in done)
 
     group_name = "Первые вопросы" if age == "5-8" else "Глубже"
-    text = f"📚 <b>{e(group_name)}</b> ({e(age)} лет)\n\n"
+    text = f"📚 <b>{e(group_name)}</b> ({e(age.replace('-', '–'))} лет)\n\n"
     if finished:
         text += f"Пройдено: {finished} из {len(available)}\n\n"
+    if not finished:
+        # The course climbs skill by skill; say so once more where the choice is made.
+        text += "Если вы здесь впервые, лучше начать с первого урока: умения ведущего идут по порядку.\n\n"
     text += "Выберите урок:"
     buttons = [
         (("✅ " if l["lesson_id"] in done else "🔹 ") + l["title"], f"lesson:{l['lesson_id']}")
@@ -624,9 +1116,10 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     ctx.user_data.pop("branch_id", None)
     ctx.user_data.pop("next_pending", None)
     ctx.user_data["branch_path"] = []  # track which branches child took
+    record_step(update, lesson, "start")
 
     # Intro
-    duration = lesson.get("duration_minutes", "10-15")
+    duration = lesson.get("duration_minutes", "10–15")
     intro = (
         f"🦉 <b>{e(lesson['title'])}</b>\n"
         f"Тема: {e(lesson['theme'])}  ·  {e(duration)} минут\n\n"
@@ -642,6 +1135,12 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
             f"{e(lesson['parent_setup'])}"
         )
         await q.message.reply_text(setup, parse_mode="HTML")
+
+    # The skill gets a message of its own: it is what the parent practises
+    # today, and it would drown at the bottom of a long setup.
+    if skill_text(lesson):
+        await q.message.reply_text(skill_text(lesson), reply_markup=kbd(method_button(lesson)),
+                                   parse_mode="HTML")
 
     # Story + button to proceed
     story_buttons = [("Готово, прочитали! ✅", "story_read")]
@@ -678,8 +1177,13 @@ async def story_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     lesson = current_lesson(ctx)
     if lesson is None:
         return await start(update, ctx)
+    record_step(update, lesson, "story")
 
-    text = f"❓ Спросите ребёнка:\n\n<b>«{e(lesson['main_question'])}»</b>\n\nВыберите, что ответил ребёнок:"
+    text = f"❓ Спросите ребёнка:\n\n<b>«{e(lesson['main_question'])}»</b>\n\n"
+    # A main question that is really two needs to say which one the buttons answer.
+    if lesson.get("main_question_hint"):
+        text += f"<i>{e(lesson['main_question_hint'])}</i>\n\n"
+    text += "Выберите, что ответил ребёнок:"
     buttons = with_probes([(b["label"], f"branch:{b['id']}") for b in lesson["branches"]])
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
     return LEVEL1
@@ -700,6 +1204,7 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         return await start(update, ctx)
     ctx.user_data["branch_id"] = branch_id
     ctx.user_data.setdefault("branch_path", []).append(branch_id)
+    record_step(update, lesson, "branch", branch_id)
 
     # Build follow-up text
     text = ""
@@ -708,9 +1213,10 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     if branch.get("parent_hint"):
         text += f"<i>{e(branch['parent_hint'])}</i>\n\n"
     # A child new to this often gives a bare answer with no reason, so the
-    # parent agrees and supplies one before asking anything further.
+    # parent supplies one before asking anything further — at first outright,
+    # later only once the child has had a go at finding one.
     if branch.get("say"):
-        text += f"💬 Скажите:\n\n<b>«{e(branch['say'])}»</b>\n\n"
+        text += say_block(lesson, branch["say"])
     text += f"🌿 Спросите дальше:\n\n<b>«{e(branch['follow_up_1'])}»</b>"
 
     # A question about the child's own life gets its own screen: nothing to
@@ -783,6 +1289,7 @@ async def level2_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
     ctx.user_data["level3_id"] = route["to"]
     ctx.user_data["level3_say"] = route["say"]
+    record_step(update, lesson, "level3", route["to"])
     return await show_level3_screen(update, ctx, 0)
 
 
@@ -836,16 +1343,27 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         conclusion = phil_conclusions.get(conclusion_key, phil_conclusions.get("open", {}))
         if conclusion and conclusion.get("text"):
             text += f"<b>Скажите ребёнку:</b>\n<i>{e(conclusion['text'])}</i>\n\n"
+            text += objection_block(lesson, conclusion_key, conclusion)
         common = phil_conclusions.get("common_ending")
         if common:
             text += f"<i>{e(common)}</i>\n\n"
 
+    # What we thought about, not what is right: one list serves every branch,
+    # so a verdict here would tell some children they were wrong.
     takeaways = closing.get("takeaways", [])
     if takeaways:
-        text += "<b>Что мы узнали:</b>\n"
+        text += "<b>О чём мы думали:</b>\n"
         for t in takeaways:
             text += f"💡 {e(t)}\n"
         text += "\n"
+
+    # Until now every question came from the adult.
+    text += (
+        "🙋 <b>Спросите напоследок:</b>\n"
+        f"<b>«{e(CHILD_QUESTION)}»</b>\n"
+        "<i>Отвечать сразу не нужно — можно подумать вместе в другой раз. "
+        "Запишите вопрос кнопкой ниже.</i>\n\n"
+    )
 
     thought = closing.get("thought_prompt") or closing.get("dinner_question")
     if thought:
@@ -859,7 +1377,8 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         text += f"<b>Философы за этой темой:</b> {names}\n"
         text += "Нажмите «Подробнее», чтобы узнать их идеи, книги и видео.\n"
 
-    buttons = [("✍️ Записать, что сказал ребёнок", "note")]
+    buttons = [("✍️ Записать, что сказал ребёнок", "note"),
+               ("🙋 Записать вопрос ребёнка", "question")]
     chat = update.effective_chat
     if chat and not has_signed_up(chat.id):
         buttons.append(("🎓 Хочу записать ребёнка в группу", "signup"))
@@ -870,7 +1389,29 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     buttons.append(("🏠 Главное меню", "restart"))
 
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
+    # A message of its own, so answering it leaves the closing untouched.
+    rate = [(label, f"rate:{lesson['lesson_id']}:{key}") for key, label in RATINGS.items()]
+    await q.message.reply_text(RATE_PROMPT, reply_markup=kbd(rate))
     return CLOSING
+
+
+CHILD_QUESTION = "А у тебя какой вопрос появился после нашего разговора?"
+
+
+def objection_block(lesson: dict, key: str, conclusion: dict) -> str:
+    """Somebody who would disagree, so the philosopher does not close the talk.
+
+    A philosopher agreeing with the child is an appeal to authority unless
+    another can be heard objecting. Written-out objections come first; from
+    the middle of the course on, a lesson without one still asks the child
+    to find one. The open ending has nobody to object to.
+    """
+    if conclusion.get("objection"):
+        return (f"🤔 <b>А вот возражение:</b>\n<i>{e(conclusion['objection'])}</i>\n"
+                "Спросите: <b>«А что ты на это скажешь?»</b>\n\n")
+    if key != "open" and SKILLS.get(lesson.get("skill") or "", {}).get("step", 0) >= 3:
+        return "🤔 Спросите: <b>«А кто мог бы с этим не согласиться? Что бы он сказал?»</b>\n\n"
+    return ""
 
 
 # ── Parent section ───────────────────────────────────────────────────
@@ -947,7 +1488,8 @@ async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) ->
                          f' ({video_language(v)}){audience}')
         blocks.append("🎥 <b>Видео</b>\n" + "\n".join(lines))
 
-    buttons = [("🏠 Главное меню", "restart")]
+    # After the talk is when there is time to read up on how to lead the next.
+    buttons = method_button(lesson) + [("🏠 Главное меню", "restart")]
     chunks = chunk_blocks(blocks)
 
     for i, chunk in enumerate(chunks):
@@ -997,16 +1539,22 @@ async def show_how_it_works(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> i
     """Explain the format before the parent commits to a lesson."""
     q = update.callback_query
     await q.answer()
-    buttons = [("⬅️ Назад", "back:start")]
-    await q.edit_message_text(HOW_IT_WORKS, reply_markup=kbd(buttons), parse_mode="HTML")
+    await q.edit_message_text(ONBOARDING[0], parse_mode="HTML")
+    for text in ONBOARDING[1:-1]:
+        await q.message.reply_text(text, parse_mode="HTML")
+    # The way back sits under the last one, where the reading ends.
+    await q.message.reply_text(ONBOARDING[-1], reply_markup=kbd([BTN_ORIGINS, ("⬅️ Назад", "back:start")]),
+                               parse_mode="HTML")
     return CHOOSE_AGE
 
 
 async def help_command(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """/help works anywhere, including in the middle of a lesson."""
+    for text in ONBOARDING[:-1]:
+        await update.message.reply_text(text, parse_mode="HTML")
     await update.message.reply_text(
-        HOW_IT_WORKS,
-        reply_markup=kbd([("🦉 Начать разговор", "go_start")]),
+        ONBOARDING[-1],
+        reply_markup=kbd([BTN_ORIGINS, ("🦉 Начать разговор", "go_start")]),
         parse_mode="HTML",
     )
 
@@ -1034,6 +1582,11 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
                 f"Записала. Всего у вас сохранено ответов: {total}.\n\n"
                 f"Посмотреть — /notes",
                 reply_markup=onward,
+            )
+        elif awaiting == "question":
+            append_note(update, ctx, text, kind="question")
+            await update.message.reply_text(
+                "Записала вопрос ребёнка. Посмотреть все записи — /notes"
             )
         elif awaiting == "signup":
             append_signup(update, ctx, text)
@@ -1077,6 +1630,16 @@ async def show_probes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text(PROBES, parse_mode="HTML")
 
 
+async def show_stuck(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """What to do when the child says "I don't know". Same rules as the probes."""
+    q = update.callback_query
+    if q is not None:
+        await q.answer()
+        await q.message.reply_text(STUCK, parse_mode="HTML")
+    elif update.message is not None:
+        await update.message.reply_text(STUCK, parse_mode="HTML")
+
+
 # ── Notes ────────────────────────────────────────────────────────────
 async def ask_for_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """Arm the next plain message to be saved rather than nudged."""
@@ -1087,6 +1650,15 @@ async def ask_for_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         await q.message.reply_text(NOTE_PROMPT)
     elif update.message is not None:
         await update.message.reply_text(NOTE_PROMPT)
+
+
+async def ask_for_question(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Arm the next plain message to be kept as the child's own question."""
+    ctx.user_data["awaiting"] = "question"
+    q = update.callback_query
+    if q is not None:
+        await q.answer()
+        await q.message.reply_text(QUESTION_PROMPT)
 
 
 async def ask_for_signup(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
@@ -1115,7 +1687,8 @@ async def show_notes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     lines = [f"✍️ Ваши записи — {len(notes)}\n"]
     for note in notes[-20:]:
         where = note.get("lesson_title") or "вне урока"
-        lines.append(f"• {where}\n  {note['text']}\n")
+        mark = "🙋 вопрос: " if note.get("kind") == "question" else ""
+        lines.append(f"• {where}\n  {mark}{note['text']}\n")
     if len(notes) > 20:
         lines.append(f"…показаны последние 20 из {len(notes)}.")
     await update.message.reply_text("\n".join(lines))
@@ -1167,6 +1740,15 @@ async def admin_report(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         top = Counter(r.get("lesson_title") or "?" for r in done).most_common(5)
         lines += [f"  • {title} — {n}" for title, n in top]
 
+    lines += funnel_lines(read_lines(STEPS_FILE), done)
+    lines += rating_lines(read_lines(FEEDBACK_FILE))
+
+    questions = [r for r in notes if r.get("kind") == "question"]
+    if questions:
+        lines += ["", f"🙋 Вопросов детей: {len(questions)}. Последние:"]
+        lines += [f"  • {r.get('lesson_title') or 'вне урока'}: {r.get('text')}"
+                  for r in questions[-5:]]
+
     ordered = sorted(users.items(), key=lambda kv: kv[1].get("first_seen") or "")
     lines += ["", f"👥 Кто запустил бота ({len(ordered)}):"]
     for cid, r in ordered[-20:]:
@@ -1183,6 +1765,45 @@ async def admin_report(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     # Plain text on purpose: usernames and whatever parents typed go straight
     # in, and none of it is worth escaping for the sake of bold headings.
     await update.message.reply_text("\n".join(lines))
+
+
+def funnel_lines(steps: list[dict], done: list[dict]) -> list[str]:
+    """Where each lesson loses families: started → answered → ending → finished.
+
+    Counted in families, not in taps: one parent going back and forth must
+    not look like five who left.
+    """
+    reached: dict[str, dict[str, set]] = {}
+    for r in steps:
+        per = reached.setdefault(r.get("lesson_id") or "?", {})
+        per.setdefault(r.get("step"), set()).add(r.get("chat_id"))
+    for r in done:
+        per = reached.setdefault(r.get("lesson_id") or "?", {})
+        per.setdefault("closing", set()).add(r.get("chat_id"))
+    started = {lid: per for lid, per in reached.items() if per.get("start")}
+    if not started:
+        return []
+    lines = ["", "🪜 Где уходят (семей: начали → ответили → завершение → до конца):"]
+    order = sorted(started.items(), key=lambda kv: -len(kv[1]["start"]))
+    for lid, per in order[:12]:
+        title = (LESSONS.get(lid) or {}).get("title", lid)
+        counts = [len(per.get(s, ())) for s in ("start", "branch", "level3", "closing")]
+        lines.append(f"  • {title}: " + " → ".join(map(str, counts)))
+    return lines
+
+
+def rating_lines(feedback: list[dict]) -> list[str]:
+    """How the conversations went, by lesson, as the parents marked them."""
+    if not feedback:
+        return []
+    by_lesson: dict[str, Counter] = {}
+    for r in feedback:
+        by_lesson.setdefault(r.get("lesson_id") or "?", Counter())[r.get("rating")] += 1
+    lines = ["", "Как прошло (🔥 / 🙂 / 😕):"]
+    for lid, c in sorted(by_lesson.items(), key=lambda kv: -sum(kv[1].values()))[:12]:
+        title = (LESSONS.get(lid) or {}).get("title", lid)
+        lines.append(f"  • {title}: {c['good']} / {c['short']} / {c['bad']}")
+    return lines
 
 
 # ── Errors ───────────────────────────────────────────────────────────
@@ -1219,17 +1840,33 @@ async def cancel(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
 # ── Main ─────────────────────────────────────────────────────────────
 async def set_commands(app: Application) -> None:
-    """Fill the in-app command menu so /start and /help are discoverable."""
+    """Fill the in-app command menu so /start and /help are discoverable.
+
+    Also starts the reminder loop, which needs the running event loop.
+    """
+    global _reminders
+    _reminders = asyncio.create_task(reminder_loop(app))
     await app.bot.set_my_commands(
         [
             BotCommand("start", "Начать разговор"),
             BotCommand("help", "Как это работает"),
             BotCommand("probes", "Что спросить, если разговор ушёл в сторону"),
+            BotCommand("stuck", "Если ребёнок говорит «не знаю»"),
+            BotCommand("method", "Откуда этот метод"),
             BotCommand("note", "Записать, что сказал ребёнок"),
             BotCommand("notes", "Мои записи"),
             BotCommand("group", "Занятия с автором бота"),
         ]
     )
+
+
+_reminders: asyncio.Task | None = None
+
+
+async def stop_reminders(app: Application) -> None:
+    """Cancel the reminder loop, so shutdown does not wait on its sleep."""
+    if _reminders is not None:
+        _reminders.cancel()
 
 
 def main() -> None:
@@ -1250,6 +1887,7 @@ def main() -> None:
         .token(token)
         .persistence(persistence)
         .post_init(set_commands)
+        .post_stop(stop_reminders)
         .build()
     )
 
@@ -1273,25 +1911,30 @@ def main() -> None:
                 CallbackQueryHandler(story_read, pattern=r"^story_read$"),
                 CallbackQueryHandler(show_stimulus, pattern=r"^stimulus$"),
                 CallbackQueryHandler(show_probes, pattern=r"^probes$"),
+                CallbackQueryHandler(show_stuck, pattern=r"^stuck$"),
             ],
             LEVEL1: [
                 CallbackQueryHandler(level1_answer, pattern=r"^branch:"),
                 CallbackQueryHandler(show_probes, pattern=r"^probes$"),
+                CallbackQueryHandler(show_stuck, pattern=r"^stuck$"),
             ],
             LEVEL2: [
                 CallbackQueryHandler(level2_answer, pattern=r"^l3:"),
                 CallbackQueryHandler(follow_up_2, pattern=r"^next_q$"),
                 CallbackQueryHandler(ask_for_note, pattern=r"^note$"),
                 CallbackQueryHandler(show_probes, pattern=r"^probes$"),
+                CallbackQueryHandler(show_stuck, pattern=r"^stuck$"),
             ],
             LEVEL3: [
                 CallbackQueryHandler(show_closing, pattern=r"^closing$"),
                 CallbackQueryHandler(next_level3_screen, pattern=r"^next_l3$"),
                 CallbackQueryHandler(ask_for_note, pattern=r"^note$"),
                 CallbackQueryHandler(show_probes, pattern=r"^probes$"),
+                CallbackQueryHandler(show_stuck, pattern=r"^stuck$"),
             ],
             CLOSING: [
                 CallbackQueryHandler(ask_for_note, pattern=r"^note$"),
+                CallbackQueryHandler(ask_for_question, pattern=r"^question$"),
                 CallbackQueryHandler(ask_for_signup, pattern=r"^signup$"),
                 CallbackQueryHandler(show_parent_section, pattern=r"^parent$"),
                 CallbackQueryHandler(choose_lesson, pattern=r"^lesson:"),
@@ -1306,6 +1949,8 @@ def main() -> None:
         fallbacks=[
             CommandHandler("cancel", cancel),
             CommandHandler("start", start),
+            # The buttons in /help, the nudge and the reminder, mid-lesson.
+            CallbackQueryHandler(start, pattern=r"^go_start$"),
             # Checked while a lesson is running, so the standing button
             # restarts instead of falling through to the nudge.
             MessageHandler(filters.Regex(f"^{BTN_START}$"), start),
@@ -1318,6 +1963,8 @@ def main() -> None:
     # interfere with a lesson in progress.
     app.add_handler(CommandHandler("help", help_command))
     app.add_handler(CommandHandler("probes", show_probes))
+    app.add_handler(CommandHandler("stuck", show_stuck))
+    app.add_handler(CommandHandler("method", show_origins))
     app.add_handler(CommandHandler("note", ask_for_note))
     app.add_handler(CommandHandler("notes", show_notes))
     app.add_handler(CommandHandler("group", ask_for_signup))
@@ -1328,12 +1975,19 @@ def main() -> None:
     # Probes and help change no conversation state, so the standing buttons
     # work mid-lesson and leave the parent exactly where they were.
     app.add_handler(MessageHandler(filters.Regex(f"^{BTN_PROBES}$"), show_probes))
+    app.add_handler(MessageHandler(filters.Regex(f"^{BTN_STUCK}$"), show_stuck))
     app.add_handler(MessageHandler(filters.Regex(f"^{BTN_HELP}$"), help_command))
     app.add_handler(MessageHandler(filters.ALL, nudge))
     # Before stale_button: these questions need no conversation state, so a
     # probes button from before a restart should still answer.
     app.add_handler(CallbackQueryHandler(show_probes, pattern=r"^probes$"))
+    app.add_handler(CallbackQueryHandler(show_stuck, pattern=r"^stuck$"))
     app.add_handler(CallbackQueryHandler(ask_for_note, pattern=r"^note$"))
+    app.add_handler(CallbackQueryHandler(ask_for_question, pattern=r"^question$"))
+    app.add_handler(CallbackQueryHandler(rate_lesson, pattern=r"^rate:"))
+    app.add_handler(CallbackQueryHandler(set_reminder, pattern=r"^remind:"))
+    app.add_handler(CallbackQueryHandler(show_method, pattern=r"^method:"))
+    app.add_handler(CallbackQueryHandler(show_origins, pattern=r"^origins$"))
     app.add_handler(CallbackQueryHandler(ask_for_signup, pattern=r"^signup$"))
     app.add_handler(CallbackQueryHandler(stale_button))
     app.add_error_handler(on_error)

@@ -47,6 +47,7 @@ NOT_RENDERED = {
     "audience",
     "url",
     "one_question_per_screen",
+    "skill",
     "book",
     "lang",
     "subs_ru",
@@ -60,6 +61,9 @@ SEARCH_URL = "results?search_query"
 
 # Must match bot.VIDEO_LANGUAGES.
 VIDEO_LANGS = {"ru", "en", "none"}
+
+# Must match bot.SKILLS.
+SKILLS = {"rephrase", "why", "example", "objection"}
 
 
 class Report:
@@ -106,6 +110,18 @@ def check_lengths(lesson: dict, rep: Report) -> None:
                    f"{src.get('part', '')}\n\n{lesson.get('story', '')}\n\n{src.get('note', '')}")
     if len(story_block) > TELEGRAM_LIMIT:
         rep.error(f"story: {len(story_block)} chars rendered, limit is {TELEGRAM_LIMIT}")
+
+    # The closing screen carries the conclusion, its objection, the takeaways
+    # and two questions; the longest conclusion is the one that counts.
+    concl = lesson.get("philosopher_conclusions") or {}
+    longest = max((len(v.get("text", "")) + len(v.get("objection", ""))
+                   for v in concl.values() if isinstance(v, dict)), default=0)
+    closing = lesson.get("closing") or {}
+    closing_len = (longest + len(concl.get("common_ending", "") or "")
+                   + sum(len(t) + 4 for t in closing.get("takeaways", []))
+                   + len(closing.get("thought_prompt", "")) + 900)
+    if closing_len > TELEGRAM_LIMIT:
+        rep.error(f"closing: about {closing_len} chars rendered, limit is {TELEGRAM_LIMIT}")
 
     setup = lesson.get("parent_setup", "")
     if len(setup) + 120 > TELEGRAM_LIMIT:
@@ -200,9 +216,21 @@ def check_structure(lesson: dict, rep: Report) -> None:
                               f"{key!r} has no entry in philosopher_conclusions")
         if "open" not in conclusions:
             rep.error("philosopher_conclusions: missing 'open' — used as the fallback")
+        # A conclusion no branch maps to is never shown — usually left over
+        # from a branch that was rewritten away.
+        reached = {k for b in branches for k in b.get("child_conclusion_maps_to") or []}
+        reached.add("open")
+        for key in conclusions:
+            if key != "common_ending" and key not in reached:
+                rep.error(f"philosopher_conclusions[{key}]: no branch maps to it, "
+                          f"so the bot never shows it")
     else:
         rep.warn("no philosopher_conclusions — the child never learns a philosopher "
                  "agreed with them")
+
+    if lesson.get("skill") not in SKILLS:
+        rep.warn(f"skill: {lesson.get('skill')!r} is not one of {sorted(SKILLS)} — the "
+                 f"lesson teaches the parent no facilitation skill and shows every line")
 
     # closing
     closing = lesson.get("closing") or {}
