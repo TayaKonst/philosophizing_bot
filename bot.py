@@ -882,7 +882,7 @@ BTN_HELP = "❓ Как это работает"
 MAIN_KEYBOARD = ReplyKeyboardMarkup(
     [
         [KeyboardButton(BTN_START), KeyboardButton(BTN_HELP)],
-        [KeyboardButton(BTN_PROBES), KeyboardButton(BTN_STUCK)],
+        [KeyboardButton(BTN_PROBES), KeyboardButton(BTN_ORIGINS[0])],
     ],
     resize_keyboard=True,
     is_persistent=True,
@@ -1040,33 +1040,72 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         "🦉 <b>Философия для детей</b>\n\n"
         "Этот бот поможет вам провести философский разговор с ребёнком."
     )
-    age_prompt = "Выберите возрастную группу:"
-    buttons = [
-        ("5–8 лет  ·  Первые вопросы", "age:5-8"),
-        ("9–12 лет  ·  Глубже", "age:9-12"),
-        ("❓ Как это работает", "how"),
-    ]
 
-    if update.message:
-        # A message carries either reply or inline markup, never both, so the
-        # greeting installs the standing keyboard and the age prompt follows
-        # with its own buttons. Two messages, both of them saying something.
-        # Someone new gets the whole introduction in place of the greeting:
-        # what the bot is for, how the course climbs, what matters most.
-        intro = ONBOARDING if first_visit else (greeting,)
+    if update.message and first_visit:
+        # A message carries either reply or inline markup, never both, so a
+        # one-line welcome installs the standing keyboard, and the
+        # introduction follows one screen at a time behind "Дальше".
+        await update.message.reply_text(WELCOME, reply_markup=MAIN_KEYBOARD)
         await update.message.reply_text(
-            intro[0], reply_markup=MAIN_KEYBOARD, parse_mode="HTML"
+            ONBOARDING[0], reply_markup=onboarding_markup(0, "s"), parse_mode="HTML"
         )
-        for text in intro[1:]:
-            await update.message.reply_text(text, parse_mode="HTML")
-        await update.message.reply_text(age_prompt, reply_markup=kbd(buttons))
+    elif update.message:
+        await update.message.reply_text(
+            greeting, reply_markup=MAIN_KEYBOARD, parse_mode="HTML"
+        )
+        await update.message.reply_text(AGE_PROMPT, reply_markup=kbd(AGE_BUTTONS))
     elif update.callback_query:
         # The keyboard is already installed by now; edit in place instead of
         # piling up another pair of messages.
         await update.callback_query.edit_message_text(
-            f"{greeting}\n\n{age_prompt}", reply_markup=kbd(buttons), parse_mode="HTML"
+            f"{greeting}\n\n{AGE_PROMPT}", reply_markup=kbd(AGE_BUTTONS), parse_mode="HTML"
         )
     return CHOOSE_AGE
+
+
+WELCOME = "Здравствуйте! Сначала коротко о том, как устроен этот бот 👇"
+AGE_PROMPT = "Выберите возрастную группу:"
+AGE_BUTTONS = [
+    ("5–8 лет  ·  Первые вопросы", "age:5-8"),
+    ("9–12 лет  ·  Глубже", "age:9-12"),
+    ("❓ Как это работает", "how"),
+]
+NEXT = "Дальше ➡️"
+
+
+# Telegram scrolls to the newest message, so several sent at once are read
+# from the last one up. Each screen of the introduction therefore waits
+# behind "Дальше" and arrives only once the one before has been read.
+#   s  first /start: the age choice comes after the last screen
+#   b  from the age menu: the last screen leads back to it
+#   h  /help or the standing button: the last screen offers to start
+def onboarding_markup(i: int, mode: str) -> InlineKeyboardMarkup:
+    if i + 1 < len(ONBOARDING):
+        return kbd([(NEXT, f"onb:{i + 1}:{mode}")])
+    if mode == "s":
+        return kbd([(NEXT, "onb:age:s"), BTN_ORIGINS])
+    if mode == "b":
+        return kbd([BTN_ORIGINS, ("⬅️ Назад", "back:start")])
+    return kbd([BTN_ORIGINS, ("🦉 Начать разговор", "go_start")])
+
+
+async def onboarding_step(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """The next screen of the introduction, as a new message below."""
+    q = update.callback_query
+    await q.answer()
+    try:
+        _, step, mode = q.data.split(":")
+    except ValueError:
+        return
+    # The button has done its job; left in place it invites a second tap.
+    await q.edit_message_reply_markup(None)
+    if step == "age":
+        await q.message.reply_text(AGE_PROMPT, reply_markup=kbd(AGE_BUTTONS))
+        return
+    i = int(step)
+    if 0 <= i < len(ONBOARDING):
+        await q.message.reply_text(ONBOARDING[i], reply_markup=onboarding_markup(i, mode),
+                                   parse_mode="HTML")
 
 
 # ── Age selected ─────────────────────────────────────────────────────
@@ -1118,38 +1157,69 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     ctx.user_data["branch_path"] = []  # track which branches child took
     record_step(update, lesson, "start")
 
-    # Intro
+    # The screens before the story arrive one at a time, like the
+    # introduction, so each is read from its top.
+    text, extra = lesson_intro_parts(lesson)[0]
+    await q.edit_message_text(text, reply_markup=kbd([(NEXT, "ls:1")] + extra), parse_mode="HTML")
+    return SHOW_STORY
+
+
+def lesson_intro_parts(lesson: dict) -> list[tuple[str, list[tuple[str, str]]]]:
+    """What the parent reads before the story, in order: (text, buttons)."""
     duration = lesson.get("duration_minutes", "10–15")
-    intro = (
+    parts = [(
         f"🦉 <b>{e(lesson['title'])}</b>\n"
         f"Тема: {e(lesson['theme'])}  ·  {e(duration)} минут\n\n"
-        f"{e(lesson['intro_text'])}"
-    )
-    await q.edit_message_text(intro, parse_mode="HTML")
-
+        f"{e(lesson['intro_text'])}",
+        [],
+    )]
     # How to hold the conversation — for the parent's eyes, before the child joins
     if lesson.get("parent_setup"):
-        setup = (
+        parts.append((
             "🧭 <b>Настройка на разговор</b>\n"
             "<i>Сначала прочитайте это и отрывок сами, а потом садитесь разговаривать с ребёнком.</i>\n\n"
-            f"{e(lesson['parent_setup'])}"
-        )
-        await q.message.reply_text(setup, parse_mode="HTML")
-
-    # The skill gets a message of its own: it is what the parent practises
+            f"{e(lesson['parent_setup'])}",
+            [],
+        ))
+    # The skill gets a screen of its own: it is what the parent practises
     # today, and it would drown at the bottom of a long setup.
     if skill_text(lesson):
-        await q.message.reply_text(skill_text(lesson), reply_markup=kbd(method_button(lesson)),
-                                   parse_mode="HTML")
+        parts.append((skill_text(lesson), method_button(lesson)))
+    return parts
 
-    # Story + button to proceed
+
+async def lesson_step(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
+    """The next screen before the story, or the story itself."""
+    q = update.callback_query
+    await q.answer()
+    lesson = current_lesson(ctx)
+    if lesson is None:
+        return await start(update, ctx)
+    parts = lesson_intro_parts(lesson)
+    try:
+        i = int(q.data.split(":")[1])
+    except (ValueError, IndexError):
+        return SHOW_STORY
+    # Drop "Дальше" from the screen just read, keeping its other buttons.
+    extra = parts[i - 1][1] if 0 < i <= len(parts) else []
+    await q.edit_message_reply_markup(kbd(extra) if extra else None)
+    if i < len(parts):
+        text, extra = parts[i]
+        await q.message.reply_text(text, reply_markup=kbd([(NEXT, f"ls:{i + 1}")] + extra),
+                                   parse_mode="HTML")
+    else:
+        await send_story(q.message, lesson)
+    return SHOW_STORY
+
+
+async def send_story(message, lesson: dict) -> None:
+    """The text to read aloud, with the way on underneath."""
     story_buttons = [("Готово, прочитали! ✅", "story_read")]
     if lesson.get("stimulus"):
         label = "📚 Что ещё почитать" if lesson.get("source") else "📚 Чем заменить историю"
         story_buttons.append((label, "stimulus"))
     buttons = with_probes(story_buttons)
-    await q.message.reply_text(story_message(lesson), reply_markup=kbd(buttons), parse_mode="HTML")
-    return SHOW_STORY
+    await message.reply_text(story_message(lesson), reply_markup=kbd(buttons), parse_mode="HTML")
 
 
 def story_message(lesson: dict) -> str:
@@ -1539,23 +1609,15 @@ async def show_how_it_works(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> i
     """Explain the format before the parent commits to a lesson."""
     q = update.callback_query
     await q.answer()
-    await q.edit_message_text(ONBOARDING[0], parse_mode="HTML")
-    for text in ONBOARDING[1:-1]:
-        await q.message.reply_text(text, parse_mode="HTML")
-    # The way back sits under the last one, where the reading ends.
-    await q.message.reply_text(ONBOARDING[-1], reply_markup=kbd([BTN_ORIGINS, ("⬅️ Назад", "back:start")]),
-                               parse_mode="HTML")
+    await q.edit_message_text(ONBOARDING[0], reply_markup=onboarding_markup(0, "b"),
+                              parse_mode="HTML")
     return CHOOSE_AGE
 
 
 async def help_command(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """/help works anywhere, including in the middle of a lesson."""
-    for text in ONBOARDING[:-1]:
-        await update.message.reply_text(text, parse_mode="HTML")
     await update.message.reply_text(
-        ONBOARDING[-1],
-        reply_markup=kbd([BTN_ORIGINS, ("🦉 Начать разговор", "go_start")]),
-        parse_mode="HTML",
+        ONBOARDING[0], reply_markup=onboarding_markup(0, "h"), parse_mode="HTML"
     )
 
 
@@ -1908,6 +1970,7 @@ def main() -> None:
                 CallbackQueryHandler(choose_lesson, pattern=r"^(lesson:|back:)"),
             ],
             SHOW_STORY: [
+                CallbackQueryHandler(lesson_step, pattern=r"^ls:"),
                 CallbackQueryHandler(story_read, pattern=r"^story_read$"),
                 CallbackQueryHandler(show_stimulus, pattern=r"^stimulus$"),
                 CallbackQueryHandler(show_probes, pattern=r"^probes$"),
@@ -1976,6 +2039,7 @@ def main() -> None:
     # work mid-lesson and leave the parent exactly where they were.
     app.add_handler(MessageHandler(filters.Regex(f"^{BTN_PROBES}$"), show_probes))
     app.add_handler(MessageHandler(filters.Regex(f"^{BTN_STUCK}$"), show_stuck))
+    app.add_handler(MessageHandler(filters.Regex(f"^{BTN_ORIGINS[0]}$"), show_origins))
     app.add_handler(MessageHandler(filters.Regex(f"^{BTN_HELP}$"), help_command))
     app.add_handler(MessageHandler(filters.ALL, nudge))
     # Before stale_button: these questions need no conversation state, so a
@@ -1988,6 +2052,7 @@ def main() -> None:
     app.add_handler(CallbackQueryHandler(set_reminder, pattern=r"^remind:"))
     app.add_handler(CallbackQueryHandler(show_method, pattern=r"^method:"))
     app.add_handler(CallbackQueryHandler(show_origins, pattern=r"^origins$"))
+    app.add_handler(CallbackQueryHandler(onboarding_step, pattern=r"^onb:"))
     app.add_handler(CallbackQueryHandler(ask_for_signup, pattern=r"^signup$"))
     app.add_handler(CallbackQueryHandler(stale_button))
     app.add_error_handler(on_error)
