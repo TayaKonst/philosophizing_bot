@@ -119,7 +119,7 @@ def check_lengths(lesson: dict, rep: Report) -> None:
     closing = lesson.get("closing") or {}
     closing_len = (longest + len(concl.get("common_ending", "") or "")
                    + sum(len(t) + 4 for t in closing.get("takeaways", []))
-                   + len(closing.get("thought_prompt", "")) + 900)
+                   + len(closing.get("thought_prompt", "")) + len(closing.get("today", "")) + 900)
     if closing_len > TELEGRAM_LIMIT:
         rep.error(f"closing: about {closing_len} chars rendered, limit is {TELEGRAM_LIMIT}")
 
@@ -231,6 +231,12 @@ def check_structure(lesson: dict, rep: Report) -> None:
     if lesson.get("skill") not in SKILLS:
         rep.warn(f"skill: {lesson.get('skill')!r} is not one of {sorted(SKILLS)} — the "
                  f"lesson teaches the parent no facilitation skill and shows every line")
+    check_skill_practice(lesson, branches, rep)
+    for key, v in (lesson.get("philosopher_conclusions") or {}).items():
+        text = v.get("text", "") if isinstance(v, dict) else ""
+        if any(p in text for p in AGREEMENT):
+            rep.warn(f"philosopher_conclusions[{key}]: tells the child a philosopher agrees "
+                     f"with them — an appeal to authority; say how the philosopher thought instead")
 
     # closing
     closing = lesson.get("closing") or {}
@@ -238,6 +244,9 @@ def check_structure(lesson: dict, rep: Report) -> None:
         rep.warn("closing.takeaways: empty")
     if "dinner_question" in closing and "thought_prompt" not in closing:
         rep.warn("closing.dinner_question: older name for 'thought_prompt'")
+    if not closing.get("today"):
+        rep.warn("closing.today: missing — the closing falls back to the bare theme "
+                 "instead of a sentence said to the child")
     if not (closing.get("thought_prompt") or closing.get("dinner_question")):
         rep.warn("closing: no thought_prompt — the lesson ends without a question for later")
 
@@ -269,6 +278,40 @@ def check_structure(lesson: dict, rep: Report) -> None:
     if videos and not any(SEARCH_URL not in v.get("url", "") for v in videos):
         rep.warn("parent_section.videos: every link is a search-results page, so the "
                  "lesson offers no actual video")
+
+
+# What each skill needs written into every answer branch, so the lesson
+# practises its skill rather than only naming it. "Другой ответ" takes any
+# answer and is left generic.
+# Rephrasing and asking why are the same moves in every lesson and the bot
+# explains them itself; only these two stages need lesson-specific questions.
+SKILL_PRACTICE: dict = {}
+# "The philosopher thought just like you" closes the talk; the author asked
+# for the philosopher's view to be told plainly, as one view among others.
+AGREEMENT = ("Похожую мысль", "Похоже думал", "думал так же", "думал похоже",
+             "согласился бы с тобой", "ровно это", "ровно этот", "то же самое")
+EXAMPLE_ASK = ("пример", "вспомни")
+OBJECTION_ASK = ("не соглас", "мог бы сказать", "мог бы спросить")
+
+
+def check_skill_practice(lesson: dict, branches: list, rep: "Report") -> None:
+    skill = lesson.get("skill")
+    for b in branches:
+        if not isinstance(b, dict) or b.get("id") == "other":
+            continue
+        bid, q1 = b.get("id"), (b.get("follow_up_1") or "").lower()
+        if skill in SKILL_PRACTICE:
+            field, what = SKILL_PRACTICE[skill]
+            if not b.get(field):
+                rep.warn(f"branches[{bid}]: no {field!r} — a {skill} lesson needs {what}")
+        elif skill == "example":
+            if not any(w in q1 for w in EXAMPLE_ASK) or "А бывает" not in (b.get("follow_up_1_hint") or ""):
+                rep.warn(f"branches[{bid}]: an example lesson should ask for an example in "
+                         f"follow_up_1 and a counter-case («А бывает…») in its hint")
+        elif skill == "objection":
+            if not any(w in q1 for w in OBJECTION_ASK):
+                rep.warn(f"branches[{bid}]: an objection lesson should ask in follow_up_1 "
+                         f"who could disagree")
 
 
 # ── Main ─────────────────────────────────────────────────────────────

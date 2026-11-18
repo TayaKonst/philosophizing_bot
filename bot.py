@@ -561,19 +561,20 @@ ONBOARDING = (
     "умение, и вы будете осваивать его от урока к уроку.",
 
     "📚 <b>Уроки идут от простого к сложному</b>\n\n"
-    "В каждой возрастной группе 12 уроков. Каждые три урока вы осваиваете одно новое "
+    "Уроки в каждой возрастной группе идут ступенями: примерно каждые три урока "
+    "вы осваиваете одно новое "
     "умение ведущего — так устроена философская практика с детьми. Откуда взялся "
     "этот метод, можно прочитать по кнопке «📖 Откуда этот метод».\n\n"
-    "1️⃣ <b>Пересказать ответ</b> (уроки 1–3). Вы повторяете мысль ребёнка своими "
+    "1️⃣ <b>Пересказать ответ</b> (первые три урока). Вы повторяете мысль ребёнка своими "
     "словами: «Ты говоришь, что…» Ребёнок слышит, что его поняли, а не оценили, "
     "и сам замечает, что именно сказал.\n\n"
-    "2️⃣ <b>Спросить «почему?»</b> (уроки 4–6). Мнение становится мыслью, когда "
+    "2️⃣ <b>Спросить «почему?»</b>. Мнение становится мыслью, когда "
     "у него появляется причина. Причина, которую ребёнок нашёл сам, — это и есть "
     "рассуждение.\n\n"
-    "3️⃣ <b>Попросить пример</b> (уроки 7–9). «А можешь привести пример?», «А бывает, "
+    "3️⃣ <b>Попросить пример</b>. «А можешь привести пример?», «А бывает, "
     "что не так?» Пример показывает, что ребёнок имел в виду, а случай «не так» "
     "проверяет мысль на прочность.\n\n"
-    "4️⃣ <b>Найти возражение</b> (уроки 10–12). «А кто мог бы с тобой не согласиться? "
+    "4️⃣ <b>Найти возражение</b> (последние три урока). «А кто мог бы с тобой не согласиться? "
     "Что бы он сказал?» Мысль становится крепче, когда её проверили чужим "
     "возражением, а не только согласием.\n\n"
     "В первых уроках бот даёт готовые реплики — их можно просто прочитать. Потом он "
@@ -695,48 +696,46 @@ STUCK = (
 
 
 # One facilitation skill per stretch of the course, so a parent learns to
-# lead the talk instead of reading 24 scripts. Each lesson names its skill
-# in "skill"; the later the skill, the less the bot says for the parent.
-#   full      the ready reason is shown as a line to say
-#   ask_first the parent asks "why?" first, the line is a fallback
-#   hidden    the same, with the fallback under a spoiler
+# lead the talk instead of reading scripts. Each lesson names its skill in
+# "skill"; branch_steps adds the skill's move after the steps all share.
 SKILLS = {
     "rephrase": {
         "step": 1,
         "name": "Пересказать ответ",
         "how": "Прежде чем идти дальше, повторите мысль ребёнка своими словами: "
-               "«Ты говоришь, что…» — и проверьте: «Так?»",
+               "«Ты говоришь, что…» — и проверьте: «Так?» Бот подскажет, как пересказать "
+               "каждый ответ.",
         "why": "Так ребёнок слышит, что его поняли, а не оценили, и сам замечает, "
                "что именно сказал.",
-        "scaffold": "full",
     },
     "why": {
         "step": 2,
         "name": "Спросить «почему?»",
         "how": "После ответа ребёнка спросите: «А почему ты так думаешь?» — и подождите. "
-               "Готовая реплика в этом уроке — запасная.",
+               "Когда ребёнок назовёт причину, спросите «почему?» ещё раз: бот подскажет "
+               "второй вопрос к каждому ответу. Готовая реплика в этом уроке — запасная.",
         "why": "Причина, которую ребёнок нашёл сам, — это и есть рассуждение. "
                "Готовую он просто запомнит.",
-        "scaffold": "ask_first",
     },
     "example": {
         "step": 3,
         "name": "Попросить пример",
         "how": "Когда ребёнок говорит что-то общее — «всегда», «никогда», «все», — "
-               "спросите: «А можешь привести пример?» или «А бывает, что не так?»",
+               "спросите: «А можешь привести пример?» или «А бывает, что не так?» "
+               "В этом уроке бот подскажет пример к каждому ответу — если ребёнок "
+               "свой не вспомнит.",
         "why": "Пример показывает, что ребёнок имел в виду, а случай «не так» "
                "проверяет мысль на прочность.",
-        "scaffold": "ask_first",
     },
     "objection": {
         "step": 4,
         "name": "Найти возражение",
         "how": "Спросите: «А кто мог бы с тобой не согласиться? Что бы он сказал?» "
-               "В конце урока бот подскажет, как возражал бы философ. Готовые "
+               "Бот подскажет возражение к каждому ответу, а в конце урока — "
+               "как возражал бы философ. Готовые "
                "реплики в этом уроке спрятаны: откройте их, если понадобятся.",
         "why": "Мысль становится крепче, когда её проверили чужим возражением, "
                "а не только согласием.",
-        "scaffold": "hidden",
     },
 }
 
@@ -823,33 +822,64 @@ def method_button(lesson: dict) -> list[tuple[str, str]]:
     return [("🎓 Подробнее о методе", f"method:{key}")] if key in METHOD else []
 
 
-def skill_text(lesson: dict) -> str:
-    """The facilitation skill of this lesson, for the parent before the talk."""
-    skill = SKILLS.get(lesson.get("skill") or "")
-    if not skill:
-        return ""
-    return (
-        f"🎓 <b>Умение этого урока: {e(skill['name'])}</b> "
-        f"(шаг {skill['step']} из {len(SKILLS)})\n\n"
-        f"{e(skill['how'])}\n\n"
-        f"<i>Зачем: {e(skill['why'])}</i>"
-    )
+NUMBERS = ("1️⃣", "2️⃣", "3️⃣", "4️⃣", "5️⃣")
 
 
-def scaffold_of(lesson: dict) -> str:
-    return (SKILLS.get(lesson.get("skill") or "") or {}).get("scaffold", "full")
+# The skill each stage adds after the two steps every lesson shares, with
+# the reason for it, so the parent learns the move rather than a script.
+SKILL_STEP = {
+    "why": ("Спросите «почему?» ещё раз — к причине, которую назвал ребёнок.",
+            "Так ответ становится рассуждением: ребёнок объясняет не только что "
+            "он думает, но и почему это важно."),
+    "example": ("Попросите пример:",
+                "Пример показывает, что ребёнок имел в виду, а случай «не так» "
+                "проверяет мысль на прочность."),
+    "objection": ("Найдите возражение:",
+                  "Мысль становится крепче, когда её проверили чужим возражением, "
+                  "а не только согласием."),
+}
 
 
-def say_block(lesson: dict, say: str) -> str:
-    """The parent's ready reason, faded out as the course goes on."""
-    scaffold = scaffold_of(lesson)
-    if scaffold == "full":
-        return f"💬 Скажите:\n\n<b>«{e(say)}»</b>\n\n"
-    text = ("💬 Сначала спросите: <b>«А почему ты так думаешь?»</b>\n"
-            "<i>Подождите ответа. Запасная реплика, если понадобится")
-    if scaffold == "hidden":
-        return text + " (нажмите, чтобы открыть):</i>\n\n<tg-spoiler>«" + e(say) + "»</tg-spoiler>\n\n"
-    return text + ":</i>\n\n<b>«" + e(say) + "»</b>\n\n"
+def branch_steps(lesson: dict, branch: dict) -> list[str]:
+    """What the parent does after the child's answer, in the order it happens.
+
+    The way a philosophical practitioner works: first get the bare answer
+    opened up, then say back what the child explained and check it, and only
+    then go on. Each later stage adds one move of its own. The parent is
+    given the move and its reason, not lines to read: the words come from
+    the child. A ready reason stays hidden, for a child who says nothing.
+    """
+    if branch.get("id") == "other":
+        return [
+            f"1️⃣ <b>{e(branch['follow_up_1'])}</b>",
+            "2️⃣ <b>Повторите и уточните.</b> Перескажите своими словами то, что "
+            "объяснил ребёнок, и спросите: «Я правильно понимаю?»",
+        ]
+    skill = lesson.get("skill")
+    first = ("<b>Попросите раскрыть ответ:</b> «Что ты имеешь в виду?» "
+             "или «Почему ты так думаешь?»")
+    if branch.get("say"):
+        first += ("\n<i>Если ребёнок молчит, пример рассуждения (нажмите, чтобы открыть):</i> "
+                  f"<tg-spoiler>«{e(branch['say'])}»</tg-spoiler>")
+    second = ("<b>Повторите и уточните.</b> Перескажите своими словами то, что объяснил "
+              "ребёнок, и спросите: «Я правильно понимаю?»")
+    if skill == "rephrase":
+        second += ("\n<i>Так ребёнок слышит, что его поняли, а не оценили, и сам замечает, "
+                   "что именно сказал.</i>")
+    steps = [first, second]
+    question = f"<b>{e(branch['follow_up_1'])}</b>"
+    if branch.get("follow_up_1_hint"):
+        question += f"\n<i>{e(branch['follow_up_1_hint'])}</i>"
+    if skill in ("example", "objection"):
+        # The lesson's own question is the practice itself.
+        label, why = SKILL_STEP[skill]
+        steps.append(f"<b>{label}</b> <i>{why}</i>\n{question}")
+    else:
+        if skill == "why":
+            label, why = SKILL_STEP[skill]
+            steps.append(f"<b>{label}</b>\n<i>{why}</i>")
+        steps.append(f"<b>Потом спросите:</b>\n{question}")
+    return [f"{NUMBERS[i]} {step}" for i, step in enumerate(steps)]
 
 
 # ── Helpers ──────────────────────────────────────────────────────────
@@ -972,32 +1002,31 @@ def level3_parts(level3_item: dict, say: str | None = None,
     'ask' or 'say', which is what a button leading to it should promise.
     With split, the blocks are worded to stand as screens of their own.
     """
-    head = ""
-    if say:
-        head += f"Скажите ребёнку:\n\n<i>«{e(say)}»</i>\n\n"
-    head += f"🌊 <b>{e(level3_item['title'])}</b>"
-    if level3_item.get("hint"):
-        head += f"\n\n<i>{e(level3_item['hint'])}</i>"
-    # The parent's own example first: a child new to this finds a case of
-    # their own more easily once they have heard one.
-    if level3_item.get("say"):
-        head += f"\n\nСкажите ребёнку:\n\n<i>«{e(level3_item['say'])}»</i>"
-    if level3_item.get("question"):
-        head += f"\n\nСпросите:\n\n<b>«{e(level3_item['question'])}»</b>"
-    parts = [("head", head)]
+    # What the parent says and asks reads as one plain passage, without a
+    # title, labels or quotation marks: the example leads into the question.
+    # The title stays in the data — it names the button when nothing else does.
+    head = f"<i>{e(level3_item['hint'])}</i>\n\n" if level3_item.get("hint") else ""
+    spoken = " ".join(x for x in (say, level3_item.get("say"), level3_item.get("question")) if x)
+    if spoken:
+        head += f"<b>{e(spoken)}</b>"
+    parts = [("head", head.strip())]
     if level3_item.get("follow_up"):
-        lead = "🌿 Спросите дальше:" if split else "Подождите. Потом:"
-        block = f"{lead}\n\n<b>«{e(level3_item['follow_up'])}»</b>"
+        # On a screen of its own the question needs no label; on one shared
+        # screen the parent still has to know to wait for the answer first.
+        block = f"<b>{e(level3_item['follow_up'])}</b>"
+        if not split:
+            block = f"Подождите. Потом:\n\n{block}"
         if level3_item.get("follow_up_hint"):
             block += f"\n\n<i>{e(level3_item['follow_up_hint'])}</i>"
         parts.append(("ask", block))
+    # The last step is one more question, not a conclusion handed to the child.
     if level3_item.get("reveal"):
-        block = f"Скажите ребёнку:\n\n<i>{e(level3_item['reveal'])}</i>"
+        block = f"<b>{e(level3_item['reveal'])}</b>"
         if level3_item.get("reveal_hint"):
-            block = f"<i>{e(level3_item['reveal_hint'])}</i>\n\n{block}"
-        parts.append(("say", block))
+            block += f"\n\n<i>{e(level3_item['reveal_hint'])}</i>"
+        parts.append(("ask", block))
     if level3_item.get("text"):
-        parts.append(("say", f"Скажите ребёнку:\n\n<i>{e(level3_item['text'])}</i>"))
+        parts.append(("say", f"<b>{e(level3_item['text'])}</b>"))
     return parts
 
 
@@ -1176,15 +1205,10 @@ def lesson_intro_parts(lesson: dict) -> list[tuple[str, list[tuple[str, str]]]]:
     # How to hold the conversation — for the parent's eyes, before the child joins
     if lesson.get("parent_setup"):
         parts.append((
-            "🧭 <b>Настройка на разговор</b>\n"
-            "<i>Сначала прочитайте это и отрывок сами, а потом садитесь разговаривать с ребёнком.</i>\n\n"
+            "🧭 <b>Настройка на разговор</b>\n\n"
             f"{e(lesson['parent_setup'])}",
             [],
         ))
-    # The skill gets a screen of its own: it is what the parent practises
-    # today, and it would drown at the bottom of a long setup.
-    if skill_text(lesson):
-        parts.append((skill_text(lesson), method_button(lesson)))
     return parts
 
 
@@ -1214,7 +1238,7 @@ async def lesson_step(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
 async def send_story(message, lesson: dict) -> None:
     """The text to read aloud, with the way on underneath."""
-    story_buttons = [("Готово, прочитали! ✅", "story_read")]
+    story_buttons = [("К вопросу ➡️", "story_read")]
     if lesson.get("stimulus"):
         label = "📚 Что ещё почитать" if lesson.get("source") else "📚 Чем заменить историю"
         story_buttons.append((label, "stimulus"))
@@ -1249,11 +1273,11 @@ async def story_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         return await start(update, ctx)
     record_step(update, lesson, "story")
 
-    text = f"❓ Спросите ребёнка:\n\n<b>«{e(lesson['main_question'])}»</b>\n\n"
+    # The buttons under the question are plainly the answers; no caption needed.
+    text = f"<b>{e(lesson['main_question'])}</b>"
     # A main question that is really two needs to say which one the buttons answer.
     if lesson.get("main_question_hint"):
-        text += f"<i>{e(lesson['main_question_hint'])}</i>\n\n"
-    text += "Выберите, что ответил ребёнок:"
+        text += f"\n\n<i>{e(lesson['main_question_hint'])}</i>"
     buttons = with_probes([(b["label"], f"branch:{b['id']}") for b in lesson["branches"]])
     await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
     return LEVEL1
@@ -1283,24 +1307,19 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     if branch.get("parent_hint"):
         text += f"<i>{e(branch['parent_hint'])}</i>\n\n"
     # A child new to this often gives a bare answer with no reason, so the
-    # parent supplies one before asking anything further — at first outright,
-    # later only once the child has had a go at finding one.
-    if branch.get("say"):
-        text += say_block(lesson, branch["say"])
-    text += f"🌿 Спросите дальше:\n\n<b>«{e(branch['follow_up_1'])}»</b>"
+    # parent supplies one before asking anything further.
+    text += "\n\n".join(branch_steps(lesson, branch))
 
     # A question about the child's own life gets its own screen: nothing to
     # branch on, just room to answer and a chance to keep what was said.
     if lesson.get("one_question_per_screen") and branch.get("follow_up_2"):
-        if branch.get("follow_up_1_hint"):
-            text += f"\n\n<i>{e(branch['follow_up_1_hint'])}</i>"
         await q.edit_message_text(text, reply_markup=next_keyboard(ctx, "next_q", "ask"),
                                   parse_mode="HTML")
         return LEVEL2
 
     if branch.get("follow_up_2"):
         text += f"\n\nПодождите ответа. Потом:\n\n<b>«{e(branch['follow_up_2'])}»</b>"
-    await q.edit_message_text(text + "\n\nЧто ответил ребёнок?",
+    await q.edit_message_text(text,
                               reply_markup=route_keyboard(lesson, branch), parse_mode="HTML")
     return LEVEL2
 
@@ -1335,8 +1354,7 @@ async def follow_up_2(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     if branch is None or not branch.get("follow_up_2"):
         return await start(update, ctx)
     ctx.user_data.pop("next_pending", None)
-    text = (f"🌿 Спросите дальше:\n\n<b>«{e(branch['follow_up_2'])}»</b>"
-            "\n\nЧто ответил ребёнок?")
+    text = f"<b>{e(branch['follow_up_2'])}</b>"
     await q.edit_message_text(text, reply_markup=route_keyboard(lesson, branch), parse_mode="HTML")
     return LEVEL2
 
@@ -1401,18 +1419,20 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
     text = f"🎯 <b>{e(closing.get('celebration', 'Отлично!'))}</b>\n\n"
 
-    # ── Summary: what we discussed today ──
-    text += f"<b>Сегодня мы обсуждали:</b> {e(lesson['theme'])}\n\n"
-
-    # For 9-12 lessons with philosopher conclusions — show the matching one
+    # What we talked about, then the philosopher who matches the child's
+    # answer — one passage, said aloud, like every line in quotation marks.
+    today = closing.get("today") or f"Сегодня мы обсуждали: {lesson['theme']}."
     phil_conclusions = lesson.get("philosopher_conclusions")
+    conclusion, conclusion_key = {}, "open"
     if phil_conclusions:
         branch = current_branch(ctx, lesson) or {}
         conclusion_keys = branch.get("child_conclusion_maps_to", ["open"])
         conclusion_key = conclusion_keys[0] if conclusion_keys else "open"
         conclusion = phil_conclusions.get(conclusion_key, phil_conclusions.get("open", {}))
+    spoken = " ".join(x for x in (today, (conclusion or {}).get("text")) if x)
+    text += f"<b>{e(spoken)}</b>\n\n"
+    if phil_conclusions:
         if conclusion and conclusion.get("text"):
-            text += f"<b>Скажите ребёнку:</b>\n<i>{e(conclusion['text'])}</i>\n\n"
             text += objection_block(lesson, conclusion_key, conclusion)
         common = phil_conclusions.get("common_ending")
         if common:
@@ -1444,8 +1464,7 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     philosophers = parent.get("philosophers", [])
     if philosophers:
         names = ", ".join(e(p["name"]) for p in philosophers[:4])
-        text += f"<b>Философы за этой темой:</b> {names}\n"
-        text += "Нажмите «Подробнее», чтобы узнать их идеи, книги и видео.\n"
+        text += f"<b>Кто из философов думал об этом:</b> {names}\n"
 
     buttons = [("✍️ Записать, что сказал ребёнок", "note"),
                ("🙋 Записать вопрос ребёнка", "question")]
@@ -1477,10 +1496,14 @@ def objection_block(lesson: dict, key: str, conclusion: dict) -> str:
     to find one. The open ending has nobody to object to.
     """
     if conclusion.get("objection"):
-        return (f"🤔 <b>А вот возражение:</b>\n<i>{e(conclusion['objection'])}</i>\n"
-                "Спросите: <b>«А что ты на это скажешь?»</b>\n\n")
+        objection = conclusion["objection"].strip()
+        text = f"🤔 <b>А вот возражение:</b>\n<i>{e(objection)}</i>\n"
+        # An objection that already ends in a question asks the child itself.
+        if not objection.endswith("?"):
+            text += "<b>А что ты на это скажешь?</b>\n"
+        return text + "\n"
     if key != "open" and SKILLS.get(lesson.get("skill") or "", {}).get("step", 0) >= 3:
-        return "🤔 Спросите: <b>«А кто мог бы с этим не согласиться? Что бы он сказал?»</b>\n\n"
+        return "🤔 <b>А кто мог бы с этим не согласиться? Что бы он сказал?</b>\n\n"
     return ""
 
 
@@ -1535,7 +1558,7 @@ async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) ->
 
     philosophers = parent.get("philosophers", [])
     if philosophers:
-        blocks.append("<b>Философы за этим уроком</b>")
+        blocks.append("<b>Философы, которые думали об этом</b>")
         blocks += [
             f"<b>{e(p['name'])}</b> ({e(p['years'])})\n{e(p['idea'])}"
             for p in philosophers
@@ -1597,7 +1620,7 @@ async def show_stimulus(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     else:
         lines = ["📚 <b>Чем можно заменить историю</b>\n",
                  "Эти книги задают тот же вопрос. Прочитайте любую — и возвращайтесь "
-                 "к кнопке «Готово, прочитали».\n"]
+                 "к кнопке «К вопросу».\n"]
     for w in works:
         author = f" — {e(w['author'])}" if w.get("author") else ""
         lines.append(f"<b>«{e(w['title'])}»</b>{author}\n{e(w.get('why', ''))}\n")
