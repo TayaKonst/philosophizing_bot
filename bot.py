@@ -8,6 +8,7 @@ import html
 import json
 import logging
 import os
+import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -22,8 +23,10 @@ from telegram import (
     ReplyKeyboardMarkup,
     Update,
 )
+from telegram.error import BadRequest
 from telegram.ext import (
     Application,
+    ApplicationHandlerStop,
     CallbackQueryHandler,
     CommandHandler,
     ContextTypes,
@@ -31,6 +34,7 @@ from telegram.ext import (
     ChatMemberHandler,
     MessageHandler,
     PicklePersistence,
+    TypeHandler,
     filters,
 )
 
@@ -164,7 +168,7 @@ NOTE_PROMPT = (
     "Лучше дословно — дословные ответы и есть самое интересное. "
     "Имя ребёнка писать не нужно.\n\n"
     "Эти ответы собираются в коллекцию — из них вырастают новые уроки. "
-    "Свои записи можно посмотреть командой /notes."
+    "Свои записи можно посмотреть командой /notes, удалить — командой /mydata."
 )
 
 
@@ -312,7 +316,7 @@ SIGNUP_PROMPT = (
     "Например: «Бали, 9 лет».\n\n"
     "Это ещё не запись и не оплата. Пока собираются заявки, чтобы понять, "
     "в каких часовых поясах живут семьи и какое время подойдёт всем. "
-    "Когда группа соберётся, вам напишут лично."
+    "Когда группа соберётся, вам напишут лично. Удалить заявку можно командой /mydata."
 )
 
 
@@ -1176,7 +1180,10 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         return await start(update, ctx)
 
     lesson_id = q.data.split(":")[1]
-    lesson = LESSONS[lesson_id]
+    lesson = LESSONS.get(lesson_id)
+    if lesson is None:  # a button kept in the chat after the lesson was withdrawn
+        logger.warning("Unknown lesson %r", lesson_id)
+        return await start(update, ctx)
     ctx.user_data["lesson_id"] = lesson_id
     ctx.user_data.pop("branch_id", None)
     ctx.user_data.pop("next_pending", None)
@@ -1525,6 +1532,28 @@ def chunk_blocks(blocks: list[str], limit: int = 3500) -> list[str]:
     return chunks
 
 
+async def reply_lines(message, lines: list[str], limit: int = 3500) -> None:
+    """Send plain lines as however many messages they need.
+
+    What parents type has no length limit of its own, so a list of it can
+    outgrow a message, and even one entry can.
+    """
+    chunk = ""
+    for line in lines:
+        while len(line) > limit:
+            if chunk:
+                await message.reply_text(chunk)
+                chunk = ""
+            await message.reply_text(line[:limit])
+            line = line[limit:]
+        if len(chunk) + len(line) + 1 > limit and chunk.strip():
+            await message.reply_text(chunk)
+            chunk = ""
+        chunk = f"{chunk}\n{line}" if chunk else line
+    if chunk.strip():
+        await message.reply_text(chunk)
+
+
 VIDEO_LANGUAGES = {"ru": "рус.", "en": "англ.", "none": "без слов"}
 
 
@@ -1657,9 +1686,16 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     if update.message is None:
         return
 
-    awaiting = ctx.user_data.pop("awaiting", None)
+    awaiting = ctx.user_data.get("awaiting")
     text = (update.message.text or "").strip()
-    if awaiting and text:
+    if awaiting and not text:
+        # A voice note or a photo: stay armed, or the typed retry is lost too.
+        await update.message.reply_text(
+            "Пока я умею сохранять только текст. Напишите, пожалуйста, одним сообщением."
+        )
+        return
+    if awaiting and not text.startswith("/"):
+        ctx.user_data.pop("awaiting", None)
         if awaiting == "note":
             total = append_note(update, ctx, text)
             # Mid-lesson, carry the way on down here so the parent need not
@@ -1679,7 +1715,7 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         elif awaiting == "signup":
             append_signup(update, ctx, text)
             await update.message.reply_text(
-                f"Спасибо, заявка сохранена: «{text}»\n\n"
+                f"Спасибо, заявка сохранена: «{text[:500]}»\n\n"
                 f"Вам напишут лично, когда соберётся группа под ваше время."
             )
         return
@@ -1779,7 +1815,99 @@ async def show_notes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         lines.append(f"• {where}\n  {mark}{note['text']}\n")
     if len(notes) > 20:
         lines.append(f"…показаны последние 20 из {len(notes)}.")
-    await update.message.reply_text("\n".join(lines))
+    await reply_lines(update.message, lines)
+
+
+# ── What is kept, and how to remove it ───────────────────────────────
+MY_DATA = (
+    "🔐 <b>Что хранит бот</b>\n\n"
+    "— ваше имя и ник в Telegram и номер чата — чтобы бот мог вам написать;\n"
+    "— когда вы запускали бота, какие уроки открывали, докуда дошли и как оценили разговор;\n"
+    "— то, что вы сами записали: ответы и вопросы ребёнка, заявку на занятия.\n\n"
+    "Записи видит автор бота. Имя ребёнка бот не спрашивает, и писать его не нужно.\n\n"
+    "Всё это можно удалить. Вместе с записями исчезнут отметки о пройденных уроках, "
+    "напоминание и заявка на занятия. В старых резервных копиях на сервере данные "
+    "могут ещё остаться."
+)
+
+
+async def my_data(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Say what is kept about this family, with the way to remove it."""
+    if update.message is None:
+        return
+    await update.message.reply_text(
+        MY_DATA, reply_markup=kbd([("🗑 Удалить мои данные", "forget:ask")]), parse_mode="HTML"
+    )
+
+
+async def forget(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Remove everything kept about this family, once they confirm."""
+    q = update.callback_query
+    await q.answer()
+    chat = update.effective_chat
+    step = q.data.split(":")[1]
+    if step == "ask":
+        await q.edit_message_text(
+            "Удалить все ваши данные? Вернуть их будет нельзя.",
+            reply_markup=kbd([("Да, удалить", "forget:yes"), ("Нет, оставить", "forget:no")]),
+        )
+    elif step == "yes" and chat is not None:
+        forget_chat(chat.id)
+        ctx.user_data.clear()
+        await q.edit_message_text(
+            "Готово, ваши данные удалены.\n\n"
+            "Если снова нажать /start, бот начнёт с чистого листа."
+        )
+    else:
+        await q.edit_message_text("Хорошо, всё осталось как было.")
+
+
+def forget_chat(chat_id: int) -> None:
+    """Drop one family from every file. Errors propagate: a deletion that did
+    not happen must never be reported as done."""
+    for path in (NOTES_FILE, SIGNUPS_FILE, COMPLETIONS_FILE, STEPS_FILE, FEEDBACK_FILE):
+        if not path.exists():
+            continue
+        kept = []
+        for line in path.read_text(encoding="utf-8").splitlines(keepends=True):
+            try:
+                if json.loads(line).get("chat_id") == chat_id:
+                    continue
+            except ValueError:
+                pass  # a torn line belongs to nobody in particular
+            kept.append(line)
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text("".join(kept), encoding="utf-8")
+        tmp.replace(path)
+    # load_users() hides a damaged file as an empty one; saving that back
+    # would wipe every other family, so read it directly here.
+    if USERS_FILE.exists():
+        users = json.loads(USERS_FILE.read_text(encoding="utf-8"))
+        if users.pop(str(chat_id), None) is not None:
+            save_users(users)
+
+
+# ── Double taps ──────────────────────────────────────────────────────
+REPEAT_SECONDS = 2.0
+_last_tap: dict[int, tuple[tuple, float]] = {}
+
+
+async def drop_repeats(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Swallow the second half of a double tap.
+
+    The first tap usually rewrites the screen, so the second one would be
+    counted twice or answered with "this message is out of date".
+    """
+    q = update.callback_query
+    if q is None or q.message is None:
+        return
+    key = (q.message.message_id, q.data)
+    last, at = _last_tap.get(q.message.chat.id, (None, 0.0))
+    now = time.monotonic()
+    _last_tap[q.message.chat.id] = (key, now)
+    if key == last and now - at < REPEAT_SECONDS:
+        await q.answer()
+        raise ApplicationHandlerStop
 
 
 # ── Admin ────────────────────────────────────────────────────────────
@@ -1852,7 +1980,7 @@ async def admin_report(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
 
     # Plain text on purpose: usernames and whatever parents typed go straight
     # in, and none of it is worth escaping for the sake of bold headings.
-    await update.message.reply_text("\n".join(lines))
+    await reply_lines(update.message, lines)
 
 
 def funnel_lines(steps: list[dict], done: list[dict]) -> list[str]:
@@ -1901,6 +2029,8 @@ async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     A callback was already answered by its handler before most failures, so
     an alert would not reach anyone — send a fresh message to the chat.
     """
+    if isinstance(ctx.error, BadRequest) and "not modified" in str(ctx.error).lower():
+        return  # the screen already shows what was asked for
     logger.error("Handler failed on %s", update, exc_info=ctx.error)
     chat = update.effective_chat if isinstance(update, Update) else None
     if chat is None:
@@ -1944,6 +2074,7 @@ async def set_commands(app: Application) -> None:
             BotCommand("note", "Записать, что сказал ребёнок"),
             BotCommand("notes", "Мои записи"),
             BotCommand("group", "Занятия с автором бота"),
+            BotCommand("mydata", "Что хранит бот и как это удалить"),
         ]
     )
 
@@ -2047,6 +2178,8 @@ def main() -> None:
         per_message=False,
     )
 
+    # Ahead of everything else, so a double tap reaches no handler twice.
+    app.add_handler(TypeHandler(Update, drop_repeats), group=-1)
     app.add_handler(conv)
     # Checked only after the conversation declines an update, so these never
     # interfere with a lesson in progress.
@@ -2057,6 +2190,7 @@ def main() -> None:
     app.add_handler(CommandHandler("note", ask_for_note))
     app.add_handler(CommandHandler("notes", show_notes))
     app.add_handler(CommandHandler("group", ask_for_signup))
+    app.add_handler(CommandHandler("mydata", my_data))
     # Not in the command menu: it is only for the author, and advertising it
     # to everyone else would invite poking at it.
     app.add_handler(CommandHandler("admin", admin_report))
@@ -2080,6 +2214,7 @@ def main() -> None:
     app.add_handler(CallbackQueryHandler(show_origins, pattern=r"^origins$"))
     app.add_handler(CallbackQueryHandler(onboarding_step, pattern=r"^onb:"))
     app.add_handler(CallbackQueryHandler(ask_for_signup, pattern=r"^signup$"))
+    app.add_handler(CallbackQueryHandler(forget, pattern=r"^forget:"))
     app.add_handler(CallbackQueryHandler(stale_button))
     app.add_error_handler(on_error)
 
