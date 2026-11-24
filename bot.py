@@ -387,9 +387,13 @@ def rating_reply(rating: str, lesson: dict) -> str:
     if rating == "short":
         return (
             "Короткие ответы — это нормально, особенно в первых разговорах.\n\n"
-            "В следующий раз попробуйте две вещи: подольше ждать после вопроса "
-            "и хотя бы раз спросить «А почему ты так думаешь?». Если ребёнок "
-            "говорит «не знаю», откройте подсказку «🤷 Если «не знаю»»."
+            "В следующий раз дайте ребёнку подольше подумать после вопроса, а потом "
+            "попробуйте уточнить, о чём он думает: «Что ты имеешь в виду?», "
+            "«Почему ты так думаешь?», «Можешь привести пример?»\n\n"
+            "Если ребёнок говорит «не знаю», попробуйте дать свой вариант ответа "
+            "и спросить: «А ты как думаешь, так может быть?»\n\n"
+            f"Ещё можно нажать кнопку <b>{BTN_STUCK}</b>: там подсказки и вопросы, "
+            "которые помогут разговорить ребёнка. Она есть и под вопросами урока."
         )
     thought = (lesson.get("closing") or {}).get("thought_prompt")
     text = "Так бывает, и это не провал: не каждый вечер подходит для разговора.\n\n"
@@ -432,7 +436,10 @@ async def rate_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         logger.warning("Could not record feedback: %s", exc)
 
     text = f"{RATINGS[rating]}\n\n{rating_reply(rating, lesson)}"
-    markup = kbd([("⏰ Напомнить через два дня", f"remind:{lesson_id}")])
+    buttons = [("⏰ Напомнить через два дня", f"remind:{lesson_id}")]
+    if rating == "short":  # the reply sends the parent there
+        buttons.append((BTN_STUCK, "stuck"))
+    markup = kbd(buttons)
     await q.edit_message_text(text, reply_markup=markup, parse_mode="HTML")
 
 
