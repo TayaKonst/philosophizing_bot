@@ -1475,9 +1475,40 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         names = ", ".join(e(p["name"]) for p in philosophers[:4])
         text += f"<b>Кто из философов думал об этом:</b> {names}\n"
 
-    buttons = [("✍️ Записать, что сказал ребёнок", "note"),
-               ("🙋 Записать вопрос ребёнка", "question")]
+    # The closing is still part of the talk: it is read to the child. What
+    # comes after it — how it went, where to go next — waits for "Прочитали".
+    ctx.user_data["closing_message"] = q.message.message_id
+    ctx.user_data["next_pending"] = {"data": "read", "label": READ}
+    await q.edit_message_text(text, reply_markup=kbd(CLOSING_NOTES + [(READ, "read")]),
+                              parse_mode="HTML")
+    return CLOSING
+
+
+READ = "Прочитали ➡️"
+CLOSING_NOTES = [("✍️ Записать, что сказал ребёнок", "note"),
+                 ("🙋 Записать вопрос ребёнка", "question")]
+
+
+async def closing_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
+    """The closing has been read: offer the ways on, then ask how it went.
+
+    The button may be the closing's own or the copy under a saved note, so
+    the closing is found by its id rather than by what was tapped.
+    """
+    q = update.callback_query
+    await q.answer()
+    lesson = current_lesson(ctx)
+    if lesson is None:
+        return await start(update, ctx)
+    closing_id = ctx.user_data.pop("closing_message", None)
+    ctx.user_data.pop("next_pending", None)
+    if q.message.message_id != closing_id:
+        await q.edit_message_reply_markup(None)
+    if closing_id is None:  # already read; the question has been asked
+        return CLOSING
+
     chat = update.effective_chat
+    buttons = list(CLOSING_NOTES)
     if GROUP_OPEN and chat and not has_signed_up(chat.id):
         buttons.append(("🎓 Хочу записать ребёнка в группу", "signup"))
     buttons.append(("📚 Подробнее для родителей", "parent"))
@@ -1485,8 +1516,11 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     if following:
         buttons.append((f"🔔 Следующий урок: {following['title']}", f"lesson:{following['lesson_id']}"))
     buttons.append(("🏠 Главное меню", "restart"))
-
-    await q.edit_message_text(text, reply_markup=kbd(buttons), parse_mode="HTML")
+    try:
+        await ctx.bot.edit_message_reply_markup(
+            chat_id=chat.id, message_id=closing_id, reply_markup=kbd(buttons))
+    except BadRequest as exc:  # deleted by the parent: still ask how it went
+        logger.warning("Could not update the closing: %s", exc)
     # A message of its own, so answering it leaves the closing untouched.
     rate = [(label, f"rate:{lesson['lesson_id']}:{key}") for key, label in RATINGS.items()]
     await q.message.reply_text(RATE_PROMPT, reply_markup=kbd(rate))
@@ -1702,12 +1736,12 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         return
     if awaiting and not text.startswith("/"):
         ctx.user_data.pop("awaiting", None)
+        # Mid-lesson, carry the way on down here so the parent need not
+        # scroll back up to the question for it.
+        pending = ctx.user_data.get("next_pending")
+        onward = kbd([(pending["label"], pending["data"])]) if isinstance(pending, dict) else None
         if awaiting == "note":
             total = append_note(update, ctx, text)
-            # Mid-lesson, carry the way on down here so the parent need not
-            # scroll back up to the question for it.
-            pending = ctx.user_data.get("next_pending")
-            onward = kbd([(pending["label"], pending["data"])]) if isinstance(pending, dict) else None
             await update.message.reply_text(
                 f"Записала. Всего у вас сохранено ответов: {total}.\n\n"
                 f"Посмотреть — /notes",
@@ -1716,7 +1750,8 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         elif awaiting == "question":
             append_note(update, ctx, text, kind="question")
             await update.message.reply_text(
-                "Записала вопрос ребёнка. Посмотреть все записи — /notes"
+                "Записала вопрос ребёнка. Посмотреть все записи — /notes",
+                reply_markup=onward,
             )
         elif awaiting == "signup" and not GROUP_OPEN:
             await update.message.reply_text(GROUP_CLOSED)
@@ -2166,6 +2201,7 @@ def main() -> None:
                 CallbackQueryHandler(show_stuck, pattern=r"^stuck$"),
             ],
             CLOSING: [
+                CallbackQueryHandler(closing_read, pattern=r"^read$"),
                 CallbackQueryHandler(ask_for_note, pattern=r"^note$"),
                 CallbackQueryHandler(ask_for_question, pattern=r"^question$"),
                 CallbackQueryHandler(ask_for_signup, pattern=r"^signup$"),
