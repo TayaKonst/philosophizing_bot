@@ -164,7 +164,7 @@ def remember_user(update: Update) -> bool:
 NOTES_FILE = Path(__file__).parent / "notes.jsonl"
 
 NOTE_PROMPT = (
-    "✍️ Напишите одним сообщением, что сказал ребёнок.\n\n"
+    "✍️ Напишите одним сообщением, что сказал ребёнок или какой вопрос задал.\n\n"
     "Лучше дословно — дословные ответы и есть самое интересное. "
     "Имя ребёнка писать не нужно.\n\n"
     "Эти ответы собираются в коллекцию — из них вырастают новые уроки. "
@@ -172,16 +172,8 @@ NOTE_PROMPT = (
 )
 
 
-QUESTION_PROMPT = (
-    "🙋 Напишите одним сообщением, какой вопрос задал ребёнок.\n\n"
-    "Лучше дословно. Отвечать на него сразу не нужно: к нему можно вернуться "
-    "в другой раз — а из таких вопросов вырастают новые уроки."
-)
-
-
-def append_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str,
-                kind: str = "answer") -> int:
-    """Append one answer, or one of the child's own questions, to the corpus.
+def append_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -> int:
+    """Append what the child said, an answer or a question, to the corpus.
 
     Returns how many this chat has saved. Append-only JSON Lines rather than
     one rewritten JSON: the file only ever grows, and a crash mid-write can
@@ -197,7 +189,6 @@ def append_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str,
         "lesson_title": lesson.get("title"),
         "age_group": lesson.get("age_group"),
         "branch": branch.get("label"),
-        "kind": kind,
         "text": text,
     }
     with open(NOTES_FILE, "a", encoding="utf-8") as f:
@@ -1476,8 +1467,7 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     text += (
         "🙋 <b>Спросите напоследок:</b>\n"
         f"<b>«{e(CHILD_QUESTION)}»</b>\n"
-        "<i>Отвечать сразу не нужно — можно подумать вместе в другой раз. "
-        "Запишите вопрос кнопкой ниже.</i>\n\n"
+        "<i>Отвечать сразу не нужно — можно подумать вместе в другой раз.</i>\n\n"
     )
 
     thought = closing.get("thought_prompt") or closing.get("dinner_question")
@@ -1501,8 +1491,7 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
 
 
 READ = "Прочитали ➡️"
-CLOSING_NOTES = [("✍️ Записать, что сказал ребёнок", "note"),
-                 ("🙋 Записать вопрос ребёнка", "question")]
+CLOSING_NOTES = [("✍️ Записать, что сказал ребёнок", "note")]
 
 
 async def closing_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
@@ -1756,17 +1745,11 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         # scroll back up to the question for it.
         pending = ctx.user_data.get("next_pending")
         onward = kbd([(pending["label"], pending["data"])]) if isinstance(pending, dict) else None
-        if awaiting == "note":
+        if awaiting in ("note", "question"):  # "question": armed before the two became one
             total = append_note(update, ctx, text)
             await update.message.reply_text(
                 f"Записала. Всего у вас сохранено ответов: {total}.\n\n"
                 f"Посмотреть — /notes",
-                reply_markup=onward,
-            )
-        elif awaiting == "question":
-            append_note(update, ctx, text, kind="question")
-            await update.message.reply_text(
-                "Записала вопрос ребёнка. Посмотреть все записи — /notes",
                 reply_markup=onward,
             )
         elif awaiting == "signup" and not GROUP_OPEN:
@@ -1835,15 +1818,6 @@ async def ask_for_note(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         await update.message.reply_text(NOTE_PROMPT)
 
 
-async def ask_for_question(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
-    """Arm the next plain message to be kept as the child's own question."""
-    ctx.user_data["awaiting"] = "question"
-    q = update.callback_query
-    if q is not None:
-        await q.answer()
-        await q.message.reply_text(QUESTION_PROMPT)
-
-
 async def ask_for_signup(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """Collect where the family lives before promising them a schedule."""
     q = update.callback_query
@@ -1875,8 +1849,7 @@ async def show_notes(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     lines = [f"✍️ Ваши записи — {len(notes)}\n"]
     for note in notes[-20:]:
         where = note.get("lesson_title") or "вне урока"
-        mark = "🙋 вопрос: " if note.get("kind") == "question" else ""
-        lines.append(f"• {where}\n  {mark}{note['text']}\n")
+        lines.append(f"• {where}\n  {note['text']}\n")
     if len(notes) > 20:
         lines.append(f"…показаны последние 20 из {len(notes)}.")
     await reply_lines(update.message, lines)
@@ -2022,12 +1995,6 @@ async def admin_report(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
 
     lines += funnel_lines(read_lines(STEPS_FILE), done)
     lines += rating_lines(read_lines(FEEDBACK_FILE))
-
-    questions = [r for r in notes if r.get("kind") == "question"]
-    if questions:
-        lines += ["", f"🙋 Вопросов детей: {len(questions)}. Последние:"]
-        lines += [f"  • {r.get('lesson_title') or 'вне урока'}: {r.get('text')}"
-                  for r in questions[-5:]]
 
     ordered = sorted(users.items(), key=lambda kv: kv[1].get("first_seen") or "")
     lines += ["", f"👥 Кто запустил бота ({len(ordered)}):"]
@@ -2219,7 +2186,6 @@ def main() -> None:
             CLOSING: [
                 CallbackQueryHandler(closing_read, pattern=r"^read$"),
                 CallbackQueryHandler(ask_for_note, pattern=r"^note$"),
-                CallbackQueryHandler(ask_for_question, pattern=r"^question$"),
                 CallbackQueryHandler(ask_for_signup, pattern=r"^signup$"),
                 CallbackQueryHandler(show_parent_section, pattern=r"^parent$"),
                 CallbackQueryHandler(choose_lesson, pattern=r"^lesson:"),
@@ -2272,7 +2238,7 @@ def main() -> None:
     app.add_handler(CallbackQueryHandler(show_probes, pattern=r"^probes$"))
     app.add_handler(CallbackQueryHandler(show_stuck, pattern=r"^stuck$"))
     app.add_handler(CallbackQueryHandler(ask_for_note, pattern=r"^note$"))
-    app.add_handler(CallbackQueryHandler(ask_for_question, pattern=r"^question$"))
+    app.add_handler(CallbackQueryHandler(ask_for_note, pattern=r"^question$"))
     app.add_handler(CallbackQueryHandler(rate_lesson, pattern=r"^rate:"))
     app.add_handler(CallbackQueryHandler(set_reminder, pattern=r"^remind:"))
     app.add_handler(CallbackQueryHandler(show_method, pattern=r"^method:"))
