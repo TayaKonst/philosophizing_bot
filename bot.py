@@ -581,7 +581,8 @@ ONBOARDING = (
     "📚 <b>Уроки идут от простого к сложному</b>\n\n"
     "После каждого ответа ребёнка вы делаете два шага — так работают с детьми "
     "философы-практики:\n"
-    "— просите раскрыть ответ: «Что ты имеешь в виду?», «Почему ты так думаешь?» "
+    "— просите раскрыть ответ: «Почему ты так думаешь?», а если ответ непонятен — "
+    "«Что ты имеешь в виду?» "
     "Короткое «да» или «нет» — ещё не мысль;\n"
     "— повторяете объяснение ребёнка своими словами и уточняете: «Я правильно "
     "понимаю?» Ребёнок слышит, что его поняли, а не оценили, и сам замечает, "
@@ -855,6 +856,9 @@ SKILL_STEP = {
 }
 
 
+OPEN_QUESTION = "Почему ты так думаешь?"
+
+
 def branch_steps(lesson: dict, branch: dict) -> list[str]:
     """What the parent does after the child's answer, in the order it happens.
 
@@ -871,8 +875,10 @@ def branch_steps(lesson: dict, branch: dict) -> list[str]:
             "объяснил ребёнок, и спросите: «Я правильно понимаю?»",
         ]
     skill = lesson.get("skill")
-    first = ("<b>Попросите раскрыть ответ:</b> «Что ты имеешь в виду?» "
-             "или «Почему ты так думаешь?»")
+    # "What do you mean?" makes no sense after a plain yes or no, so a branch
+    # asks for a reason unless its own answer calls for another question.
+    opening = branch.get("open_question") or OPEN_QUESTION
+    first = f"<b>Попросите раскрыть ответ:</b> «{e(opening)}»"
     if branch.get("say"):
         first += ("\n<i>Если ребёнок молчит, пример рассуждения (нажмите, чтобы открыть):</i> "
                   f"<tg-spoiler>«{e(branch['say'])}»</tg-spoiler>")
@@ -892,6 +898,8 @@ def branch_steps(lesson: dict, branch: dict) -> list[str]:
     else:
         if skill == "why":
             label, why = SKILL_STEP[skill]
+            if "очему" not in opening:  # nothing to ask "again" yet
+                label = "Спросите «почему?» — к тому, что объяснил ребёнок."
             steps.append(f"<b>{label}</b>\n<i>{why}</i>")
         steps.append(f"<b>Потом спросите:</b>\n{question}")
     return [f"{NUMBERS[i]} {step}" for i, step in enumerate(steps)]
