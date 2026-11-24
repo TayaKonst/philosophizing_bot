@@ -23,7 +23,7 @@ from telegram import (
     ReplyKeyboardMarkup,
     Update,
 )
-from telegram.error import BadRequest
+from telegram.error import BadRequest, TelegramError
 from telegram.ext import (
     Application,
     ApplicationHandlerStop,
@@ -413,6 +413,9 @@ async def rate_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         return
     if rating not in RATINGS:
         return
+    # Answered: what stays in its place is the reply, so it must not be removed.
+    if ctx.user_data.get("rate_message") == q.message.message_id:
+        ctx.user_data.pop("rate_message")
     lesson = LESSONS.get(lesson_id) or {}
     chat = update.effective_chat
     try:
@@ -1077,6 +1080,7 @@ def next_lesson_for(lesson: dict) -> dict | None:
 async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     """Greet the user and ask for the age group."""
     first_visit = remember_user(update)
+    await drop_unanswered_rating(update, ctx)
     ctx.user_data.clear()
 
     greeting = (
@@ -1197,6 +1201,7 @@ async def choose_lesson(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     if lesson is None:  # a button kept in the chat after the lesson was withdrawn
         logger.warning("Unknown lesson %r", lesson_id)
         return await start(update, ctx)
+    await drop_unanswered_rating(update, ctx)
     ctx.user_data["lesson_id"] = lesson_id
     ctx.user_data.pop("branch_id", None)
     ctx.user_data.pop("next_pending", None)
@@ -1528,8 +1533,29 @@ async def closing_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         logger.warning("Could not update the closing: %s", exc)
     # A message of its own, so answering it leaves the closing untouched.
     rate = [(label, f"rate:{lesson['lesson_id']}:{key}") for key, label in RATINGS.items()]
-    await q.message.reply_text(RATE_PROMPT, reply_markup=kbd(rate))
+    sent = await q.message.reply_text(RATE_PROMPT, reply_markup=kbd(rate))
+    ctx.user_data["rate_message"] = sent.message_id
     return CLOSING
+
+
+async def drop_unanswered_rating(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """Take the question away once the parent has moved on without answering.
+
+    Left hanging above the next lesson it would look like part of it.
+    """
+    message_id = ctx.user_data.pop("rate_message", None)
+    chat = update.effective_chat
+    if message_id is None or chat is None:
+        return
+    try:
+        await ctx.bot.delete_message(chat_id=chat.id, message_id=message_id)
+    except TelegramError:
+        # Too old to delete, or already gone: at least leave nothing to tap.
+        try:
+            await ctx.bot.edit_message_reply_markup(
+                chat_id=chat.id, message_id=message_id, reply_markup=None)
+        except TelegramError as exc:
+            logger.warning("Could not remove the rating question: %s", exc)
 
 
 CHILD_QUESTION = "А у тебя какой вопрос появился после нашего разговора?"
