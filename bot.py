@@ -309,6 +309,12 @@ def read_lines(path: Path) -> list[dict]:
 # ── Interest in a live group ─────────────────────────────────────────
 SIGNUPS_FILE = Path(__file__).parent / "signups.jsonl"
 
+# Off while the author decides whether to teach groups at all. Turning it on
+# brings back the closing button and /group; nothing else needs changing.
+GROUP_OPEN = False
+
+GROUP_CLOSED = "Запись на занятия пока закрыта. Уроки в боте работают как обычно — /start."
+
 SIGNUP_PROMPT = (
     "🎓 <b>Занятия с автором бота</b>\n\n"
     "Это живые занятия онлайн: небольшая группа, раз в неделю, ведёт автор бота.\n\n"
@@ -1472,7 +1478,7 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     buttons = [("✍️ Записать, что сказал ребёнок", "note"),
                ("🙋 Записать вопрос ребёнка", "question")]
     chat = update.effective_chat
-    if chat and not has_signed_up(chat.id):
+    if GROUP_OPEN and chat and not has_signed_up(chat.id):
         buttons.append(("🎓 Хочу записать ребёнка в группу", "signup"))
     buttons.append(("📚 Подробнее для родителей", "parent"))
     following = next_lesson_for(lesson)
@@ -1712,6 +1718,8 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
             await update.message.reply_text(
                 "Записала вопрос ребёнка. Посмотреть все записи — /notes"
             )
+        elif awaiting == "signup" and not GROUP_OPEN:
+            await update.message.reply_text(GROUP_CLOSED)
         elif awaiting == "signup":
             append_signup(update, ctx, text)
             await update.message.reply_text(
@@ -1787,8 +1795,13 @@ async def ask_for_question(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> No
 
 async def ask_for_signup(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
     """Collect where the family lives before promising them a schedule."""
-    ctx.user_data["awaiting"] = "signup"
     q = update.callback_query
+    if not GROUP_OPEN:  # a button or command remembered from before
+        if q is not None:
+            await q.answer()
+        await update.effective_message.reply_text(GROUP_CLOSED)
+        return
+    ctx.user_data["awaiting"] = "signup"
     if q is not None:
         await q.answer()
         await q.message.reply_text(SIGNUP_PROMPT, parse_mode="HTML")
@@ -1823,10 +1836,10 @@ MY_DATA = (
     "🔐 <b>Что хранит бот</b>\n\n"
     "— ваше имя и ник в Telegram и номер чата — чтобы бот мог вам написать;\n"
     "— когда вы запускали бота, какие уроки открывали, докуда дошли и как оценили разговор;\n"
-    "— то, что вы сами записали: ответы и вопросы ребёнка, заявку на занятия.\n\n"
+    "— то, что вы сами записали: ответы и вопросы ребёнка.\n\n"
     "Записи видит автор бота. Имя ребёнка бот не спрашивает, и писать его не нужно.\n\n"
-    "Всё это можно удалить. Вместе с записями исчезнут отметки о пройденных уроках, "
-    "напоминание и заявка на занятия. В старых резервных копиях на сервере данные "
+    "Всё это можно удалить. Вместе с записями исчезнут отметки о пройденных уроках "
+    "и напоминание. В старых резервных копиях на сервере данные "
     "могут ещё остаться."
 )
 
@@ -1938,9 +1951,9 @@ async def admin_report(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         f"Из них заблокировали бота: {len(left)}",
         f"Запусков всего: {starts}",
         f"Уроков пройдено до конца: {len(done)}",
-        "",
-        f"🎓 Заявок в группу: {len(signups)}",
     ]
+    if GROUP_OPEN or signups:
+        lines += ["", f"🎓 Заявок в группу: {len(signups)}"]
     for r in signups[-10:]:
         who = r.get("first_name") or "без имени"
         handle = f"@{r['username']}" if r.get("username") else f"id {r.get('chat_id')}"
@@ -2073,9 +2086,9 @@ async def set_commands(app: Application) -> None:
             BotCommand("method", "Откуда этот метод"),
             BotCommand("note", "Записать, что сказал ребёнок"),
             BotCommand("notes", "Мои записи"),
-            BotCommand("group", "Занятия с автором бота"),
             BotCommand("mydata", "Что хранит бот и как это удалить"),
         ]
+        + ([BotCommand("group", "Занятия с автором бота")] if GROUP_OPEN else [])
     )
 
 
