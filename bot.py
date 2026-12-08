@@ -669,7 +669,7 @@ def app_home(user: dict) -> dict:
             "done": l["lesson_id"] in done,
         } for l in lessons_for_age(key)]}
     return {
-        "onboarding": list(ONBOARDING), "gift_line": gift_line().strip(),
+        "intro": INTRO_SHORT, "onboarding": list(ONBOARDING), "gift_line": gift_line().strip(),
         "probes": PROBES, "stuck": STUCK, "origins": ORIGINS,
         "ages": ages, "child": record.get("child"),
         "cards": len(album.cards_of(chat_id)), "need": album.CARDS_FOR_GIFT,
@@ -1003,6 +1003,18 @@ async def track_membership(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> No
 
 
 # ── Onboarding ───────────────────────────────────────────────────────
+# The first /start shows only this; the three long screens below wait
+# behind «Как это устроено» for whoever wants them.
+INTRO_SHORT = (
+    "🦉 <b>Философия для детей</b>\n\n"
+    "Короткие разговоры с ребёнком о дружбе, правде, страхе и красоте — 10–20 минут.\n\n"
+    "Вы читаете вслух историю и задаёте вопрос. Отмечаете, что ответил ребёнок, — "
+    "бот подсказывает, что спросить дальше. Правильных ответов здесь нет: "
+    "важно, чтобы ребёнок думал сам.\n\n"
+    "Все истории и подсказки подготовила я, преподаватель философии, — "
+    "без искусственного интеллекта."
+)
+BTN_HOW_LONG = ("📖 Как это устроено", "onb:0:s")
 # What the bot is, how the course climbs, and what matters most. Shown in
 # full on the first /start and again under "Как это работает".
 ONBOARDING = (
@@ -1567,7 +1579,8 @@ async def send_chat_start(message, first_visit: bool) -> None:
         # introduction follows one screen at a time behind "Дальше".
         await message.reply_text(WELCOME, reply_markup=MAIN_KEYBOARD)
         await message.reply_text(
-            ONBOARDING[0], reply_markup=onboarding_markup(0, "s"), parse_mode="HTML"
+            INTRO_SHORT + gift_line(), parse_mode="HTML",
+            reply_markup=kbd([("👉 Выбрать возраст", "onb:age:s"), BTN_HOW_LONG]),
         )
     else:
         await message.reply_text(GREETING, reply_markup=MAIN_KEYBOARD, parse_mode="HTML")
@@ -1591,7 +1604,7 @@ GREETING = (
     "🦉 <b>Философия для детей</b>\n\n"
     "Этот бот поможет вам провести философский разговор с ребёнком."
 )
-WELCOME = "Здравствуйте! Сначала коротко о том, как устроен этот бот 👇"
+WELCOME = "Здравствуйте! 👋"
 APP_INVITE = (
     "🦉 <b>Философия для детей</b>\n\n"
     "Короткие философские разговоры с ребёнком: вы читаете ему историю и задаёте вопрос, "

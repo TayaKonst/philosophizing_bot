@@ -90,8 +90,30 @@ function closeSheet() { document.querySelectorAll(".veil,.sheet").forEach((x) =>
 const richSheet = (html) => sheet(`<div class="rich">${rich(html)}</div>`);
 
 // ── onboarding ────────────────────────────────────────────────────────
+// First launch: one short screen. The long introduction waits behind
+// «Как это устроено» for whoever wants it.
+function showIntro() {
+  setBack(null);
+  root().innerHTML = `
+    <div class="view onb">
+      <div class="bigq" aria-hidden="true">?</div>
+      <div class="body">
+        <img class="hero" src="art/ship_of_theseus.svg" alt="">
+        <div class="rich">${rich(home.intro)}</div>
+        ${home.gift_line ? `<div class="gift-note">${rich(home.gift_line)}</div>` : ""}
+      </div>
+      <div class="foot">
+        <button class="btn" id="go">Выбрать возраст</button>
+        <button class="btn ghost" id="more">📖 Как это устроено</button>
+      </div>
+    </div>`;
+  window.scrollTo(0, 0);
+  on(root(), "#go", showAges);
+  on(root(), "#more", () => showOnboarding(0));
+}
+
 function showOnboarding(i = 0) {
-  setBack(i > 0 ? () => showOnboarding(i - 1) : null);
+  setBack(i > 0 ? () => showOnboarding(i - 1) : () => (store.get("onboarded") ? render() : showIntro()));
   const n = home.onboarding.length;
   const last = i === n - 1;
   root().innerHTML = `
@@ -102,21 +124,20 @@ function showOnboarding(i = 0) {
         ${last && home.gift_line ? `<div class="gift-note">${rich(home.gift_line)}</div>` : ""}
       </div>
       <div class="foot">
-        <button class="btn" id="next">${last ? "Выбрать возраст" : "Дальше"}</button>
-        ${i === 0 ? '<button class="btn ghost" id="skip">Сразу к урокам</button>' : ""}
+        <button class="btn" id="next">${last ? (store.get("onboarded") ? "К урокам" : "Выбрать возраст") : "Дальше"}</button>
+        <button class="btn ghost" id="skip">${store.get("onboarded") ? "К урокам" : "Хватит, к выбору возраста"}</button>
       </div>
     </div>`;
   window.scrollTo(0, 0);
-  on(root(), "#next", () => (last ? showAges() : showOnboarding(i + 1)));
-  on(root(), "#skip", showAges);
+  on(root(), "#next", () => (last ? (store.get("onboarded") ? render() : showAges()) : showOnboarding(i + 1)));
+  on(root(), "#skip", () => (store.get("onboarded") ? render() : showAges()));
 }
 
 function showAges() {
-  setBack(store.get("onboarded") ? () => render() : () => showOnboarding(home.onboarding.length - 1));
+  setBack(store.get("onboarded") ? () => render() : showIntro);
   const dots = home.onboarding.length + 1;
   root().innerHTML = `
     <div class="view onb">
-      <div class="dots">${Array.from({ length: dots }, () => '<span class="on"></span>').join("")}</div>
       <div class="body">
         <span class="label">Последний шаг</span>
         <h1 style="margin-top:8px">Сколько лет ребёнку<i>?</i></h1>
@@ -544,6 +565,6 @@ async function refreshHome() { home = await api("api/home"); }
   }
   const want = new URLSearchParams(location.search).get("open") || (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";
   if (want === "album" || want === "gift") { store.set("onboarded", true); tab = want; return render(); }
-  if (!store.get("onboarded")) return showOnboarding(0);
+  if (!store.get("onboarded")) return showIntro();
   render();
 })();
