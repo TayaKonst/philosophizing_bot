@@ -181,7 +181,7 @@ function showLessons() {
       <div class="list">
         ${group.lessons.map((l, i) => `
           <button class="lesson ${l.done ? "done" : ""}" data-lesson="${esc(l.id)}">
-            <span class="num">${l.done ? "✓" : i + 1}</span>
+            <span class="pic"><img src="art/${esc(l.id)}.svg" alt="" loading="lazy"><i>${l.done ? "✓" : i + 1}</i></span>
             <div><b>${esc(l.title)}</b><span>${esc(l.theme)} · ${esc(l.duration)} мин</span></div>
             <span class="arrow">›</span>
           </button>`).join("")}
@@ -228,7 +228,7 @@ function showLesson() {
   const b = branchOf(), r = routeOf();
   switch (L.phase) {
     case "intro":
-      body = `<span class="kicker">${L.i === 0 ? "Перед разговором" : "Для вас, до начала"}</span><div class="rich">${rich(g.intro[L.i])}</div>`;
+      body = `${L.i === 0 ? `<img class="hero" src="art/${esc(g.id)}.svg" alt="">` : ""}<span class="kicker">${L.i === 0 ? "Перед разговором" : "Для вас, до начала"}</span><div class="rich">${rich(g.intro[L.i])}</div>`;
       actions = `<button class="btn" data-go="next">${L.i + 1 < g.intro.length ? "Дальше" : "К истории"}</button>`;
       helps = false;
       break;
@@ -335,7 +335,8 @@ function showAfter() {
   root().innerHTML = `
     <div class="view">
       <div class="bigq" aria-hidden="true">?</div>
-      <div class="screen" style="padding-top:40px">
+      <div class="screen" style="padding-top:24px">
+        <img class="hero" src="art/${esc(g.id)}.svg" alt="">
         <span class="label">Урок пройден</span>
         <h1 style="margin-top:8px">${esc(g.title)}<i>.</i></h1>
         <p class="rich" style="margin-top:22px">${esc(home.rate_prompt)}</p>
