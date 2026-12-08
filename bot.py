@@ -456,18 +456,32 @@ async def notify_admin(bot, text: str) -> None:
         logger.warning("Could not notify the author: %s", exc)
 
 
+def card_waits_for_name(update: Update, ctx: ContextTypes.DEFAULT_TYPE, quote: str) -> bool:
+    """A card is due but the child's name is unknown: hold the card and ask.
+
+    The caller puts CHILD_PROMPT into its own reply, so the question sits in
+    the same message as the lesson's next button instead of below it.
+    """
+    chat, lesson = update.effective_chat, current_lesson(ctx)
+    if chat is None or lesson is None or album.has_card_for(chat.id, lesson["lesson_id"]):
+        return False
+    if (load_users().get(str(chat.id)) or {}).get("child"):
+        return False
+    ctx.user_data["card_pending"] = {"lesson_id": lesson["lesson_id"], "quote": quote}
+    ctx.user_data["awaiting"] = "child"
+    return True
+
+
 async def make_card(update: Update, ctx: ContextTypes.DEFAULT_TYPE, quote: str) -> None:
     """Turn the note just saved into a card, once per lesson."""
     chat, user = update.effective_chat, update.effective_user
     lesson = current_lesson(ctx)
     if chat is None or lesson is None or album.has_card_for(chat.id, lesson["lesson_id"]):
         return
-    child = (load_users().get(str(chat.id)) or {}).get("child")
-    if not child:
-        ctx.user_data["card_pending"] = {"lesson_id": lesson["lesson_id"], "quote": quote}
-        ctx.user_data["awaiting"] = "child"
+    if card_waits_for_name(update, ctx, quote):
         await update.message.reply_text(CHILD_PROMPT)
         return
+    child = (load_users().get(str(chat.id)) or {}).get("child")
     c, seat = await award_card(ctx.bot, chat.id, user.username if user else None,
                                user.first_name if user else None, lesson, quote, child)
     await send_card(ctx.bot, chat.id, c, fresh_seat=seat)
@@ -524,6 +538,11 @@ async def got_child(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -
     pending = ctx.user_data.pop("card_pending", None)
     if pending:
         await make_card(update, ctx, pending["quote"])
+        # The lesson's next button is up above the card now: bring it down.
+        onward = ctx.user_data.get("next_pending")
+        if isinstance(onward, dict):
+            await update.message.reply_text(
+                "Продолжим урок 👇", reply_markup=kbd([(onward["label"], onward["data"])]))
 
 
 async def card_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
@@ -2266,12 +2285,13 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         onward = kbd([(pending["label"], pending["data"])]) if isinstance(pending, dict) else None
         if awaiting in ("note", "question"):  # "question": armed before the two became one
             total = append_note(update, ctx, text)
-            await update.message.reply_text(
-                f"Записала. Всего у вас сохранено ответов: {total}.\n\n"
-                f"Посмотреть — /notes",
-                reply_markup=onward,
-            )
-            await make_card(update, ctx, text)
+            saved = f"Записала. Всего у вас сохранено ответов: {total}.\n\nПосмотреть — /notes"
+            if card_waits_for_name(update, ctx, text):
+                # One message: the name question above the button, not under it.
+                await update.message.reply_text(f"{saved}\n\n🎨 {CHILD_PROMPT}", reply_markup=onward)
+            else:
+                await update.message.reply_text(saved, reply_markup=onward)
+                await make_card(update, ctx, text)
         elif awaiting == "child":
             await got_child(update, ctx, text)
         elif awaiting == "gift":
