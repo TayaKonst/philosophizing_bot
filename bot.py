@@ -19,10 +19,16 @@ from telegram import (
     BotCommand,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
+    InputMediaPhoto,
     KeyboardButton,
+    MenuButtonWebApp,
     ReplyKeyboardMarkup,
     Update,
+    WebAppInfo,
 )
+
+import album
+import cards
 from telegram.error import BadRequest, TelegramError
 from telegram.ext import (
     Application,
@@ -166,7 +172,7 @@ NOTES_FILE = Path(__file__).parent / "notes.jsonl"
 NOTE_PROMPT = (
     "✍️ Напишите одним сообщением, что сказал ребёнок или какой вопрос задал.\n\n"
     "Лучше дословно — дословные ответы и есть самое интересное. "
-    "Имя ребёнка писать не нужно.\n\n"
+    "Если это было во время урока, бот пришлёт открытку с мыслью ребёнка.\n\n"
     "Эти ответы собираются в коллекцию — из них вырастают новые уроки. "
     "Свои записи можно посмотреть командой /notes, удалить — командой /mydata."
 )
@@ -217,18 +223,22 @@ COMPLETIONS_FILE = Path(__file__).parent / "completions.jsonl"
 
 
 def record_completion(update: Update, lesson: dict) -> None:
+    chat = update.effective_chat
+    record_completion_for(chat.id if chat else None, lesson)
+
+
+def record_completion_for(chat_id: int | None, lesson: dict) -> None:
     """Note that a family reached the end of a lesson.
 
     Starts were already counted; finishes are the number that actually says
     whether a lesson works. Failures are swallowed: no statistic is worth
     interrupting the closing screen.
     """
-    chat = update.effective_chat
     try:
         with open(COMPLETIONS_FILE, "a", encoding="utf-8") as f:
             f.write(json.dumps({
                 "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "chat_id": chat.id if chat else None,
+                "chat_id": chat_id,
                 "lesson_id": lesson.get("lesson_id"),
                 "lesson_title": lesson.get("title"),
                 "age_group": lesson.get("age_group"),
@@ -238,11 +248,11 @@ def record_completion(update: Update, lesson: dict) -> None:
 
     # Also kept per family, so the menu can show what is already behind them.
     lesson_id = lesson.get("lesson_id")
-    if not chat or not lesson_id:
+    if not chat_id or not lesson_id:
         return
     try:
         users = load_users()
-        record = users.get(str(chat.id))
+        record = users.get(str(chat_id))
         if record is None:
             return
         done = record.setdefault("completed", [])
@@ -250,28 +260,35 @@ def record_completion(update: Update, lesson: dict) -> None:
             done.append(lesson_id)
             save_users(users)
     except (OSError, ValueError) as exc:
-        logger.warning("Could not mark %s complete for %s: %s", lesson_id, chat.id, exc)
+        logger.warning("Could not mark %s complete for %s: %s", lesson_id, chat_id, exc)
 
 
 STEPS_FILE = Path(__file__).parent / "steps.jsonl"
 
 
 def record_step(update: Update, lesson: dict, step: str, detail: str | None = None) -> None:
+    chat = update.effective_chat
+    record_step_for(chat.id if chat else None, lesson, step, detail)
+
+
+def record_step_for(chat_id: int | None, lesson: dict, step: str, detail: str | None = None,
+                    via: str | None = None) -> None:
     """Note how far into a lesson a family got.
 
     Completions alone say which lessons get finished, not where the others
     stop. One line per screen reached — story read, answer chosen, ending
-    reached — is enough to see where a lesson loses people.
+    reached — is enough to see where a lesson loses people. `via` is "app"
+    for steps taken in the Mini App.
     """
-    chat = update.effective_chat
     try:
         with open(STEPS_FILE, "a", encoding="utf-8") as f:
             f.write(json.dumps({
                 "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "chat_id": chat.id if chat else None,
+                "chat_id": chat_id,
                 "lesson_id": lesson.get("lesson_id"),
                 "step": step,
                 "detail": detail,
+                **({"via": via} if via else {}),
             }, ensure_ascii=False) + "\n")
     except OSError as exc:
         logger.warning("Could not record step: %s", exc)
@@ -350,6 +367,441 @@ def has_signed_up(chat_id: int) -> bool:
             except ValueError:
                 continue
     return False
+
+
+# ── Postcards and the gift ───────────────────────────────────────────
+# A note written during a lesson becomes a postcard with the child's words;
+# five such lessons earn one of the first ten seats in the author's
+# mini-group. Data and drawing live in album.py and cards.py.
+ALBUM_URL = os.getenv("ALBUM_URL", "").rstrip("/")  # the Mini App; empty = no album button
+ALBUM_PORT = int(os.getenv("ALBUM_PORT", "0") or 0)
+
+GIFT_LINE = (
+    "\n\n🎁 <b>Подарок.</b> После урока запишите, что сказал ребёнок, — и бот пришлёт "
+    "открытку с его мыслью. Первым {seats} семьям, которые соберут {need} открыток, "
+    "я дарю бесплатное место в мини-группе — живое философское занятие со мной онлайн."
+)
+CHILD_PROMPT = (
+    "Как зовут ребёнка и сколько ему лет? Это будет на открытке.\n\n"
+    "Например: «Миша, 7»."
+)
+GIFT_JOIN_PROMPT = (
+    "🎁 <b>Мини-группа</b>\n\n"
+    "Напишите одним сообщением <b>город или часовой пояс</b> и <b>возраст ребёнка</b>. "
+    "Например: «Бали, 9 лет».\n\n"
+    "Я соберу группу во время, которое подойдёт всем, и напишу вам лично."
+)
+
+
+def gift_line() -> str:
+    left = album.seats_left()
+    return GIFT_LINE.format(seats=album.GIFT_SEATS, need=album.CARDS_FOR_GIFT) if left else ""
+
+
+def progress_hint(chat_id: int) -> str:
+    """One line under the rating question: where the family stands."""
+    if album.seat_of(chat_id) or not album.seats_left():
+        return ""
+    have = len(album.cards_of(chat_id))
+    return (f"\n\n🎁 Запишите, что сказал ребёнок, — и бот пришлёт открытку с его мыслью. "
+            f"Собрано открыток: {have} из {album.CARDS_FOR_GIFT}.")
+
+
+def album_button(label: str = "📖 Альбом мыслей", where: str = "album") -> InlineKeyboardButton | None:
+    return InlineKeyboardButton(label, web_app=WebAppInfo(f"{ALBUM_URL}/?open={where}")) if ALBUM_URL else None
+
+
+def card_markup(n: int, gift: bool = False) -> InlineKeyboardMarkup:
+    rows = []
+    if gift:
+        rows.append([InlineKeyboardButton("🎁 Записаться в группу", callback_data="gift:join")])
+    rows.append([InlineKeyboardButton("🎨 Другой стиль", callback_data=f"card:style:{n}"),
+                 InlineKeyboardButton("👧 Другой ребёнок", callback_data=f"card:child:{n}")])
+    button = album_button()
+    if button:
+        rows.append([button])
+    return InlineKeyboardMarkup(rows)
+
+
+def card_caption(chat_id: int, c: dict, fresh_seat: int | None = None) -> str:
+    n, need = c["n"], album.CARDS_FOR_GIFT
+    if fresh_seat:
+        return (f"🎉 <b>Пять мыслей собраны!</b>\n\n"
+                f"Как и обещала, дарю вам место в мини-группе — № {fresh_seat} из "
+                f"{album.GIFT_SEATS}. Нажмите кнопку, чтобы я знала, когда и для кого "
+                f"собирать группу.")
+    if n < need and not album.seat_of(chat_id) and album.seats_left():
+        left = need - n
+        return (f"🎁 Открытка {n} из {need}. Ещё {left} — и место в мини-группе "
+                f"со мной ваше.")
+    return f"✨ Открытка № {n}"
+
+
+async def send_card(bot, chat_id: int, c: dict, fresh_seat: int | None = None) -> None:
+    style = album.style_of(chat_id)
+    seat = fresh_seat or album.seat_of(chat_id)
+    image = await asyncio.to_thread(cards.render, album.card_view(c, seat=seat), style)
+    gift = bool(fresh_seat) or (seat and c["n"] == album.CARDS_FOR_GIFT
+                                and not album.gift_answer(chat_id))
+    await bot.send_photo(chat_id, image, caption=card_caption(chat_id, c, fresh_seat),
+                         reply_markup=card_markup(c["n"], bool(gift)), parse_mode="HTML")
+
+
+async def notify_admin(bot, text: str) -> None:
+    if not ADMIN_CHAT_ID:
+        return
+    try:
+        await bot.send_message(int(ADMIN_CHAT_ID), text)
+    except (TelegramError, ValueError) as exc:
+        logger.warning("Could not notify the author: %s", exc)
+
+
+def card_waits_for_name(update: Update, ctx: ContextTypes.DEFAULT_TYPE, quote: str) -> bool:
+    """A card is due but the child's name is unknown: hold the card and ask.
+
+    The caller puts CHILD_PROMPT into its own reply, so the question sits in
+    the same message as the lesson's next button instead of below it.
+    """
+    chat, lesson = update.effective_chat, current_lesson(ctx)
+    if chat is None or lesson is None or album.has_card_for(chat.id, lesson["lesson_id"]):
+        return False
+    if (load_users().get(str(chat.id)) or {}).get("child"):
+        return False
+    ctx.user_data["card_pending"] = {"lesson_id": lesson["lesson_id"], "quote": quote}
+    ctx.user_data["awaiting"] = "child"
+    return True
+
+
+async def make_card(update: Update, ctx: ContextTypes.DEFAULT_TYPE, quote: str) -> None:
+    """Turn the note just saved into a card, once per lesson."""
+    chat, user = update.effective_chat, update.effective_user
+    lesson = current_lesson(ctx)
+    if chat is None or lesson is None or album.has_card_for(chat.id, lesson["lesson_id"]):
+        return
+    if card_waits_for_name(update, ctx, quote):
+        await update.message.reply_text(CHILD_PROMPT)
+        return
+    child = (load_users().get(str(chat.id)) or {}).get("child")
+    c, seat = await award_card(ctx.bot, chat.id, user.username if user else None,
+                               user.first_name if user else None, lesson, quote, child)
+    await send_card(ctx.bot, chat.id, c, fresh_seat=seat)
+
+
+async def award_card(bot, chat_id: int, username: str | None, first_name: str | None,
+                     lesson: dict, quote: str, child: dict) -> tuple[dict, int | None]:
+    """Store the card; on the fifth, take a seat and tell the author."""
+    c = album.add_card(chat_id, lesson, quote, child)
+    seat = None
+    if c["n"] == album.CARDS_FOR_GIFT:
+        if ADMIN_CHAT_ID and str(chat_id) == ADMIN_CHAT_ID:
+            seat = len(album.seats_given()) + 1  # shown to the author, never taken
+        else:
+            seat = album.give_seat(chat_id, username, first_name)
+            if seat:
+                handle = f"@{username}" if username else f"id {chat_id}"
+                await notify_admin(bot, f"🎁 Сертификат № {seat} из {album.GIFT_SEATS}: "
+                                        f"{first_name or 'без имени'} {handle}")
+    return c, seat
+
+
+def set_child(chat_id: int, child: dict) -> None:
+    users = load_users()
+    record = users.get(str(chat_id))
+    if record is not None:
+        record["child"] = child
+        save_users(users)
+
+
+def set_style(chat_id: int, style: str) -> None:
+    users = load_users()
+    record = users.get(str(chat_id))
+    if record is not None:
+        record["card_style"] = style
+        save_users(users)
+
+
+async def got_child(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -> None:
+    """The name and age arrived: draw the waiting card, or redraw one."""
+    chat = update.effective_chat
+    child = album.parse_child(text)
+    if child is None:
+        ctx.user_data["awaiting"] = "child"
+        await update.message.reply_text("Не поняла имя 🙂 " + CHILD_PROMPT)
+        return
+    set_child(chat.id, child)
+    redo = ctx.user_data.pop("card_redo", None)
+    if redo:
+        c = album.update_card(chat.id, redo, name=child["name"], age=child["age"])
+        if c:
+            await send_card(ctx.bot, chat.id, c)
+        return
+    pending = ctx.user_data.pop("card_pending", None)
+    if pending:
+        await make_card(update, ctx, pending["quote"])
+        # The lesson's next button is up above the card now: bring it down.
+        onward = ctx.user_data.get("next_pending")
+        if isinstance(onward, dict):
+            await update.message.reply_text(
+                "Продолжим урок 👇", reply_markup=kbd([(onward["label"], onward["data"])]))
+
+
+async def card_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """🎨 another look for this card, or 👧 it was another child."""
+    q = update.callback_query
+    await q.answer()
+    chat = update.effective_chat
+    _, action, n = q.data.split(":")
+    c = album.card(chat.id, int(n))
+    if c is None:
+        return
+    if action == "child":
+        ctx.user_data["card_redo"] = int(n)
+        ctx.user_data["awaiting"] = "child"
+        await q.message.reply_text(CHILD_PROMPT)
+        return
+    style = "paper" if album.style_of(chat.id) == "dark" else "dark"
+    set_style(chat.id, style)
+    image = await asyncio.to_thread(album.png, chat.id, int(n), style)
+    try:
+        await q.edit_message_media(
+            InputMediaPhoto(image, caption=q.message.caption_html, parse_mode="HTML"),
+            reply_markup=q.message.reply_markup)
+    except BadRequest as exc:
+        logger.warning("Could not restyle card: %s", exc)
+
+
+async def gift_join(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    q = update.callback_query
+    await q.answer()
+    chat = update.effective_chat
+    if not album.seat_of(chat.id) and not (ADMIN_CHAT_ID and str(chat.id) == ADMIN_CHAT_ID):
+        await q.message.reply_text("Места в мини-группе пока закончились 🙏")
+        return
+    ctx.user_data["awaiting"] = "gift"
+    await q.message.reply_text(GIFT_JOIN_PROMPT, parse_mode="HTML")
+
+
+async def got_gift_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE, text: str) -> None:
+    chat, user = update.effective_chat, update.effective_user
+    album.save_gift_answer(chat.id, text[:500])
+    await update.message.reply_text(
+        f"Записала: «{text[:500]}». Напишу вам лично, когда соберётся группа 🦉")
+    who = (user.first_name if user else None) or "без имени"
+    handle = f"@{user.username}" if user and user.username else f"id {chat.id}"
+    await notify_admin(ctx.bot, f"🎁 {who} {handle} (место № {album.seat_of(chat.id)}): {text[:500]}")
+
+
+async def show_album(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
+    """/album: the button that opens the Mini App, or the cards themselves."""
+    chat = update.effective_chat
+    own = album.cards_of(chat.id) if chat else []
+    button = album_button("📖 Открыть альбом")
+    if button:
+        await update.message.reply_text(
+            f"Ваш альбом мыслей: открыток {len(own)}.",
+            reply_markup=InlineKeyboardMarkup([[button]]))
+        return
+    if not own:
+        await update.message.reply_text(
+            "Открыток пока нет. После урока нажмите «Записать, что сказал ребёнок» — "
+            "и бот пришлёт открытку с его мыслью.")
+        return
+    for c in own[-5:]:
+        await send_card(ctx.bot, chat.id, c)
+
+
+# ── The Mini App ─────────────────────────────────────────────────────
+# The app shows the same lessons as the chat. Every text is built here, by
+# the functions the chat uses, so the app only lays out screens: a lesson
+# never says one thing in the chat and another in the app.
+AGE_GROUPS = {"5-8": "Первые вопросы", "9-12": "Глубже"}
+APP_STEPS = ("start", "story", "branch", "level3", "done")
+
+
+def lesson_graph(lesson: dict) -> dict:
+    """The whole lesson as screens, for the app to walk."""
+    level3_map = {item["id"]: item for item in lesson["level3"]}
+    branches = []
+    for b in lesson["branches"]:
+        routes = []
+        for r in routes_for(b, level3_map):
+            screens = level3_screens(lesson, level3_map[r["to"]], r["say"])
+            routes.append({
+                "label": r["label"], "to": r["to"],
+                "screens": [{"html": html_, "next": NEXT_LABELS.get(screens[k + 1][0])
+                             if k + 1 < len(screens) else None}
+                            for k, (_, html_) in enumerate(screens)],
+            })
+        branches.append({
+            "id": b["id"], "label": b["label"], "text": branch_text(lesson, b),
+            "follow_up": follow_up_text(b) if follow_up_on_own_screen(lesson, b) else None,
+            "routes": routes, "closing": closing_text(lesson, b),
+        })
+    question = f"<b>{e(lesson['main_question'])}</b>"
+    if lesson.get("main_question_hint"):
+        question += f"\n\n<i>{e(lesson['main_question_hint'])}</i>"
+    skill = lesson.get("skill") or ""
+    following = next_lesson_for(lesson)
+    return {
+        "id": lesson["lesson_id"], "title": lesson["title"], "theme": lesson["theme"],
+        "duration": lesson.get("duration_minutes", "10–15"), "age_group": lesson["age_group"],
+        "intro": [text for text, _ in lesson_intro_parts(lesson)],
+        "story": story_message(lesson), "question": question, "branches": branches,
+        "child_question": CHILD_QUESTION,
+        "skill": {"key": skill, **{k: SKILLS[skill][k] for k in ("name", "step")}}
+                 if skill in SKILLS else None,
+        "method": method_text(skill) if skill in METHOD else None,
+        "parent": parent_blocks(lesson)[1:],
+        "next": {"id": following["lesson_id"], "title": following["title"]} if following else None,
+    }
+
+
+def app_home(user: dict) -> dict:
+    chat_id = user["id"]
+    record = load_users().get(str(chat_id)) or {}
+    done = set(record.get("completed", []))
+    ages = {}
+    for key, name in AGE_GROUPS.items():
+        ages[key] = {"name": name, "lessons": [{
+            "id": l["lesson_id"], "title": l["title"], "theme": l["theme"],
+            "duration": l.get("duration_minutes", "10–15"),
+            "step": SKILLS.get(l.get("skill") or "", {}).get("step"),
+            "done": l["lesson_id"] in done,
+        } for l in lessons_for_age(key)]}
+    return {
+        "onboarding": list(ONBOARDING), "gift_line": gift_line().strip(),
+        "probes": PROBES, "stuck": STUCK, "origins": ORIGINS,
+        "ages": ages, "child": record.get("child"),
+        "cards": len(album.cards_of(chat_id)), "need": album.CARDS_FOR_GIFT,
+        "seats_left": album.seats_left(), "seat": album.seat_of(chat_id),
+        "ratings": RATINGS, "rate_prompt": RATE_PROMPT,
+    }
+
+
+def app_lesson(user: dict, lesson_id: str) -> dict | None:
+    lesson = LESSONS.get(lesson_id)
+    if lesson is None:
+        return None
+    graph = lesson_graph(lesson)
+    graph["has_card"] = album.has_card_for(user["id"], lesson_id)
+    return graph
+
+
+def remember_app_user(user: dict) -> None:
+    """Someone who opened the app straight from the bot's profile is still a family."""
+    users = load_users()
+    key = str(user["id"])
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    record = users.get(key) or {"first_seen": now, "starts": 0, "via": "app"}
+    record.update(username=user.get("username"), first_name=user.get("first_name"),
+                  last_seen=now)
+    users[key] = record
+    save_users(users)
+
+
+_pending_app_cards: dict[int, dict] = {}  # chat_id → the note waiting for a name
+
+
+def card_json(c: dict, seat: int | None) -> dict:
+    out = {k: c.get(k) for k in ("n", "title", "question", "quote", "name", "age")}
+    out["seat"] = seat
+    return out
+
+
+def start_album_api(app: Application) -> None:
+    """Serve the Mini App's data from this process; writes run on the loop."""
+    if not ALBUM_PORT:
+        return
+
+    async def style(user: dict, body: dict) -> dict:
+        if body.get("style") not in cards.STYLES:
+            return {"error": "style"}
+        set_style(user["id"], body["style"])
+        return {"ok": True}
+
+    async def send(user: dict, body: dict) -> dict:
+        c = album.card(user["id"], int(body.get("n", 0)))
+        if c:
+            await send_card(app.bot, user["id"], c)
+        return {"ok": bool(c)}
+
+    async def join(user: dict, body: dict) -> dict:
+        if not album.seat_of(user["id"]) and str(user["id"]) != ADMIN_CHAT_ID:
+            return {"error": "no seat"}
+        app.user_data[user["id"]]["awaiting"] = "gift"  # the next message is the answer
+        await app.bot.send_message(user["id"], GIFT_JOIN_PROMPT, parse_mode="HTML")
+        return {"ok": True}
+
+    async def step(user: dict, body: dict) -> dict:
+        lesson = LESSONS.get(body.get("lesson_id") or "")
+        name = body.get("step")
+        if lesson is None or name not in APP_STEPS:
+            return {"error": "step"}
+        remember_app_user(user)
+        detail = body.get("detail")
+        record_step_for(user["id"], lesson, name, str(detail)[:40] if detail else None, via="app")
+        if name == "done":
+            record_completion_for(user["id"], lesson)
+        return {"ok": True}
+
+    async def note(user: dict, body: dict) -> dict:
+        lesson = LESSONS.get(body.get("lesson_id") or "")
+        text = (body.get("text") or "").strip()[:1000]
+        if lesson is None or not text:
+            return {"error": "note"}
+        remember_app_user(user)
+        branch = next((b for b in lesson["branches"] if b["id"] == body.get("branch")), {})
+        with open(NOTES_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps({
+                "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "chat_id": user["id"], "lesson_id": lesson["lesson_id"],
+                "lesson_title": lesson["title"], "age_group": lesson["age_group"],
+                "branch": branch.get("label"), "text": text, "via": "app",
+            }, ensure_ascii=False) + "\n")
+        if album.has_card_for(user["id"], lesson["lesson_id"]):
+            return {"ok": True, "card": None}
+        child = (load_users().get(str(user["id"])) or {}).get("child")
+        if not child:
+            _pending_app_cards[user["id"]] = {"lesson_id": lesson["lesson_id"], "quote": text}
+            return {"ok": True, "needs_child": True}
+        c, seat = await award_card(app.bot, user["id"], user.get("username"),
+                                   user.get("first_name"), lesson, text, child)
+        return {"ok": True, "card": card_json(c, seat)}
+
+    async def child(user: dict, body: dict) -> dict:
+        parsed = album.parse_child(body.get("text") or "")
+        if parsed is None:
+            return {"error": "name"}
+        remember_app_user(user)
+        set_child(user["id"], parsed)
+        pending = _pending_app_cards.pop(user["id"], None)
+        lesson = LESSONS.get((pending or {}).get("lesson_id") or "")
+        if not pending or lesson is None or album.has_card_for(user["id"], lesson["lesson_id"]):
+            return {"ok": True, "child": parsed, "card": None}
+        c, seat = await award_card(app.bot, user["id"], user.get("username"),
+                                   user.get("first_name"), lesson, pending["quote"], parsed)
+        return {"ok": True, "child": parsed, "card": card_json(c, seat)}
+
+    async def rate(user: dict, body: dict) -> dict:
+        lesson = LESSONS.get(body.get("lesson_id") or "")
+        rating = body.get("rating")
+        if lesson is None or rating not in RATINGS:
+            return {"error": "rate"}
+        with open(FEEDBACK_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps({
+                "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "chat_id": user["id"], "lesson_id": lesson["lesson_id"], "rating": rating,
+                "via": "app",
+            }, ensure_ascii=False) + "\n")
+        return {"ok": True, "text": rating_reply(rating, lesson)}
+
+    api = album.Api(
+        app.bot.token, asyncio.get_running_loop(),
+        reads={"home": app_home, "lesson": app_lesson},
+        writes={"style": style, "send": send, "join": join, "step": step,
+                "note": note, "child": child, "rate": rate},
+    )
+    album.serve(api, ALBUM_PORT)
 
 
 # ── How the conversation went ────────────────────────────────────────
@@ -1083,24 +1535,21 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     await drop_unanswered_rating(update, ctx)
     ctx.user_data.clear()
 
-    greeting = (
-        "🦉 <b>Философия для детей</b>\n\n"
-        "Этот бот поможет вам провести философский разговор с ребёнком."
-    )
+    greeting = GREETING
 
-    if update.message and first_visit:
-        # A message carries either reply or inline markup, never both, so a
-        # one-line welcome installs the standing keyboard, and the
-        # introduction follows one screen at a time behind "Дальше".
-        await update.message.reply_text(WELCOME, reply_markup=MAIN_KEYBOARD)
-        await update.message.reply_text(
-            ONBOARDING[0], reply_markup=onboarding_markup(0, "s"), parse_mode="HTML"
-        )
-    elif update.message:
-        await update.message.reply_text(
-            greeting, reply_markup=MAIN_KEYBOARD, parse_mode="HTML"
-        )
-        await update.message.reply_text(AGE_PROMPT, reply_markup=kbd(AGE_BUTTONS))
+    if update.message and ALBUM_URL and update.message.text != BTN_START:
+        # One question first: the app, or the chat. Both at once read as
+        # two bots talking over each other. The standing "Начать разговор"
+        # button has already answered it, so it goes straight to the chat.
+        ctx.user_data["first_visit"] = first_visit
+        await update.message.reply_text(APP_INVITE, parse_mode="HTML", reply_markup=InlineKeyboardMarkup([
+            [album_button("🎨 Открыть приложение", "home")],
+            [InlineKeyboardButton("💬 Заниматься в чате", callback_data="go_chat")],
+        ]))
+        return CHOOSE_AGE
+
+    if update.message:
+        await send_chat_start(update.message, first_visit)
     elif update.callback_query:
         # The keyboard is already installed by now; edit in place instead of
         # piling up another pair of messages.
@@ -1110,7 +1559,47 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     return CHOOSE_AGE
 
 
+async def send_chat_start(message, first_visit: bool) -> None:
+    """The chat's own way in: the introduction once, then the age choice."""
+    if first_visit:
+        # A message carries either reply or inline markup, never both, so a
+        # one-line welcome installs the standing keyboard, and the
+        # introduction follows one screen at a time behind "Дальше".
+        await message.reply_text(WELCOME, reply_markup=MAIN_KEYBOARD)
+        await message.reply_text(
+            ONBOARDING[0], reply_markup=onboarding_markup(0, "s"), parse_mode="HTML"
+        )
+    else:
+        await message.reply_text(GREETING, reply_markup=MAIN_KEYBOARD, parse_mode="HTML")
+        await message.reply_text(AGE_PROMPT, reply_markup=kbd(AGE_BUTTONS))
+
+
+async def chat_path(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
+    """«Пройти здесь, в чате»: keep the app button, go on in the chat."""
+    q = update.callback_query
+    await q.answer()
+    try:
+        await q.edit_message_reply_markup(
+            InlineKeyboardMarkup([[album_button("🎨 Открыть приложение", "home")]]))
+    except BadRequest:
+        pass
+    await send_chat_start(q.message, bool(ctx.user_data.pop("first_visit", False)))
+    return CHOOSE_AGE
+
+
+GREETING = (
+    "🦉 <b>Философия для детей</b>\n\n"
+    "Этот бот поможет вам провести философский разговор с ребёнком."
+)
 WELCOME = "Здравствуйте! Сначала коротко о том, как устроен этот бот 👇"
+APP_INVITE = (
+    "🦉 <b>Философия для детей</b>\n\n"
+    "Короткие философские разговоры с ребёнком: вы читаете ему историю и задаёте вопрос, "
+    "а бот подсказывает, как вести разговор дальше.\n\n"
+    "Заниматься можно двумя способами:\n"
+    "🎨 <b>в приложении</b> — красиво и наглядно, там же альбом с мыслями ребёнка;\n"
+    "💬 <b>прямо здесь, в чате</b> — если вам так удобнее."
+)
 AGE_PROMPT = "Выберите возрастную группу:"
 AGE_BUTTONS = [
     ("5–8 лет  ·  Первые вопросы", "age:5-8"),
@@ -1151,7 +1640,8 @@ async def onboarding_step(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> Non
         return
     i = int(step)
     if 0 <= i < len(ONBOARDING):
-        await q.message.reply_text(ONBOARDING[i], reply_markup=onboarding_markup(i, mode),
+        text = ONBOARDING[i] + (gift_line() if i == len(ONBOARDING) - 1 else "")
+        await q.message.reply_text(text, reply_markup=onboarding_markup(i, mode),
                                    parse_mode="HTML")
 
 
@@ -1321,7 +1811,24 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     ctx.user_data.setdefault("branch_path", []).append(branch_id)
     record_step(update, lesson, "branch", branch_id)
 
-    # Build follow-up text
+    text = branch_text(lesson, branch)
+    if follow_up_on_own_screen(lesson, branch):
+        await q.edit_message_text(text, reply_markup=next_keyboard(ctx, "next_q", "ask"),
+                                  parse_mode="HTML")
+        return LEVEL2
+    await q.edit_message_text(text,
+                              reply_markup=route_keyboard(lesson, branch), parse_mode="HTML")
+    return LEVEL2
+
+
+def follow_up_on_own_screen(lesson: dict, branch: dict) -> bool:
+    """A question about the child's own life gets its own screen: nothing to
+    branch on, just room to answer and a chance to keep what was said."""
+    return bool(lesson.get("one_question_per_screen") and branch.get("follow_up_2"))
+
+
+def branch_text(lesson: dict, branch: dict) -> str:
+    """What the parent sees after marking the child's first answer."""
     text = ""
     if branch.get("reaction"):
         text += f"{e(branch['reaction'])}\n\n"
@@ -1330,19 +1837,13 @@ async def level1_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     # A child new to this often gives a bare answer with no reason, so the
     # parent supplies one before asking anything further.
     text += "\n\n".join(branch_steps(lesson, branch))
-
-    # A question about the child's own life gets its own screen: nothing to
-    # branch on, just room to answer and a chance to keep what was said.
-    if lesson.get("one_question_per_screen") and branch.get("follow_up_2"):
-        await q.edit_message_text(text, reply_markup=next_keyboard(ctx, "next_q", "ask"),
-                                  parse_mode="HTML")
-        return LEVEL2
-
-    if branch.get("follow_up_2"):
+    if branch.get("follow_up_2") and not follow_up_on_own_screen(lesson, branch):
         text += f"\n\nПодождите ответа. Потом:\n\n<b>«{e(branch['follow_up_2'])}»</b>"
-    await q.edit_message_text(text,
-                              reply_markup=route_keyboard(lesson, branch), parse_mode="HTML")
-    return LEVEL2
+    return text
+
+
+def follow_up_text(branch: dict) -> str:
+    return f"<b>{e(branch['follow_up_2'])}</b>"
 
 
 def next_keyboard(ctx: ContextTypes.DEFAULT_TYPE, data: str, kind: str) -> InlineKeyboardMarkup:
@@ -1375,8 +1876,8 @@ async def follow_up_2(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     if branch is None or not branch.get("follow_up_2"):
         return await start(update, ctx)
     ctx.user_data.pop("next_pending", None)
-    text = f"<b>{e(branch['follow_up_2'])}</b>"
-    await q.edit_message_text(text, reply_markup=route_keyboard(lesson, branch), parse_mode="HTML")
+    await q.edit_message_text(follow_up_text(branch), reply_markup=route_keyboard(lesson, branch),
+                              parse_mode="HTML")
     return LEVEL2
 
 
@@ -1436,6 +1937,19 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     if lesson is None:
         return await start(update, ctx)
     record_completion(update, lesson)
+    text = closing_text(lesson, current_branch(ctx, lesson) or {})
+
+    # The closing is still part of the talk: it is read to the child. What
+    # comes after it — how it went, where to go next — waits for "Прочитали".
+    ctx.user_data["closing_message"] = q.message.message_id
+    ctx.user_data["next_pending"] = {"data": "read", "label": READ}
+    await q.edit_message_text(text, reply_markup=kbd(CLOSING_NOTES + [(READ, "read")]),
+                              parse_mode="HTML")
+    return CLOSING
+
+
+def closing_text(lesson: dict, branch: dict) -> str:
+    """The ending, read to the child: matched to the branch the answer took."""
     closing = lesson["closing"]
 
     text = f"🎯 <b>{e(closing.get('celebration', 'Отлично!'))}</b>\n\n"
@@ -1446,7 +1960,6 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     phil_conclusions = lesson.get("philosopher_conclusions")
     conclusion, conclusion_key = {}, "open"
     if phil_conclusions:
-        branch = current_branch(ctx, lesson) or {}
         conclusion_keys = branch.get("child_conclusion_maps_to", ["open"])
         conclusion_key = conclusion_keys[0] if conclusion_keys else "open"
         conclusion = phil_conclusions.get(conclusion_key, phil_conclusions.get("open", {}))
@@ -1485,14 +1998,7 @@ async def show_closing(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     if philosophers:
         names = ", ".join(e(p["name"]) for p in philosophers[:4])
         text += f"<b>Кто из философов думал об этом:</b> {names}\n"
-
-    # The closing is still part of the talk: it is read to the child. What
-    # comes after it — how it went, where to go next — waits for "Прочитали".
-    ctx.user_data["closing_message"] = q.message.message_id
-    ctx.user_data["next_pending"] = {"data": "read", "label": READ}
-    await q.edit_message_text(text, reply_markup=kbd(CLOSING_NOTES + [(READ, "read")]),
-                              parse_mode="HTML")
-    return CLOSING
+    return text
 
 
 READ = "Прочитали ➡️"
@@ -1533,7 +2039,7 @@ async def closing_read(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         logger.warning("Could not update the closing: %s", exc)
     # A message of its own, so answering it leaves the closing untouched.
     rate = [(label, f"rate:{lesson['lesson_id']}:{key}") for key, label in RATINGS.items()]
-    sent = await q.message.reply_text(RATE_PROMPT, reply_markup=kbd(rate))
+    sent = await q.message.reply_text(RATE_PROMPT + progress_hint(chat.id), reply_markup=kbd(rate))
     ctx.user_data["rate_message"] = sent.message_id
     return CLOSING
 
@@ -1648,6 +2154,28 @@ async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) ->
     lesson = current_lesson(ctx)
     if lesson is None:
         return await start(update, ctx)
+    blocks = parent_blocks(lesson)
+
+    # After the talk is when there is time to read up on how to lead the next.
+    buttons = method_button(lesson) + [("🏠 Главное меню", "restart")]
+    chunks = chunk_blocks(blocks)
+
+    for i, chunk in enumerate(chunks):
+        last = i == len(chunks) - 1
+        markup = kbd(buttons) if last else None
+        if i == 0:
+            await q.edit_message_text(
+                chunk, reply_markup=markup, parse_mode="HTML", disable_web_page_preview=True
+            )
+        else:
+            await q.message.reply_text(
+                chunk, reply_markup=markup, parse_mode="HTML", disable_web_page_preview=True
+            )
+    return PARENT_SECTION
+
+
+def parent_blocks(lesson: dict) -> list[str]:
+    """«Подробнее для родителей»: philosophers, uses, books, videos."""
     parent = lesson.get("parent_section", {})
 
     blocks = ["📚 <b>Подробнее для родителей</b>"]
@@ -1683,23 +2211,7 @@ async def show_parent_section(update: Update, ctx: ContextTypes.DEFAULT_TYPE) ->
             lines.append(f'• <a href="{e(v["url"])}">{e(v["title"])}</a>'
                          f' ({video_language(v)}){audience}')
         blocks.append("🎥 <b>Видео</b>\n" + "\n".join(lines))
-
-    # After the talk is when there is time to read up on how to lead the next.
-    buttons = method_button(lesson) + [("🏠 Главное меню", "restart")]
-    chunks = chunk_blocks(blocks)
-
-    for i, chunk in enumerate(chunks):
-        last = i == len(chunks) - 1
-        markup = kbd(buttons) if last else None
-        if i == 0:
-            await q.edit_message_text(
-                chunk, reply_markup=markup, parse_mode="HTML", disable_web_page_preview=True
-            )
-        else:
-            await q.message.reply_text(
-                chunk, reply_markup=markup, parse_mode="HTML", disable_web_page_preview=True
-            )
-    return PARENT_SECTION
+    return blocks
 
 
 # ── Ready-made stimulus ──────────────────────────────────────────────
@@ -1773,11 +2285,17 @@ async def nudge(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         onward = kbd([(pending["label"], pending["data"])]) if isinstance(pending, dict) else None
         if awaiting in ("note", "question"):  # "question": armed before the two became one
             total = append_note(update, ctx, text)
-            await update.message.reply_text(
-                f"Записала. Всего у вас сохранено ответов: {total}.\n\n"
-                f"Посмотреть — /notes",
-                reply_markup=onward,
-            )
+            saved = f"Записала. Всего у вас сохранено ответов: {total}.\n\nПосмотреть — /notes"
+            if card_waits_for_name(update, ctx, text):
+                # One message: the name question above the button, not under it.
+                await update.message.reply_text(f"{saved}\n\n🎨 {CHILD_PROMPT}", reply_markup=onward)
+            else:
+                await update.message.reply_text(saved, reply_markup=onward)
+                await make_card(update, ctx, text)
+        elif awaiting == "child":
+            await got_child(update, ctx, text)
+        elif awaiting == "gift":
+            await got_gift_answer(update, ctx, text)
         elif awaiting == "signup" and not GROUP_OPEN:
             await update.message.reply_text(GROUP_CLOSED)
         elif awaiting == "signup":
@@ -1887,9 +2405,9 @@ MY_DATA = (
     "— ваше имя и ник в Telegram и номер чата — чтобы бот мог вам написать;\n"
     "— когда вы запускали бота, какие уроки открывали, докуда дошли и как оценили разговор;\n"
     "— то, что вы сами записали: ответы и вопросы ребёнка.\n\n"
-    "Записи видит автор бота. Имя ребёнка бот не спрашивает, и писать его не нужно.\n\n"
-    "Всё это можно удалить. Вместе с записями исчезнут отметки о пройденных уроках "
-    "и напоминание. В старых резервных копиях на сервере данные "
+    "Записи видит автор бота. Имя и возраст ребёнка бот спрашивает только для открыток.\n\n"
+    "Всё это можно удалить. Вместе с записями исчезнут открытки, отметки о пройденных "
+    "уроках и напоминание. В старых резервных копиях на сервере данные "
     "могут ещё остаться."
 )
 
@@ -1928,7 +2446,8 @@ async def forget(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
 def forget_chat(chat_id: int) -> None:
     """Drop one family from every file. Errors propagate: a deletion that did
     not happen must never be reported as done."""
-    for path in (NOTES_FILE, SIGNUPS_FILE, COMPLETIONS_FILE, STEPS_FILE, FEEDBACK_FILE):
+    for path in (NOTES_FILE, SIGNUPS_FILE, COMPLETIONS_FILE, STEPS_FILE, FEEDBACK_FILE,
+                 album.CARDS_FILE, album.GIFTS_FILE):
         if not path.exists():
             continue
         kept = []
@@ -2008,6 +2527,18 @@ async def admin_report(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
         who = r.get("first_name") or "без имени"
         handle = f"@{r['username']}" if r.get("username") else f"id {r.get('chat_id')}"
         lines.append(f"  • {who} {handle} — {r.get('answer')}")
+
+    seats = album.seats_given()
+    answers = {g["chat_id"]: g["text"] for g in read_lines(album.GIFTS_FILE)
+               if g.get("kind") == "answer"}
+    made = read_lines(album.CARDS_FILE)
+    lines += ["", f"🖼 Открыток отправлено: {len(made)}, семей с открытками: "
+                  f"{len({c.get('chat_id') for c in made})}",
+              f"🎁 Мест в мини-группе выдано: {len(seats)} из {album.GIFT_SEATS}"]
+    for g in seats:
+        handle = f"@{g['username']}" if g.get("username") else f"id {g.get('chat_id')}"
+        lines.append(f"  • № {g['seat']} {g.get('first_name') or 'без имени'} {handle} — "
+                     f"{answers.get(g.get('chat_id'), 'ещё не ответили')}")
 
     lines += ["", f"✍️ Записанных детских ответов: {len(notes)}"]
     if notes:
@@ -2121,6 +2652,13 @@ async def set_commands(app: Application) -> None:
     """
     global _reminders
     _reminders = asyncio.create_task(reminder_loop(app))
+    start_album_api(app)
+    if ALBUM_URL:  # the button left of the message field opens the app
+        try:
+            await app.bot.set_chat_menu_button(
+                menu_button=MenuButtonWebApp("Открыть", WebAppInfo(ALBUM_URL + "/")))
+        except TelegramError as exc:
+            logger.warning("Could not set the menu button: %s", exc)
     await app.bot.set_my_commands(
         [
             BotCommand("start", "Начать разговор"),
@@ -2130,6 +2668,7 @@ async def set_commands(app: Application) -> None:
             BotCommand("method", "Откуда этот метод"),
             BotCommand("note", "Записать, что сказал ребёнок"),
             BotCommand("notes", "Мои записи"),
+            BotCommand("album", "Альбом мыслей ребёнка"),
             BotCommand("mydata", "Что хранит бот и как это удалить"),
         ]
         + ([BotCommand("group", "Занятия с автором бота")] if GROUP_OPEN else [])
@@ -2177,6 +2716,7 @@ def main() -> None:
         states={
             CHOOSE_AGE: [
                 CallbackQueryHandler(choose_age, pattern=r"^age:"),
+                CallbackQueryHandler(chat_path, pattern=r"^go_chat$"),
                 CallbackQueryHandler(show_how_it_works, pattern=r"^how$"),
                 CallbackQueryHandler(start, pattern=r"^back:start$"),
             ],
@@ -2228,6 +2768,7 @@ def main() -> None:
             CommandHandler("start", start),
             # The buttons in /help, the nudge and the reminder, mid-lesson.
             CallbackQueryHandler(start, pattern=r"^go_start$"),
+            CallbackQueryHandler(chat_path, pattern=r"^go_chat$"),
             # Checked while a lesson is running, so the standing button
             # restarts instead of falling through to the nudge.
             MessageHandler(filters.Regex(f"^{BTN_START}$"), start),
@@ -2246,6 +2787,7 @@ def main() -> None:
     app.add_handler(CommandHandler("method", show_origins))
     app.add_handler(CommandHandler("note", ask_for_note))
     app.add_handler(CommandHandler("notes", show_notes))
+    app.add_handler(CommandHandler("album", show_album))
     app.add_handler(CommandHandler("group", ask_for_signup))
     app.add_handler(CommandHandler("mydata", my_data))
     # Not in the command menu: it is only for the author, and advertising it
@@ -2272,6 +2814,8 @@ def main() -> None:
     app.add_handler(CallbackQueryHandler(onboarding_step, pattern=r"^onb:"))
     app.add_handler(CallbackQueryHandler(ask_for_signup, pattern=r"^signup$"))
     app.add_handler(CallbackQueryHandler(forget, pattern=r"^forget:"))
+    app.add_handler(CallbackQueryHandler(card_button, pattern=r"^card:(style|child):\d+$"))
+    app.add_handler(CallbackQueryHandler(gift_join, pattern=r"^gift:join$"))
     app.add_handler(CallbackQueryHandler(stale_button))
     app.add_error_handler(on_error)
 

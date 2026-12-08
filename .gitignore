@@ -11,3 +11,6 @@ conversations.pickle
 steps.jsonl
 feedback.jsonl
 .DS_Store
+cards.jsonl
+gifts.jsonl
+*.jsonl.tmp

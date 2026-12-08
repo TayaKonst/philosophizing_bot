@@ -14,6 +14,7 @@ Needs the bot's dependencies, so run it where they are installed:
 Exit code 1 means at least one path raises — do not deploy.
 """
 
+import json
 import sys
 
 import bot
@@ -40,6 +41,16 @@ def main() -> int:
                     continue
                 print(f'  ok   {branch["id"]:<14} → {route["to"]:<9} '
                       f'{text.splitlines()[0][:46]}')
+
+        # The Mini App gets the same lesson as one graph of screens.
+        total += 1
+        try:
+            graph = bot.lesson_graph(lesson)
+            json.dumps(graph, ensure_ascii=False)
+            assert graph["branches"] and all(b["routes"] for b in graph["branches"]), "empty graph"
+        except Exception as exc:  # noqa: BLE001
+            failed += 1
+            print(f"  FAIL app graph {type(exc).__name__}: {exc}")
 
     print(f"\n{total} path(s) walked, {failed} failed")
     return 1 if failed else 0
