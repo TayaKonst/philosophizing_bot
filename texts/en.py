@@ -405,6 +405,11 @@ EN: dict[str, str] = {
         'THE QUESTION',
     '№ {seat} из {seats}':
         'No. {seat} of {seats}',
+    # card styles: cards.STYLE_NAMES, passed through _() in album.py
+    'Тёмная':
+        'Dark',
+    'Бумага':
+        'Paper',
 }
 
 RU_ONLY: set[str] = {

@@ -14,6 +14,7 @@ from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+import texts
 from texts import _
 
 HERE = Path(__file__).parent
@@ -153,7 +154,7 @@ def render(card: dict, style: str = "dark") -> bytes:
     sig_h = 70 if sig else 0
     top = PAD + 150
     mark = font("Unbounded", 200, 800)
-    draw.text((PAD - 8, top - 70), "«", font=mark, fill=BERRY)
+    draw.text((PAD - 8, top - 70), "«" if texts.lang() == "ru" else "\u201c", font=mark, fill=BERRY)
     top += 130
     qf, lines, size = fit(draw, card.get("quote", ""), "Unbounded", 700, inner,
                           quote_bottom - top - sig_h, range(84, 39, -4), 1.18)
