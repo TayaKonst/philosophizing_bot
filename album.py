@@ -33,6 +33,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import cards
+import texts
+from texts import _
 
 logger = logging.getLogger(__name__)
 
@@ -185,6 +187,8 @@ def png(chat_id: int, n: int, style: str | None = None) -> bytes | None:
 
 # ── Child's name and age ─────────────────────────────────────────────
 def years(n: int) -> str:
+    if texts.lang() == "en":
+        return f"age {n}"
     if n % 10 == 1 and n % 100 != 11:
         word = "год"
     elif 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
@@ -198,7 +202,7 @@ def parse_child(text: str) -> dict | None:
     """"Миша, 7" → {"name": "Миша", "age": "7 лет"}; None if no name."""
     m = re.search(r"\d{1,2}", text)
     age = years(int(m.group())) if m and 1 <= int(m.group()) <= 18 else None
-    name = re.sub(r"\d+|\b(лет|год|года|годиков|годика)\b", " ", text, flags=re.I)
+    name = re.sub(r"\d+|\b(лет|год|года|годиков|годика|years?|old|y\.?o\.?|age|aged)\b", " ", text, flags=re.I)
     name = re.sub(r"[^\w\s\-ёЁ]", " ", name)
     name = " ".join(name.split())[:30]
     if not name:
@@ -243,7 +247,7 @@ def album_json(chat_id: int) -> dict:
     return {
         "child": rec.get("child"),
         "style": style_of(chat_id),
-        "styles": cards.STYLE_NAMES,
+        "styles": {k: _(v) for k, v in cards.STYLE_NAMES.items()},
         "need": CARDS_FOR_GIFT,
         "seats": GIFT_SEATS,
         "seats_left": seats_left(),

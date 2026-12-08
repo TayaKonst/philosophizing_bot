@@ -14,6 +14,7 @@ from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+from texts import _
 
 HERE = Path(__file__).parent
 W, H, PAD = 1080, 1350, 96
@@ -126,11 +127,11 @@ def render(card: dict, style: str = "dark") -> bytes:
         box_h = 250
         top = bottom - box_h
         draw.rounded_rectangle((PAD, top, W - PAD, bottom), radius=24, fill=BERRY)
-        draw.text((PAD + 48, top + 40), "ПЯТЬ МЫСЛЕЙ СОБРАНЫ",
+        draw.text((PAD + 48, top + 40), _("ПЯТЬ МЫСЛЕЙ СОБРАНЫ"),
                   font=font("Unbounded", 26, 700), fill=CREAM)
-        draw.text((PAD + 48, top + 92), "Место в мини-группе с автором — ваше",
+        draw.text((PAD + 48, top + 92), _("Место в мини-группе с автором — ваше"),
                   font=font("Manrope", 40, 700), fill=CREAM)
-        draw.text((PAD + 48, top + 160), f"№ {seat} из {card.get('seats', 10)}",
+        draw.text((PAD + 48, top + 160), _("№ {seat} из {seats}").format(seat=seat, seats=card.get('seats', 10)),
                   font=font("Manrope", 32, 500), fill=CREAM)
         quote_bottom = top - 64
     else:
@@ -141,7 +142,7 @@ def render(card: dict, style: str = "dark") -> bytes:
             qlines = wrap(draw, q, qf, inner - 140)[:3]
             qh = 34 + len(qlines) * 32 * 1.35
             y = bottom - qh
-            draw.text((PAD, y), "НА ВОПРОС", font=font("Manrope", 24, 700), fill=s["muted"])
+            draw.text((PAD, y), _("НА ВОПРОС"), font=font("Manrope", 24, 700), fill=s["muted"])
             text_lines(draw, (PAD, y + 38), qlines, qf, 32, 1.35, s["fg"])
             quote_bottom = y - 72
         else:
