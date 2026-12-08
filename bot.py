@@ -1516,30 +1516,21 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     await drop_unanswered_rating(update, ctx)
     ctx.user_data.clear()
 
-    greeting = (
-        "🦉 <b>Философия для детей</b>\n\n"
-        "Этот бот поможет вам провести философский разговор с ребёнком."
-    )
+    greeting = GREETING
 
-    if update.message and ALBUM_URL:
-        # The app is the nicer way in; the chat below stays for whoever prefers it.
-        await update.message.reply_text(
-            APP_INVITE, parse_mode="HTML",
-            reply_markup=InlineKeyboardMarkup([[album_button("🦉 Открыть приложение", "home")]]))
+    if update.message and ALBUM_URL and update.message.text != BTN_START:
+        # One question first: the app, or the chat. Both at once read as
+        # two bots talking over each other. The standing "Начать разговор"
+        # button has already answered it, so it goes straight to the chat.
+        ctx.user_data["first_visit"] = first_visit
+        await update.message.reply_text(APP_INVITE, parse_mode="HTML", reply_markup=InlineKeyboardMarkup([
+            [album_button("🦉 Открыть приложение", "home")],
+            [InlineKeyboardButton("💬 Пройти здесь, в чате", callback_data="go_chat")],
+        ]))
+        return CHOOSE_AGE
 
-    if update.message and first_visit:
-        # A message carries either reply or inline markup, never both, so a
-        # one-line welcome installs the standing keyboard, and the
-        # introduction follows one screen at a time behind "Дальше".
-        await update.message.reply_text(WELCOME, reply_markup=MAIN_KEYBOARD)
-        await update.message.reply_text(
-            ONBOARDING[0], reply_markup=onboarding_markup(0, "s"), parse_mode="HTML"
-        )
-    elif update.message:
-        await update.message.reply_text(
-            greeting, reply_markup=MAIN_KEYBOARD, parse_mode="HTML"
-        )
-        await update.message.reply_text(AGE_PROMPT, reply_markup=kbd(AGE_BUTTONS))
+    if update.message:
+        await send_chat_start(update.message, first_visit)
     elif update.callback_query:
         # The keyboard is already installed by now; edit in place instead of
         # piling up another pair of messages.
@@ -1549,11 +1540,43 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     return CHOOSE_AGE
 
 
+async def send_chat_start(message, first_visit: bool) -> None:
+    """The chat's own way in: the introduction once, then the age choice."""
+    if first_visit:
+        # A message carries either reply or inline markup, never both, so a
+        # one-line welcome installs the standing keyboard, and the
+        # introduction follows one screen at a time behind "Дальше".
+        await message.reply_text(WELCOME, reply_markup=MAIN_KEYBOARD)
+        await message.reply_text(
+            ONBOARDING[0], reply_markup=onboarding_markup(0, "s"), parse_mode="HTML"
+        )
+    else:
+        await message.reply_text(GREETING, reply_markup=MAIN_KEYBOARD, parse_mode="HTML")
+        await message.reply_text(AGE_PROMPT, reply_markup=kbd(AGE_BUTTONS))
+
+
+async def chat_path(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
+    """«Пройти здесь, в чате»: keep the app button, go on in the chat."""
+    q = update.callback_query
+    await q.answer()
+    try:
+        await q.edit_message_reply_markup(
+            InlineKeyboardMarkup([[album_button("🦉 Открыть приложение", "home")]]))
+    except BadRequest:
+        pass
+    await send_chat_start(q.message, bool(ctx.user_data.pop("first_visit", False)))
+    return CHOOSE_AGE
+
+
+GREETING = (
+    "🦉 <b>Философия для детей</b>\n\n"
+    "Этот бот поможет вам провести философский разговор с ребёнком."
+)
 WELCOME = "Здравствуйте! Сначала коротко о том, как устроен этот бот 👇"
 APP_INVITE = (
     "🦉 <b>Философия для детей</b> — теперь и как приложение: уроки, альбом мыслей "
     "ребёнка и подарок в одном окне.\n\n"
-    "Можно и по-старому, здесь в чате — всё ниже 👇"
+    "Или можно по-старому, кнопками здесь в чате."
 )
 AGE_PROMPT = "Выберите возрастную группу:"
 AGE_BUTTONS = [
@@ -2670,6 +2693,7 @@ def main() -> None:
         states={
             CHOOSE_AGE: [
                 CallbackQueryHandler(choose_age, pattern=r"^age:"),
+                CallbackQueryHandler(chat_path, pattern=r"^go_chat$"),
                 CallbackQueryHandler(show_how_it_works, pattern=r"^how$"),
                 CallbackQueryHandler(start, pattern=r"^back:start$"),
             ],
@@ -2721,6 +2745,7 @@ def main() -> None:
             CommandHandler("start", start),
             # The buttons in /help, the nudge and the reminder, mid-lesson.
             CallbackQueryHandler(start, pattern=r"^go_start$"),
+            CallbackQueryHandler(chat_path, pattern=r"^go_chat$"),
             # Checked while a lesson is running, so the standing button
             # restarts instead of falling through to the nudge.
             MessageHandler(filters.Regex(f"^{BTN_START}$"), start),
