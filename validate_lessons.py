@@ -12,10 +12,11 @@ WARNING works, but drifts from the canonical lesson shape.
 
 import json
 import sys
+import os
 from pathlib import Path
 from typing import Any
 
-LESSONS_DIR = Path(__file__).parent / "lessons"
+LESSONS_DIR = Path(__file__).parent / os.getenv("LESSONS_DIR", "lessons")  # lessons_en for the English bot
 
 AGE_GROUPS = {"5-8", "9-12"}
 

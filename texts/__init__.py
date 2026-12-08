@@ -29,3 +29,8 @@ def _(text: str) -> str:
             logger.info("No English for: %r", text[:80])
         return text
     return out
+
+
+def quote(text: str) -> str:
+    """«Russian» or “English” quotation marks around a phrase."""
+    return f"«{text}»" if lang() == "ru" else f"\u201c{text}\u201d"

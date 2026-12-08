@@ -30,7 +30,7 @@ from telegram import (
 import album
 import cards
 import texts
-from texts import _
+from texts import _, quote
 from telegram.error import BadRequest, TelegramError
 from telegram.ext import (
     Application,
@@ -1347,7 +1347,7 @@ def branch_steps(lesson: dict, branch: dict) -> list[str]:
     first = _("<b>Попросите раскрыть ответ:</b> «{q}»").format(q=e(opening))
     if branch.get("say"):
         first += ("\n" + _("<i>Если ребёнок молчит, пример рассуждения (нажмите, чтобы открыть):</i>") + " "
-                  f"<tg-spoiler>«{e(branch['say'])}»</tg-spoiler>")
+                  f"<tg-spoiler>{quote(e(branch['say']))}</tg-spoiler>")
     second = (_("<b>Повторите и уточните.</b> Перескажите своими словами то, что объяснил "
               "ребёнок, и спросите: «Я правильно понимаю?»"))
     if skill == "rephrase":
@@ -1787,7 +1787,7 @@ def story_message(lesson: dict) -> str:
     src = lesson.get("source")
     if not src:
         return _("📖 <b>Прочитайте ребёнку вслух:</b>") + f"\n\n{e(lesson['story'])}"
-    credit = f"{e(src['author'])}, «{e(src['title'])}»"
+    credit = f"{e(src['author'])}, {quote(e(src['title']))}"
     if src.get("part"):
         credit += f" — {e(src['part'])}"
     text = _("📖 <b>Прочитайте ребёнку вслух</b>") + f"\n{credit}\n\n{e(lesson['story'])}"
@@ -1859,7 +1859,7 @@ def branch_text(lesson: dict, branch: dict) -> str:
     # parent supplies one before asking anything further.
     text += "\n\n".join(branch_steps(lesson, branch))
     if branch.get("follow_up_2") and not follow_up_on_own_screen(lesson, branch):
-        text += "\n\n" + _("Подождите ответа. Потом:") + f"\n\n<b>«{e(branch['follow_up_2'])}»</b>"
+        text += "\n\n" + _("Подождите ответа. Потом:") + f"\n\n<b>{quote(e(branch['follow_up_2']))}</b>"
     return text
 
 
@@ -2005,7 +2005,7 @@ def closing_text(lesson: dict, branch: dict) -> str:
     # Until now every question came from the adult.
     text += (
         _("🙋 <b>Спросите напоследок:</b>") + "\n"
-        f"<b>«{e(CHILD_QUESTION)}»</b>\n"
+        f"<b>{quote(e(CHILD_QUESTION))}</b>\n"
         + _("<i>Отвечать сразу не нужно — можно подумать вместе в другой раз.</i>") + "\n\n"
     )
 
@@ -2221,7 +2221,7 @@ def parent_blocks(lesson: dict) -> list[str]:
     works = lesson.get("stimulus") or []
     if works:
         blocks.append(_("<b>Что ещё почитать с ребёнком</b>\n") + "\n".join(
-            f"📚 «{e(w['title'])}»" + (f" — {e(w['author'])}" if w.get("author") else "")
+            f"📚 {quote(e(w['title']))}" + (f" — {e(w['author'])}" if w.get("author") else "")
             + (f". {e(w['why'])}" if w.get("why") else "") for w in works))
 
     videos = parent.get("videos", [])
@@ -2259,7 +2259,7 @@ async def show_stimulus(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> None:
                  "к кнопке «К вопросу».\n")]
     for w in works:
         author = f" — {e(w['author'])}" if w.get("author") else ""
-        lines.append(f"<b>«{e(w['title'])}»</b>{author}\n{e(w.get('why', ''))}\n")
+        lines.append(f"<b>{quote(e(w['title']))}</b>{author}\n{e(w.get('why', ''))}\n")
     await q.message.reply_text("\n".join(lines), parse_mode="HTML")
 
 

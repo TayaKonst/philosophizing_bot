@@ -1,0 +1,261 @@
+{
+  "lesson_id": "cave",
+  "title": "Shadows on the Wall",
+  "age_group": "9-12",
+  "theme": "appearance and reality",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "rephrase",
+  "source": {
+    "author": "Plato",
+    "title": "The Republic",
+    "part": "the allegory of the cave from Book VII, retold for the bot"
+  },
+  "parent_setup": "This story was told almost two and a half thousand years ago by the ancient Greek philosopher Plato. It is called the allegory of the cave.\n\nWhat it is about. People spend their whole lives sitting in a cave, seeing only shadows on the wall — and they think that is the whole world. One of them manages to get outside. At first the light hurts and everything is strange, but then he sees real trees, water and the sun. He goes back to tell the others — and they don't believe him.\n\nWhat the conversation is about: whether what we see might be only part of the picture, and whether it is always worth finding out more if that is hard and unpleasant. The answer “he shouldn't have gone out” is just as legitimate here as “he should have”.",
+  "intro_text": "Today's theme is how to tell what is real from what only seems real.\n\nRead aloud the allegory of the cave, retold. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "Imagine a cave — deep and long. People have been sitting in it since the day they were born. They are chained so that they can't turn their heads, and they see only the wall in front of them.\n\nBehind them a fire is burning. Between the fire and the people, others walk back and forth carrying all sorts of things: jugs, figures of animals, branches. The firelight throws the shadows of these things onto the wall.\n\nThe people in the cave see only the shadows. They give them names, argue about which shadow will come next, and praise whoever guesses best. To them the shadows are the whole world — they have never seen anything else.\n\nOne day one of them was set free.\n\nHe turned around and saw the fire — his eyes hurt from the light. He was led outside, and at first he couldn't look at anything at all. Then he got used to it. He saw trees, water, other people, the sun.\n\nAnd then he went back into the cave to tell the others.\n\nThey didn't believe him. They said that up there he had ruined his eyes and that going outside was dangerous.",
+  "main_question": "Do you think it was worth his going out of the cave?",
+  "branches": [
+    {
+      "id": "yes_truth",
+      "label": "Yes",
+      "say": "He saw trees, water, the sun — the real world, not shadows.",
+      "follow_up_1": "Outside, at first he couldn't even look. What do you think made it worth putting up with that?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What if his eyes had never got used to it?”, “Would it be worth everyone going out?”.",
+      "follow_up_2": "And what makes the real world better than the shadows, if the cave was familiar and calm?",
+      "child_conclusion_maps_to": [
+        "truth"
+      ],
+      "leads_to": [
+        {
+          "when": "What's real matters more than calm",
+          "to": "level3a"
+        },
+        {
+          "when": "Maybe it isn't better at all",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "no_happier",
+      "label": "No",
+      "say": "In the cave everything is familiar, and outside the light hurts your eyes and nothing makes sense.",
+      "follow_up_1": "What do you think he would feel if he stayed, but already knew there were only shadows on the wall?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Would he want to go out?”, “Can you believe in the shadows again?”.",
+      "follow_up_2": "Do you think it's ever better not to know something?",
+      "child_conclusion_maps_to": [
+        "comfort"
+      ],
+      "leads_to": [
+        {
+          "when": "Sometimes",
+          "to": "level3b"
+        },
+        {
+          "when": "No, it's better to know",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "not_return",
+      "label": "Going out was worth it, going back wasn't",
+      "say": "When he came back, nobody believed him.",
+      "follow_up_1": "Why do you think he went back after all?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Did the others need it?”, “What would have happened if he hadn't gone back?”.",
+      "follow_up_2": "What do you think he could have done so they'd believe him?",
+      "child_conclusion_maps_to": [
+        "alone"
+      ],
+      "leads_to": [
+        {
+          "when": "Lead them outside",
+          "to": "level3c"
+        },
+        {
+          "when": "Nothing, until they see for themselves",
+          "to": "level3d"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "another_cave",
+      "label": "What if outside is a cave too?",
+      "say": "Maybe our world is just a bigger cave.",
+      "open_question": "What do you mean?",
+      "follow_up_1": "How do you think he could check that?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “If he gets out of that one too, can he be sure?”, “How did he realise there were only shadows in the cave?”.",
+      "follow_up_2": "Is there anything you can be completely sure of?",
+      "child_conclusion_maps_to": [
+        "doubt"
+      ],
+      "leads_to": [
+        {
+          "when": "Yes, there is",
+          "to": "level3a"
+        },
+        {
+          "when": "Nothing at all",
+          "to": "level3d"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "What turned out different",
+      "say": "The man in the cave thought the shadows were the whole world. It happens to us too: many children think that grown-ups know everything in the world, and then it turns out they don't.",
+      "question": "What did you once think was one thing, and it turned out to be something completely different?",
+      "follow_up": "Do you think it was worth finding out?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "Staying in the cave",
+      "question": "Imagine a place where everything is nice and calm, but nothing is real. Do you think it's worth staying there?",
+      "reveal": "And if you didn't know that nothing was real, would anything change?"
+    },
+    {
+      "id": "level3c",
+      "title": "If they don't want to go out",
+      "question": "And what if the others don't want to go out? Do you think you can lead someone out if they don't want to go?",
+      "reveal": "Who do you think should decide what it's better for a person to know?"
+    },
+    {
+      "id": "level3d",
+      "title": "The screen",
+      "say": "The people in the cave saw only shadows and didn't know it. We too see a lot of things not with our own eyes but on a screen: videos, news, games.",
+      "question": "How do you think a screen is like the wall with the shadows, and how is it different?",
+      "reveal": "How could a person guess that they aren't seeing everything?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "The people in the cave were sure they were seeing the whole world. What do you think — can we know for certain that we ourselves aren't in a cave?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "truth": {
+      "philosopher": "Plato",
+      "text": "Plato thought about this — the very person who made up this story. He believed that leaving the cave is hard and painful, but it is the only way to see the world as it really is."
+    },
+    "comfort": {
+      "philosopher": "Cypher from The Matrix",
+      "text": "In the film The Matrix there is a character called Cypher. He learned that his whole world wasn't real — and still asked to be put back: it's calm there and the food is tasty. Do you think he made a good choice?"
+    },
+    "alone": {
+      "philosopher": "Plato",
+      "text": "Plato thought about this himself. In the same book he writes that the one who comes back can't see well in the dark at first, and the others laugh at him — they say he has ruined his eyes and that going up isn't worth it. But Plato still believed he should go back: whoever has seen the light must help the others."
+    },
+    "doubt": {
+      "philosopher": "René Descartes",
+      "text": "The philosopher René Descartes asked what we can be sure of at all. He looked for anything that couldn't be doubted, and found only one thing: if I am thinking, then I certainly exist. Everything else is open to question."
+    },
+    "open": {
+      "philosopher": "Plato",
+      "text": "The person who made up this story didn't give an answer to it himself. He told it and left everyone to think for themselves."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about how to tell what is real from what only seems real.",
+    "takeaways": [
+      "Could what we see turn out not to be the whole picture?",
+      "Is it always worth finding out the truth, even if it's unpleasant? People answer this differently.",
+      "How can you tell you're in a cave if from the inside it just looks like the world?"
+    ],
+    "thought_prompt": "Do you think there is something everyone around us is sure of today — that people will laugh at in a hundred years?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Plato",
+        "years": "c. 427–347 BC",
+        "idea": "The allegory of the cave from the Republic, Book VII. Plus the theory of Forms: behind every thing stands its ideal Form, and the thing is only a copy."
+      },
+      {
+        "name": "René Descartes",
+        "years": "1596–1650",
+        "idea": "The evil demon hypothesis: what if everything I see is a deception? The one thing that can't be doubted: I think, therefore I am."
+      },
+      {
+        "name": "Jean Baudrillard",
+        "years": "1929–2007",
+        "idea": "Simulacra and Simulation: a simulacrum is a copy with no original; a world where such copies have replaced the real. The book appears in The Matrix — Neo hides discs in it — but Baudrillard himself said the film got his ideas wrong: The Matrix, in his words, is the kind of film about the matrix that the matrix itself could have made."
+      }
+    ],
+    "modern_applications": [
+      "The feed on your phone shows you not the world, but what it pays to show you. That is the wall with the shadows.",
+      "Deepfakes: a video is no longer proof that something happened.",
+      "The filter bubble: the more people around you agree with you, the thicker the wall."
+    ],
+    "videos": [
+      {
+        "title": "The Cave: An Adaptation of Plato's Allegory in Clay",
+        "url": "https://www.youtube.com/watch?v=69F7GhASOdM",
+        "audience": "child",
+        "duration": "a short animation",
+        "lang": "en"
+      },
+      {
+        "title": "PLATO ON: The Allegory of the Cave",
+        "url": "https://www.youtube.com/watch?v=SWlUKJIMge4",
+        "audience": "parent",
+        "duration": "The School of Life",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Plato. The Republic, Book VII — the allegory itself takes three or four pages (Benjamin Jowett's translation is free online)",
+      "René Descartes. Meditations on First Philosophy — on the evil demon and the cogito",
+      "Jean Baudrillard. Simulacra and Simulation — difficult, but short",
+      "Peter Worley. The If Machine — a collection of philosophy sessions for children"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Emperor's New Clothes",
+      "author": "Hans Christian Andersen",
+      "why": "Everyone sees what they were told to see, and only a child says the emperor has nothing on"
+    },
+    {
+      "title": "Through the Looking-Glass",
+      "author": "Lewis Carroll",
+      "why": "A whole world on the other side of the reflection, arranged differently from ours"
+    }
+  ]
+}
