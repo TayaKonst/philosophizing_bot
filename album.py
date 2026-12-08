@@ -160,7 +160,7 @@ def save_gift_answer(chat_id: int, text: str) -> None:
 
 
 # ── Drawing ──────────────────────────────────────────────────────────
-def card_view(c: dict, total_cards: int | None = None, seat: int | None = None) -> dict:
+def card_view(c: dict, seat: int | None = None) -> dict:
     """What cards.render needs for one stored card."""
     n = c.get("n", 1)
     view = dict(quote=c.get("quote", ""), name=c.get("name"), age=c.get("age"),
@@ -210,8 +210,9 @@ def parse_child(text: str) -> dict | None:
 INIT_DATA_TTL = 24 * 3600
 
 
-def check_init_data(init_data: str, token: str) -> int | None:
-    """The Telegram user id if initData is genuine and fresh, else None.
+def check_init_data(init_data: str, token: str) -> dict | None:
+    """The Telegram user ({"id", "username", "first_name"}) if initData is
+    genuine and fresh, else None.
 
     https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app
     """
@@ -225,10 +226,12 @@ def check_init_data(init_data: str, token: str) -> int | None:
     want = hmac.new(secret, check.encode(), hashlib.sha256).hexdigest()
     if not hmac.compare_digest(got, want):
         return None
-    if time.time() - int(pairs.get("auth_date", "0")) > INIT_DATA_TTL:
-        return None
     try:
-        return int(json.loads(pairs["user"])["id"])
+        if time.time() - int(pairs.get("auth_date", "0")) > INIT_DATA_TTL:
+            return None
+        user = json.loads(pairs["user"])
+        return {"id": int(user["id"]), "username": user.get("username"),
+                "first_name": user.get("first_name")}
     except (KeyError, ValueError, TypeError):
         return None
 
@@ -252,15 +255,16 @@ def album_json(chat_id: int) -> dict:
 
 
 class Api:
-    """Holds what the HTTP thread needs from the bot.
+    """What the HTTP thread needs from the bot.
 
-    `on_style(chat_id, style)`, `on_send(chat_id, n)` and `on_join(chat_id)`
-    are coroutines run on the bot's loop.
+    `reads[name](user, *args)` are plain functions, safe to run in the
+    thread: they only read. `writes[name](user, body)` are coroutines that
+    write files or send messages, so they run on the bot's event loop.
     """
 
-    def __init__(self, token: str, loop: asyncio.AbstractEventLoop, on_style, on_send, on_join):
-        self.token, self.loop = token, loop
-        self.on_style, self.on_send, self.on_join = on_style, on_send, on_join
+    def __init__(self, token: str, loop: asyncio.AbstractEventLoop,
+                 reads: dict, writes: dict):
+        self.token, self.loop, self.reads, self.writes = token, loop, reads, writes
 
     def run_on_loop(self, coro, timeout: float = 30):
         return asyncio.run_coroutine_threadsafe(coro, self.loop).result(timeout)
@@ -273,7 +277,7 @@ def make_handler(api: Api):
         def log_message(self, fmt, *args):  # no URLs (they carry initData) in logs
             pass
 
-        def _user(self, query: dict) -> int | None:
+        def _user(self, query: dict) -> dict | None:
             init = self.headers.get("X-Init-Data") or query.get("auth", "")
             return check_init_data(init, api.token) if init else None
 
@@ -294,46 +298,56 @@ def make_handler(api: Api):
         def do_GET(self):
             url = urllib.parse.urlsplit(self.path)
             query = dict(urllib.parse.parse_qsl(url.query))
-            uid = self._user(query)
-            if uid is None:
+            user = self._user(query)
+            if user is None:
                 return self._json(401, {"error": "auth"})
-            if url.path == "/api/album":
-                return self._json(200, album_json(uid))
-            m = re.fullmatch(r"/api/card/(\d+)\.png", url.path)
-            if m:
-                style = query.get("style")
-                body = png(uid, int(m.group(1)), style if style in cards.STYLES else None)
-                if body is None:
-                    return self._json(404, {"error": "no card"})
-                return self._send(200, body, "image/png", "private, max-age=300",
-                                  download=f"mysl-{m.group(1)}.png" if query.get("download") else None)
+            uid = user["id"]
+            try:
+                if url.path == "/api/album":
+                    return self._json(200, album_json(uid))
+                if url.path == "/api/home" and "home" in api.reads:
+                    return self._json(200, api.reads["home"](user))
+                m = re.fullmatch(r"/api/lesson/([\w-]+)", url.path)
+                if m and "lesson" in api.reads:
+                    graph = api.reads["lesson"](user, m.group(1))
+                    return self._json(200 if graph else 404, graph or {"error": "no lesson"})
+                m = re.fullmatch(r"/api/card/(\d+)\.png", url.path)
+                if m:
+                    style = query.get("style")
+                    body = png(uid, int(m.group(1)), style if style in cards.STYLES else None)
+                    if body is None:
+                        return self._json(404, {"error": "no card"})
+                    return self._send(200, body, "image/png", "private, max-age=300",
+                                      download=f"mysl-{m.group(1)}.png" if query.get("download") else None)
+            except Exception as exc:
+                logger.warning("App API %s failed: %s", url.path, exc)
+                return self._json(500, {"error": "failed"})
             self._json(404, {"error": "not found"})
 
         def do_POST(self):
             url = urllib.parse.urlsplit(self.path)
-            uid = self._user({})
-            if uid is None:
+            user = self._user({})
+            if user is None:
                 return self._json(401, {"error": "auth"})
             try:
-                length = min(int(self.headers.get("Content-Length") or 0), 4096)
+                length = min(int(self.headers.get("Content-Length") or 0), 8192)
                 body = json.loads(self.rfile.read(length) or b"{}")
+                if not isinstance(body, dict):
+                    raise ValueError
             except ValueError:
-                body = {}
+                return self._json(400, {"error": "bad request"})
+            m = re.fullmatch(r"/api/(\w+)(?:/(\d+))?", url.path)
+            name = m.group(1) if m else None
+            if m and m.group(2):  # /api/send/3
+                body["n"] = int(m.group(2))
+            if name not in api.writes:
+                return self._json(404, {"error": "not found"})
             try:
-                if url.path == "/api/style" and body.get("style") in cards.STYLES:
-                    api.run_on_loop(api.on_style(uid, body["style"]))
-                    return self._json(200, {"ok": True})
-                m = re.fullmatch(r"/api/send/(\d+)", url.path)
-                if m and card(uid, int(m.group(1))):
-                    api.run_on_loop(api.on_send(uid, int(m.group(1))))
-                    return self._json(200, {"ok": True})
-                if url.path == "/api/join" and seat_of(uid):
-                    api.run_on_loop(api.on_join(uid))
-                    return self._json(200, {"ok": True})
+                result = api.run_on_loop(api.writes[name](user, body))
             except Exception as exc:  # a failed send must not kill the thread
-                logger.warning("Album API %s failed: %s", url.path, exc)
+                logger.warning("App API %s failed: %s", url.path, exc)
                 return self._json(500, {"error": "failed"})
-            self._json(400, {"error": "bad request"})
+            self._json(400 if "error" in result else 200, result)
 
     return Handler
 
@@ -342,5 +356,5 @@ def serve(api: Api, port: int) -> ThreadingHTTPServer:
     """Start the API on localhost in a daemon thread; Caddy proxies to it."""
     server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(api))
     threading.Thread(target=server.serve_forever, name="album-api", daemon=True).start()
-    logger.info("Album API on 127.0.0.1:%d", port)
+    logger.info("App API on 127.0.0.1:%d", port)
     return server
