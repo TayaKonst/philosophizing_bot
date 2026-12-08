@@ -31,12 +31,17 @@ def py_keys() -> list[str]:
 
 
 def js_keys() -> list[str]:
+    """Every Cyrillic string literal anywhere inside a T(…) call, parentheses balanced."""
     src = (ROOT / "webapp" / "app.js").read_text()
+    lit = re.compile(r'"(?:[^"\\]|\\.)*"')
     out = []
-    for m in re.finditer(r'\bT\(([^()]*?)(?:,\s*\{[^()]*\})?\)', src):
-        out += [json.loads(s) for s in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(1))]
-    # T("…", { x: esc(y) }) — the vars hold parentheses the pattern above can't span
-    out += [json.loads(s) for s in re.findall(r'\bT\(\s*("(?:[^"\\]|\\.)*")', src)]
+    for m in re.finditer(r'\bT\(', src):
+        i, depth = m.end(), 1
+        while depth and i < len(src):
+            if src[i] == '"':
+                j = lit.match(src, i).end()
+                out.append(json.loads(src[i:j])); i = j; continue
+            depth += {"(": 1, ")": -1}.get(src[i], 0); i += 1
     return [k for k in dict.fromkeys(out) if re.search("[А-Яа-яЁё]", k)]
 
 
