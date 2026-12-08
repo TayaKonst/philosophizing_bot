@@ -1524,8 +1524,8 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
         # button has already answered it, so it goes straight to the chat.
         ctx.user_data["first_visit"] = first_visit
         await update.message.reply_text(APP_INVITE, parse_mode="HTML", reply_markup=InlineKeyboardMarkup([
-            [album_button("🦉 Открыть приложение", "home")],
-            [InlineKeyboardButton("💬 Пройти здесь, в чате", callback_data="go_chat")],
+            [album_button("🎨 Открыть приложение", "home")],
+            [InlineKeyboardButton("💬 Заниматься в чате", callback_data="go_chat")],
         ]))
         return CHOOSE_AGE
 
@@ -1561,7 +1561,7 @@ async def chat_path(update: Update, ctx: ContextTypes.DEFAULT_TYPE) -> int:
     await q.answer()
     try:
         await q.edit_message_reply_markup(
-            InlineKeyboardMarkup([[album_button("🦉 Открыть приложение", "home")]]))
+            InlineKeyboardMarkup([[album_button("🎨 Открыть приложение", "home")]]))
     except BadRequest:
         pass
     await send_chat_start(q.message, bool(ctx.user_data.pop("first_visit", False)))
@@ -1574,9 +1574,12 @@ GREETING = (
 )
 WELCOME = "Здравствуйте! Сначала коротко о том, как устроен этот бот 👇"
 APP_INVITE = (
-    "🦉 <b>Философия для детей</b> — теперь и как приложение: уроки, альбом мыслей "
-    "ребёнка и подарок в одном окне.\n\n"
-    "Или можно по-старому, кнопками здесь в чате."
+    "🦉 <b>Философия для детей</b>\n\n"
+    "Короткие философские разговоры с ребёнком: вы читаете ему историю и задаёте вопрос, "
+    "а бот подсказывает, как вести разговор дальше.\n\n"
+    "Заниматься можно двумя способами:\n"
+    "🎨 <b>в приложении</b> — красиво и наглядно, там же альбом с мыслями ребёнка;\n"
+    "💬 <b>прямо здесь, в чате</b> — если вам так удобнее."
 )
 AGE_PROMPT = "Выберите возрастную группу:"
 AGE_BUTTONS = [
