@@ -338,7 +338,7 @@ function showAfter() {
       <div class="screen" style="padding-top:24px">
         <img class="hero" src="art/${esc(g.id)}.svg" alt="">
         <span class="label">Урок пройден</span>
-        <h1 style="margin-top:8px">${esc(g.title)}<i>.</i></h1>
+        <h1 style="margin-top:8px">${esc(g.title)}</h1>
         <p class="rich" style="margin-top:22px">${esc(home.rate_prompt)}</p>
         <div class="answers" id="rates">${Object.entries(home.ratings).map(([k, v]) => `<button class="answer" data-rate="${k}">${esc(v)}</button>`).join("")}</div>
         <div id="rateReply"></div>

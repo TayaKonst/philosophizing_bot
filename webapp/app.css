@@ -175,3 +175,76 @@ h1 i,h2 i{font-style:normal;color:var(--berry)}
 .lesson.done .pic i{background:var(--teal);color:var(--navy)}
 .hero{display:block;width:100%;aspect-ratio:400/260;border-radius:22px;margin:4px 0 22px;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:heroIn .5s ease both}
 @keyframes heroIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+
+@font-face{font-family:Nunito;src:url(fonts/Nunito.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+/* sticker headings: rounded black letters, ink outline, cream die-cut edge, hard shadow */
+h1{font-family:Nunito,Unbounded,sans-serif;font-weight:1000;font-size:34px;line-height:1.24;letter-spacing:.015em;word-spacing:.08em;
+  color:var(--berry);-webkit-text-stroke:4px #111526;paint-order:stroke fill;
+  text-shadow:5.0px 0.0px 0 var(--cream),4.8px 1.5px 0 var(--cream),4.0px 2.9px 0 var(--cream),2.9px 4.0px 0 var(--cream),1.5px 4.8px 0 var(--cream),0.0px 5.0px 0 var(--cream),-1.5px 4.8px 0 var(--cream),-2.9px 4.0px 0 var(--cream),-4.0px 2.9px 0 var(--cream),-4.8px 1.5px 0 var(--cream),-5.0px 0.0px 0 var(--cream),-4.8px -1.5px 0 var(--cream),-4.0px -2.9px 0 var(--cream),-2.9px -4.0px 0 var(--cream),-1.5px -4.8px 0 var(--cream),-0.0px -5.0px 0 var(--cream),1.5px -4.8px 0 var(--cream),2.9px -4.0px 0 var(--cream),4.0px -2.9px 0 var(--cream),4.8px -1.5px 0 var(--cream),2.5px 0.0px 0 var(--cream),2.0px 1.5px 0 var(--cream),0.8px 2.4px 0 var(--cream),-0.8px 2.4px 0 var(--cream),-2.0px 1.5px 0 var(--cream),-2.5px 0.0px 0 var(--cream),-2.0px -1.5px 0 var(--cream),-0.8px -2.4px 0 var(--cream),0.8px -2.4px 0 var(--cream),2.0px -1.5px 0 var(--cream),8.0px 5.0px 0 #0A0E22,7.8px 6.5px 0 #0A0E22,7.0px 7.9px 0 #0A0E22,5.9px 9.0px 0 #0A0E22,4.5px 9.8px 0 #0A0E22,3.0px 10.0px 0 #0A0E22,1.5px 9.8px 0 #0A0E22,0.1px 9.0px 0 #0A0E22,-1.0px 7.9px 0 #0A0E22,-1.8px 6.5px 0 #0A0E22,-2.0px 5.0px 0 #0A0E22,-1.8px 3.5px 0 #0A0E22,-1.0px 2.1px 0 #0A0E22,0.1px 1.0px 0 #0A0E22,1.5px 0.2px 0 #0A0E22,3.0px 0.0px 0 #0A0E22,4.5px 0.2px 0 #0A0E22,5.9px 1.0px 0 #0A0E22,7.0px 2.1px 0 #0A0E22,7.8px 3.5px 0 #0A0E22,6.5px 2.5px 0 #0A0E22,6.3px 4.0px 0 #0A0E22,5.5px 5.4px 0 #0A0E22,4.4px 6.5px 0 #0A0E22,3.0px 7.3px 0 #0A0E22,1.5px 7.5px 0 #0A0E22,-0.0px 7.3px 0 #0A0E22,-1.4px 6.5px 0 #0A0E22,-2.5px 5.4px 0 #0A0E22,-3.3px 4.0px 0 #0A0E22,-3.5px 2.5px 0 #0A0E22,-3.3px 1.0px 0 #0A0E22,-2.5px -0.4px 0 #0A0E22,-1.4px -1.5px 0 #0A0E22,-0.0px -2.3px 0 #0A0E22,1.5px -2.5px 0 #0A0E22,3.0px -2.3px 0 #0A0E22,4.4px -1.5px 0 #0A0E22,5.5px -0.4px 0 #0A0E22,6.3px 1.0px 0 #0A0E22;
+  transform:rotate(-1.5deg);transform-origin:left center;padding:4px 8px 10px 6px;position:relative;z-index:1}
+h1 i{display:inline-block;margin-left:8px;padding:0 9px;border-radius:12px;font-style:normal;color:#111526;
+  background:#F3C64B;-webkit-text-stroke:0;text-shadow:none;transform:rotate(9deg) translateY(-3px);
+  box-shadow:0 0 0 3.5px #111526,0 0 0 8px var(--cream),4px 6px 0 8px #0A0E22}
+.hello h1,.intro h1{margin-top:12px!important}
+
+/* ── sticker system: the whole app in the headings' voice ─────────────
+   rounded Nunito everywhere, chunky cards that sit on a hard shadow,
+   labels as little stickers, buttons you press down */
+:root{--ink:#0A0E22;--sun:#F3C64B}
+html,body{font-family:Nunito,Manrope,system-ui,sans-serif;font-weight:600}
+b,strong{font-weight:900}
+.bigq,.age .q{font-family:Nunito,sans-serif;font-weight:1000}
+h2{font-family:Nunito,sans-serif;font-weight:1000;font-size:25px;color:var(--cream);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:2px 3px 0 var(--ink)}
+h2 i{color:var(--sun)}
+.head b{font-weight:900;font-size:16px}
+
+.label,.kicker,.resume small,.answers small.label{display:inline-block;font:900 11.5px/1 Nunito,sans-serif;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--ink);background:var(--teal);padding:6px 10px 5px;border-radius:999px;border:2px solid var(--ink);box-shadow:2px 3px 0 var(--ink);transform:rotate(-2deg);width:auto;align-self:flex-start}
+.kicker{background:var(--berry);color:var(--cream)}
+.resume small{background:var(--berry);color:var(--cream);margin-bottom:6px}
+
+.btn{font:1000 17px Nunito,sans-serif;border-radius:18px;border:2.5px solid var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn.ghost{background:var(--card);border:2.5px solid var(--ink);color:var(--cream)}
+.notebtn{background:var(--deep)!important;border:2.5px dashed var(--teal)!important;color:var(--teal)!important;box-shadow:0 5px 0 var(--ink)}
+
+.lesson,.stat,.age,.answer,.stepcard,.giftbox{border:2px solid rgba(251,239,217,.10);box-shadow:0 6px 0 var(--ink);border-radius:20px}
+.lesson:active,.age:active,.answer:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.answer{font:800 16.5px/1.35 Nunito,sans-serif}
+.answer:active{background:var(--berry);border-color:var(--berry)}
+.lesson b{font-weight:900;font-size:17px}
+.lesson span{font-weight:700}
+.lesson .pic{border:2px solid var(--ink)}
+.stat b{font:1000 26px Nunito,sans-serif;color:var(--sun)}
+.stat span{font-weight:700}
+.age b{font:1000 32px Nunito,sans-serif;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:3px 4px 0 var(--ink)}
+.seg{border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.seg button{font-weight:900;font-size:14px}
+.seg button.on{background:var(--sun);color:var(--ink)}
+.resume{border:2.5px solid var(--ink);box-shadow:0 6px 0 var(--ink);transform:rotate(-1deg)}
+.resume b{font-weight:1000;font-size:17px}
+.resume span.go{font-family:Nunito,sans-serif;font-weight:1000}
+.helps button{font-weight:900;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.tip{font-weight:700}
+
+.lbar .t{font:900 12px Nunito,sans-serif;letter-spacing:1.4px}
+.lbar .x,.lbar .more{border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.progress{height:8px;border-radius:4px;border:2px solid var(--ink);background:var(--deep)}
+.progress span{background:var(--sun);border-radius:2px}
+.rich{font-size:17px;line-height:1.55;font-weight:600}
+.rich b{font-weight:900}
+.question{font:1000 30px/1.2 Nunito,sans-serif;color:var(--cream)}
+.question i{font:700 15px/1.5 Nunito,sans-serif}
+.say,.l3 .rich b{font-family:Nunito,sans-serif;font-weight:1000;font-size:24px;line-height:1.3}
+.paper{border:3px solid var(--ink);box-shadow:6px 8px 0 var(--ink);transform:rotate(-.6deg);border-radius:20px}
+.paper .rich{font:600 19px/1.6 Nunito,sans-serif}
+.paper .rich b{font-weight:900}
+.hero{border:3px solid var(--ink);box-shadow:6px 8px 0 var(--ink);transform:rotate(-1deg)}
+.gift-note{border:2px dashed var(--berry);font-weight:700}
+.sheet{border-top:3px solid var(--ink)}
+.sheet textarea,.sheet input{font-family:Nunito,sans-serif;font-weight:700;border:2.5px solid var(--ink);box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+.thumb{border:3px solid var(--ink);box-shadow:5px 7px 0 var(--ink)}
+.bar span{height:8px;border:2px solid var(--ink);border-radius:4px}
+.bar span.on{background:var(--sun)}
+.hint{font-weight:700}
+.toast{font-weight:900}
