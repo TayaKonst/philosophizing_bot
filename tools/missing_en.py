@@ -35,6 +35,8 @@ def js_keys() -> list[str]:
     out = []
     for m in re.finditer(r'\bT\(([^()]*?)(?:,\s*\{[^()]*\})?\)', src):
         out += [json.loads(s) for s in re.findall(r'"(?:[^"\\]|\\.)*"', m.group(1))]
+    # T("…", { x: esc(y) }) — the vars hold parentheses the pattern above can't span
+    out += [json.loads(s) for s in re.findall(r'\bT\(\s*("(?:[^"\\]|\\.)*")', src)]
     return [k for k in dict.fromkeys(out) if re.search("[А-Яа-яЁё]", k)]
 
 

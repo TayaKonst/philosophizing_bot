@@ -32,6 +32,8 @@ window.I18N_EN = {
  "Спросите ребёнка": "Ask your child",
  "Что он ответил?": "What did they answer?",
  "Следующий вопрос": "Next question",
+ "Следующий урок: {title}": "Next lesson: {title}",
+ "Сохранено (демо)": "Saved (demo)",
  "Завершить урок 🎯": "Finish the lesson 🎯",
  "Прочитали": "We've read it",
  "Записать, что сказал ребёнок": "Write down what your child said",
