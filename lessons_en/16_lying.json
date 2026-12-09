@@ -6,34 +6,34 @@
   "duration_minutes": "10–15",
   "one_question_per_screen": true,
   "skill": "example",
-  "parent_setup": "“The Plum Stone” is a true story by Leo Tolstoy from his reading books for children. A boy called Vanya secretly eats a plum and says he didn't. Then his father says that swallowing the stone is dangerous — and Vanya gives himself away: “No, I threw the stone out of the window.”\n\nWhat the conversation is about: why people tell untruths, and whether all untruths are the same. The answer “he was right to lie” is not a reason for a lecture: ask why your child thinks so.\n\nAll the questions here are about Vanya and about people in general, not about your child. So it's better not to bring up times your child lied to you, even jokingly: then they'll start giving the “right” answers. Welcome the answer “it was OK to lie” as warmly as the others.\n\nThe father in the story uses a trick to make Vanya give himself away. If your child asks whether that was honest of the father — that's an excellent question, discuss it.",
-  "intro_text": "Today's theme is truth and lies. Why is it so hard to own up, and what happens when you lie?\n\nRead aloud Leo Tolstoy's true story “The Plum Stone”. It is very short. Then ask the question — the bot will suggest where to take the conversation next.",
+  "parent_setup": "This is the famous story of George Washington and the cherry tree, from a book about Washington's life by the American writer Mason Locke Weems (1806). Weems claims an old lady who knew the family told it to him. Washington later became the first President of the United States.\n\nWhat it is about. Little George damages his father's favourite cherry tree with his new hatchet. His father asks who did it — and George, after a moment's hesitation, says: “I can't tell a lie, Pa. I did cut it with my hatchet.” His father isn't angry; he's glad.\n\nAn interesting fact: most historians think Weems made this story up. So a story about never lying is itself, most likely, invented. If your child gets there, it's a wonderful question for the end of the conversation.\n\nWhat the conversation is about: why it's sometimes hard to tell the truth, and whether all untruths are the same. All the questions here are about George and about people in general, not about your child. So it's better not to bring up times your child lied to you, even jokingly: then they'll start giving the “right” answers.\n\nThe language is old-fashioned: “barked” means he stripped off the bark; five guineas was a lot of money.",
+  "intro_text": "Today's theme is truth and lies. Why is it sometimes so hard to own up?\n\nRead aloud the story of George Washington and the cherry tree, as Mason Locke Weems told it in 1806. Before reading, you can say: George Washington grew up to become the first President of the United States, and this is a story about him as a little boy. Then ask the question — the bot will suggest where to take the conversation next.",
   "source": {
-    "author": "Leo Tolstoy",
-    "title": "The Plum Stone",
-    "part": "the whole true story",
-    "note": "Translated for the bot from Tolstoy's Russian."
+    "author": "Mason Locke Weems",
+    "title": "The Life of Washington",
+    "part": "the cherry-tree story from chapter 2",
+    "note": "Mason Locke Weems's original text (fifth edition, 1806)."
   },
-  "story": "A mother bought some plums and wanted to give them to the children after dinner. They lay on a plate. Vanya had never eaten plums, and he kept sniffing them. He liked them very much. He wanted to eat one very much. He kept walking past the plums. When there was nobody in the room, he couldn't hold back: he grabbed one plum and ate it. Before dinner the mother counted the plums and saw that one was missing. She told the father.\n\nAt dinner the father said: “Well, children, has anyone eaten a plum?” Everyone said: “No.” Vanya went as red as a lobster and also said: “No, I didn't eat one.”\n\nThen the father said: “If one of you has eaten it, that isn't good; but that isn't the trouble. The trouble is that plums have stones, and if someone doesn't know how to eat them and swallows a stone, he will die within a day. That is what I'm afraid of.”\n\nVanya turned pale and said: “No, I threw the stone out of the window.”\n\nAnd everyone laughed, and Vanya began to cry.",
-  "main_question": "Do you think Vanya was right to lie?",
+  "story": "“When George,” said she, “was about six years old, he was made the wealthy master of a hatchet! of which, like most little boys, he was immoderately fond, and was constantly going about chopping every thing that came in his way.\n\nOne day, in the garden, where he often amused himself hacking his mother’s pea-sticks, he unluckily tried the edge of his hatchet on the body of a beautiful young English cherry-tree, which he barked so terribly, that I don’t believe the tree ever got the better of it.\n\nThe next morning the old gentleman, finding out what had befallen his tree, which, by the by, was a great favourite, came into the house; and with much warmth asked for the mischievous author, declaring at the same time, that he would not have taken five guineas for his tree. Nobody could tell him any thing about it.\n\nPresently George and his hatchet made their appearance. ‘George,’ said his father, ‘do you know who killed that beautiful little cherry tree yonder in the garden?’\n\nThis was a tough question; and George staggered under it for a moment; but quickly recovered himself: and looking at his father, with the sweet face of youth brightened with the inexpressible charm of all-conquering truth, he bravely cried out, ‘I can’t tell a lie, Pa; you know I can’t tell a lie. I did cut it with my hatchet.’\n\n—Run to my arms, you dearest boy, cried his father in transports, run to my arms; glad am I, George, that you killed my tree; for you have paid me for it a thousand fold. Such an act of heroism in my son is more worth than a thousand trees, though blossomed with silver, and their fruits of purest gold.”",
+  "main_question": "Why do you think George told the truth?",
   "branches": [
     {
       "id": "truth",
-      "label": "He was wrong",
-      "say": "Vanya lied — and gave himself away. And then he felt so ashamed that he cried.",
+      "label": "Because lying is wrong",
+      "say": "He said so himself: “I can't tell a lie.”",
       "follow_up_1": "Can you give an example of when it's hard for a person to tell the truth?",
       "follow_up_1_hint": "Wait for the answer. Then ask: “Is it ever easy to tell the truth?” If your child can't think of an example, offer one of your own: you broke a cup and you're afraid you'll be told off. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "Why do you think the father didn't scold Vanya, but told them about the stone?",
+      "follow_up_2": "Do you think George would still have told the truth if he'd known he would be punished?",
       "child_conclusion_maps_to": [
         "duty"
       ],
       "leads_to": [
         {
-          "when": "He wanted Vanya to own up himself",
+          "when": "Yes, all the same",
           "to": "level3a"
         },
         {
-          "when": "He was really scared for Vanya",
+          "when": "No, he'd have kept quiet",
           "to": "level3b"
         },
         {
@@ -44,21 +44,21 @@
     },
     {
       "id": "lied",
-      "label": "He was right",
-      "say": "Vanya was scared he'd be told off — that's a very familiar feeling.",
-      "follow_up_1": "Can you give an example of when you think it's better to lie than to tell the truth?",
-      "follow_up_1_hint": "Wait for the answer. Then ask: “Does an untruth like that ever get in the way later?” If your child can't think of an example, offer one of your own: Grandma asks if the soup is tasty, and it isn't. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "What do you think happened because Vanya lied?",
+      "label": "He'd be found out anyway",
+      "say": "He walked in carrying his hatchet — it was pretty clear who had done it.",
+      "follow_up_1": "Can you give an example of when it's pointless to lie, because everyone will find out anyway?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does a lie ever never get found out?” If your child can't think of an example, offer one of your own: someone eats the last sweet when nobody is in the kitchen. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think George would have owned up if he'd hidden the hatchet first?",
       "child_conclusion_maps_to": [
         "consequences"
       ],
       "leads_to": [
         {
-          "when": "Everyone laughed, he felt ashamed",
+          "when": "Yes, he's honest",
           "to": "level3a"
         },
         {
-          "when": "Nothing bad happened",
+          "when": "No, he'd have kept quiet",
           "to": "level3b"
         },
         {
@@ -69,22 +69,22 @@
     },
     {
       "id": "depends",
-      "label": "It depends what you lie about",
-      "say": "So there are bigger and smaller untruths.",
-      "open_question": "What do you mean?",
-      "follow_up_1": "Can you give an example of a small untruth and a big one?",
-      "follow_up_1_hint": "Wait for the answer. Then ask: “Does a small untruth ever grow into a big one?” If your child can't think of an example, offer one of your own: saying you liked a present is a small untruth; saying you didn't eat the plum when the stone might hurt you is a bigger one. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "Do you think Vanya's untruth about the plum is small or big?",
+      "label": "He was brave",
+      "say": "The story says George “staggered” for a moment — so it wasn't easy for him.",
+      "open_question": "Why brave?",
+      "follow_up_1": "Can you give an example of when telling the truth takes courage?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is it ever easy to tell the truth?” If your child can't think of an example, offer one of your own: you broke a cup and you're afraid you'll be told off. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Why do you think his father wasn't angry, though he loved that tree?",
       "child_conclusion_maps_to": [
-        "kind_truth"
+        "courage"
       ],
       "leads_to": [
         {
-          "when": "Big, what if he got ill",
+          "when": "The truth mattered more than the tree",
           "to": "level3a"
         },
         {
-          "when": "Small, it's just a plum",
+          "when": "He was angry, he just didn't show it",
           "to": "level3b"
         },
         {
@@ -120,9 +120,9 @@
     },
     {
       "id": "level3b",
-      "title": "If it weren't for the stone",
-      "question": "Imagine the father hadn't said anything about the stone. What do you think would have happened next?",
-      "reveal": "What do you think Vanya would have had to do so that his untruth wasn't found out?"
+      "title": "A made-up story about the truth",
+      "question": "Many historians think the man who wrote this story made it up himself. Do you think a made-up story can teach you not to lie?",
+      "reveal": "Do you think making up a story is the same as lying? Why?"
     },
     {
       "id": "level3v",
@@ -135,26 +135,26 @@
       "philosopher": "Immanuel Kant",
       "text": "The philosopher Immanuel Kant thought about this very strictly. He believed you must never lie at all, not even to save someone — because as soon as there is one exception, people will stop trusting words altogether."
     },
-    "kind_truth": {
-      "philosopher": "Thomas Aquinas",
-      "text": "The philosopher Thomas Aquinas looked at this in great detail. This is what he came to: a lie is when you say something you yourself believe to be untrue. But choosing which truth to tell, and keeping quiet about something, is not a lie — although it takes care."
-    },
     "consequences": {
       "philosopher": "John Stuart Mill",
-      "text": "The philosopher John Stuart Mill looked at consequences: if an action made everyone better off and nobody worse off, then it was right. But he also warned: trust between people is too precious to spend on small things."
+      "text": "The philosopher John Stuart Mill looked at consequences: what happens because of what you do. George's father lost his tree, but he gained a son he could trust. Mill warned that trust between people is too precious to spend on small things."
     },
     "open": {
       "philosopher": "Augustine",
       "text": "The philosopher Augustine considered every lie bad — absolutely every one. But he honestly wrote down that some cases troubled him and he didn't know what to do. So if you find it hard to answer, you're in very good company."
     },
-    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇",
+    "courage": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle, the famous ancient Greek philosopher, thought about this. He said that being brave doesn't mean not being afraid. It means being afraid — and still doing what's right. George staggered for a moment, and then told the truth."
+    }
   },
   "closing": {
     "celebration": "A great conversation! 🎉",
     "today": "Today we talked about truth and lies.",
     "takeaways": [
-      "Why do people sometimes lie?",
-      "What happens after one untruth?",
+      "Why is it sometimes hard to tell the truth?",
+      "Does telling the truth take courage?",
       "Is it ever better to lie?"
     ],
     "thought_prompt": "What do you think is better to hear: a pleasant untruth or an unpleasant truth?"
@@ -185,6 +185,11 @@
         "name": "John Stuart Mill",
         "years": "1806–1873",
         "idea": "Utilitarianism: judge by consequences. At the same time he warned that trust in words is a public good that lying wears away."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Courage is the mean between cowardice and recklessness: feeling fear about the right things, to the right degree, and acting well all the same (Nicomachean Ethics, Book III)."
       }
     ],
     "modern_applications": [

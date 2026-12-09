@@ -6,35 +6,60 @@
   "duration_minutes": "10–15",
   "one_question_per_screen": true,
   "skill": "rephrase",
-  "parent_setup": "This is a fable by Leo Tolstoy from his reading books for children. Tolstoy took the plot from the ancient Greek fable-teller Aesop.\n\nWhat it is about. A lion, a donkey and a fox go hunting together and share out what they catch. The donkey divides it equally — and the lion eats him. The fox gives almost everything to the lion — and the lion praises her.\n\nWhat the conversation is about: what “fair” means — equally, by the work done, or to whoever needs it most — and whether you can call it “sharing” if the strong one simply takes more. Let your child find for themselves what bothers them.",
-  "intro_text": "Today's theme is fairness. How do you share fairly: equally, by the work done, or however the strongest says?\n\nRead aloud Leo Tolstoy's fable “The Lion, the Donkey and the Fox”. It is very short. Then ask the question — the bot will suggest where to take the conversation next.",
+  "parent_setup": "“The Little Red Hen” is an old English folk tale that English-speaking children have known for generations. This is the 1918 retelling by Florence White Williams, slightly shortened.\n\nWhat it is about. The hen finds a grain of wheat and asks the pig, the cat and the rat to help: to plant it, cut it, take it to the mill, bake the bread. Each time they say “Not I”, and she does everything herself. But when the bread is ready, all three want to eat it — and the hen says: “No, you won't. I will.”\n\nWhat the conversation is about: what “fair” means — by the work done, equally, or to whoever needs it most. The tale seems to have an obvious answer, but there is a detail worth noticing: the hen's own chicks didn't help either, and she still feeds them. Let your child decide for themselves whether the hen was right; both “yes” and “no” are fine answers.",
+  "intro_text": "Today's theme is fairness. How do you share fairly: by the work done, equally, or to whoever needs it most?\n\nRead aloud the old English tale “The Little Red Hen”. Then ask the question — the bot will suggest where to take the conversation next.",
   "source": {
-    "author": "Leo Tolstoy",
-    "title": "The Lion, the Donkey and the Fox",
-    "part": "the whole fable",
-    "note": "Translated for the bot from Tolstoy's Russian."
+    "author": "English folk tale",
+    "title": "The Little Red Hen",
+    "part": "the tale, slightly shortened",
+    "note": "As retold by Florence White Williams (1918)."
   },
-  "story": "A lion, a donkey and a fox went out hunting. They caught a great many animals, and the lion told the donkey to share them out. The donkey divided everything equally into three parts and said: “There, now take your shares!” The lion grew angry, ate the donkey and told the fox to share again. The fox gathered everything into one pile and kept just a tiny bit for herself. The lion looked and said: “Well, clever girl! Who taught you to share so well?”\n\nShe said: “Why, what happened to the donkey?”",
-  "main_question": "What do you think it means to “share fairly”? And who shared fairly then — the donkey or the fox?",
+  "story": "A Little Red Hen lived in a barnyard. She spent almost all of her time walking about the barnyard in her picketty-pecketty fashion, scratching everywhere for worms.\n\nA cat usually napped lazily in the barn door, not even bothering herself to scare the rat who ran here and there as he pleased. And as for the pig who lived in the sty—he did not care what happened so long as he could eat and grow fat.\n\n…\n\nCarrying it about, she made many inquiries as to what it might be. She found it was a Wheat Seed and that, if planted, it would grow up and when ripe it could be made into flour and then into bread.\n\n…\n\nSo she thought of the Pig—upon whom time must hang heavily and of the Cat who had nothing to do, and of the great fat Rat with his idle hours, and she called loudly:\n\n“Who will plant the Seed?”\n\nBut the Pig said, “Not I,” and the Cat said, “Not I,” and the Rat said, “Not I.”\n\n“Well, then,” said the Little Red Hen, “I will.”\n\nAnd she did.\n\n…\n\nSo one day the Little Red Hen chanced to notice how large the Wheat was and that the grain was ripe, so she ran about calling briskly:\n\n“Who will cut the Wheat?”\n\nThe Pig said, “Not I,” the Cat said, “Not I,” and the Rat said, “Not I.”\n\n“Well, then,” said the Little Red Hen, “I will.”\n\nAnd she did.\n\n…\n\nOf course, she had to feed her babies first, though, and when she had gotten them all to sleep for their afternoon nap, she went out and threshed the Wheat. Then she called out: “Who will carry the Wheat to the mill to be ground?”\n\nTurning their backs with snippy glee, that Pig said, “Not I,” and that Cat said, “Not I,” and that Rat said, “Not I.”\n\nSo the good Little Red Hen could do nothing but say, “I will then.” And she did.\n\n…\n\nStill confident that they would surely help her some day she sang out, “Who will make the bread?”\n\nAlas for the Little Red Hen! Once more her hopes were dashed! For the Pig said, “Not I,” the Cat said, “Not I,” and the Rat said, “Not I.”\n\nSo the Little Red Hen said once more, “I will then,” and she did.\n\n…\n\nAll the while the Cat sat lazily by, giggling and chuckling.\n\nAnd close at hand the vain Rat powdered his nose and admired himself in a mirror.\n\nIn the distance could be heard the long-drawn snores of the dozing Pig.\n\n…\n\nThen, probably because she had acquired the habit, the Red Hen called: “Who will eat the Bread?”\n\nAll the animals in the barnyard were watching hungrily and smacking their lips in anticipation, and the Pig said, “I will,” the Cat said, “I will,” the Rat said, “I will.”\n\nBut the Little Red Hen said, “No, you won't. I will.”\n\nAnd she did.",
+  "main_question": "Do you think the Little Red Hen was right not to share the bread?",
   "branches": [
     {
+      "id": "saw_first",
+      "label": "Yes, she did all the work",
+      "say": "She planted, cut, carried and baked all by herself — and the others only said “Not I”.",
+      "follow_up_1": "And when you do something together with someone, how do you share afterwards?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What if someone helped only a little?”, “Does everyone agree with that?”.",
+      "follow_up_2": "The hen's chicks didn't help either. Do you think they should get some bread?",
+      "child_conclusion_maps_to": [
+        "labour"
+      ],
+      "leads_to": [
+        {
+          "when": "Yes, they're little",
+          "to": "level3b"
+        },
+        {
+          "when": "No, they didn't help",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
       "id": "share",
-      "label": "The donkey",
-      "say": "The donkey made three equal parts — the same for everyone.",
+      "label": "No, she should have shared",
+      "say": "There was a lot of bread, and everyone was hungry and smelled it baking.",
       "follow_up_1": "And how do you share when there's one treat for everybody?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why that way?”, “What if someone doesn't like it?”.",
-      "follow_up_2": "Do you think equal is always fair?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why that way?”, “What if someone didn't help at all?”.",
+      "follow_up_2": "Do you think the pig, the cat and the rat would help next time if she gave them bread?",
       "child_conclusion_maps_to": [
         "equal"
       ],
       "leads_to": [
         {
-          "when": "No: catch more — get more",
-          "to": "level3a"
+          "when": "Yes, they'd be grateful",
+          "to": "level3b"
         },
         {
-          "when": "Always",
-          "to": "level3b"
+          "when": "No, they'd go on being lazy",
+          "to": "level3a"
         },
         {
           "when": "Still thinking",
@@ -44,47 +69,22 @@
     },
     {
       "id": "strongest",
-      "label": "The fox",
-      "say": "The fox gave almost everything to the lion, and the lion left her alone.",
-      "follow_up_1": "What do you think the fox was thinking about when she shared out the catch?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How can you tell?”, “Did the fox herself like sharing that way?”. If your child says the fox was scared, you can ask: “Are fair and careful the same thing?”",
-      "follow_up_2": "Since the lion took everything, do you think the catch is his now?",
+      "label": "She could share, but just a little",
+      "say": "She did all the work, but a little piece for each wouldn't hurt.",
+      "open_question": "Why just a little?",
+      "follow_up_1": "When do you think you want to give someone something, even if they don't deserve it?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Have you ever done that?”, “Is it the same as sharing because you have to?”.",
+      "follow_up_2": "Who do you think should decide how much to give: the hen, or everyone together?",
       "child_conclusion_maps_to": [
-        "force"
+        "generous"
       ],
       "leads_to": [
         {
-          "when": "His — he took it",
+          "when": "The hen — it's her bread",
           "to": "level3a"
         },
         {
-          "when": "Not his — they caught it together",
-          "to": "level3b"
-        },
-        {
-          "when": "Still thinking",
-          "to": "level3v"
-        }
-      ]
-    },
-    {
-      "id": "saw_first",
-      "label": "It depends who caught how much",
-      "say": "The fable says they hunted together. But it doesn't say who caught how much.",
-      "open_question": "What do you mean?",
-      "follow_up_1": "And when you do something together with someone, how do you share afterwards?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Does everyone agree with that?”, “What if someone helped less?”.",
-      "follow_up_2": "How do you think you should share if someone caught more than everyone else?",
-      "child_conclusion_maps_to": [
-        "labour"
-      ],
-      "leads_to": [
-        {
-          "when": "Whoever caught more gets more",
-          "to": "level3a"
-        },
-        {
-          "when": "Equally all the same",
+          "when": "Everyone together",
           "to": "level3b"
         },
         {
@@ -128,18 +128,18 @@
     {
       "id": "level3v",
       "title": "An open ending",
-      "text": "The donkey shared equally, the fox shared out of fear. But there are other ways too: by the work done, or to whoever needs it most. Each way seems fair until you try it for real. What do you think is more right?"
+      "text": "The hen thought bread is for whoever made it. But there are other ways too: share equally, or give to whoever needs it most — like the chicks, who are too little to help. Each way seems fair until you try it for real. What do you think is more right?"
     }
   ],
   "closing": {
     "celebration": "You had a great conversation! 🎉",
     "today": "Today we talked about what it means to share fairly.",
     "takeaways": [
-      "What does it mean to “share fairly”: equally, by the work done, or to whoever needs it most?",
-      "Is it fair when the strong one takes more for himself?",
+      "What does it mean to “share fairly”: by the work done, equally, or to whoever needs it most?",
+      "Should someone who didn't help get a share?",
       "Asking “but why is it like that?” — that's what philosophy is."
     ],
-    "thought_prompt": "Remember the fable about the lion? Do you think the same as at the start of our conversation, or differently?"
+    "thought_prompt": "Next time we cook or tidy up together, let's think: who helped, and how should we share?"
   },
   "parent_section": {
     "philosophers": [
@@ -154,9 +154,9 @@
         "idea": "The idea “this is mine” is the root of inequality. The first person who fenced off a piece of land and called it his own gave birth to inequality."
       },
       {
-        "name": "Thomas Hobbes",
-        "years": "1588–1679",
-        "idea": "Without shared rules and a power that enforces them, whoever is stronger owns things. Rules arise not out of kindness but out of not wanting to live in such a world."
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Generosity is a virtue, the mean between wastefulness and meanness: giving the right amount, to the right people, at the right time (Nicomachean Ethics, Book IV)."
       },
       {
         "name": "John Rawls",
@@ -203,15 +203,15 @@
   "philosopher_conclusions": {
     "labour": {
       "philosopher": "John Locke",
-      "text": "The philosopher John Locke thought about this. He believed a thing becomes yours when you put your work into it. Picking an apple makes it yours. Just noticing it on the branch doesn't yet."
-    },
-    "force": {
-      "philosopher": "Thomas Hobbes",
-      "text": "The philosopher Thomas Hobbes thought about it like this: as long as there are no shared rules, whoever is stronger takes. That is exactly why, he said, people invented rules — so as not to live like that forever."
+      "text": "The philosopher John Locke thought about this. He believed a thing becomes yours when you put your work into it. The hen planted, cut and baked — so the bread is hers. The pig, the cat and the rat only watched."
     },
     "equal": {
       "philosopher": "John Rawls",
-      "text": "The philosopher John Rawls suggested a test. Imagine you are sharing out the catch, but you don't yet know who you'll turn out to be: the lion, the donkey or the fox. How would you share then? Rawls believed that then everyone would be sure to think about the weakest one — what if that turns out to be you."
+      "text": "The philosopher John Rawls suggested a test. Imagine you are making the rules for the barnyard, but you don't yet know who you'll turn out to be: the hen, the pig, the cat, the rat — or a little chick. What rule would you make then? Rawls believed that then everyone would be sure to think about the weakest one — what if that turns out to be you."
+    },
+    "generous": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle, the famous ancient Greek philosopher, thought about this. He said that being generous is a skill: giving the right amount, to the right person, at the right time. Giving away everything isn't it, and giving nothing at all isn't it either."
     },
     "open": {
       "philosopher": "Amartya Sen",

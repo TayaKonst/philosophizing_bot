@@ -6,35 +6,35 @@
   "duration_minutes": "15–20",
   "one_question_per_screen": true,
   "skill": "example",
-  "parent_setup": "“The Death of a Government Clerk” is a funny story by Anton Chekhov. A minor clerk, Tchervyakov, accidentally sneezes on a general's bald head at the theatre and can't calm down: he apologises again and again, although the general long ago said “never mind”. We read only the beginning.\n\nA couple of words from the story: the Cloches de Corneville is an operetta that was popular at the time; “privy councillors” were very high-ranking officials.\n\nWhat the conversation is about: what in worry depends on us and what doesn't, and which bad things really happen and which happen only in our heads.\n\nThis is a lesson about worry as an ordinary human state. If your child's anxiety is constant and gets in the way of sleeping and eating — that's a reason to see a doctor, not a topic for a philosophical conversation.",
-  "intro_text": "Today's theme is worry. What do you do when a thought just won't let go?\n\nRead aloud the beginning of Anton Chekhov's story “The Death of a Government Clerk”. It's a funny story — read it with a smile. Then ask the question — the bot will suggest where to take the conversation next.",
+  "parent_setup": "“Three Men in a Boat” by Jerome K. Jerome (1889) is one of the funniest books in English. In this excerpt from the first chapter the narrator goes to the library to read about his hay fever, starts leafing through a medical book — and by the end is sure he has every disease in it except one, “housemaid's knee” (a swelling of the knee people used to get from kneeling to scrub floors).\n\nA few words from the text: a “patent medicine advertisement” is an advert for ready-made pills; the British Museum had a big reading room where anyone could read books; St Vitus's Dance, ague, Bright's disease and zymosis are old names for illnesses — your child doesn't need to know what they are, that's part of the joke.\n\nWhat the conversation is about: what in worry depends on us and what doesn't, and which bad things really happen and which happen only in our heads.\n\nThis is a lesson about worry as an ordinary human state. If your child's anxiety is constant and gets in the way of sleeping and eating — that's a reason to see a doctor, not a topic for a philosophical conversation.",
+  "intro_text": "Today's theme is worry. What do you do when a thought just won't let go?\n\nRead aloud an excerpt from Jerome K. Jerome's “Three Men in a Boat”. It's a funny story — read it with a smile. Then ask the question — the bot will suggest where to take the conversation next.",
   "source": {
-    "author": "Anton Chekhov",
-    "title": "The Death of a Government Clerk",
-    "part": "the beginning of the story",
-    "note": "Translated by Constance Garnett (1922)."
+    "author": "Jerome K. Jerome",
+    "title": "Three Men in a Boat",
+    "part": "an excerpt from the first chapter",
+    "note": "Jerome K. Jerome's original text (1889)."
   },
-  "story": "One fine evening, a no less fine government clerk called Ivan Dmitritch Tchervyakov was sitting in the second row of the stalls, gazing through an opera glass at the Cloches de Corneville. He gazed and felt at the acme of bliss. But suddenly… In stories one so often meets with this “But suddenly.” The authors are right: life is so full of surprises! But suddenly his face puckered up, his eyes disappeared, his breathing was arrested… he took the opera glass from his eyes, bent over and… “Aptchee!!” he sneezed as you perceive. It is not reprehensible for anyone to sneeze anywhere. Peasants sneeze and so do police superintendents, and sometimes even privy councillors. All men sneeze. Tchervyakov was not in the least confused, he wiped his face with his handkerchief, and like a polite man, looked round to see whether he had disturbed any one by his sneezing. But then he was overcome with confusion. He saw that an old gentleman sitting in front of him in the first row of the stalls was carefully wiping his bald head and his neck with his glove and muttering something to himself. In the old gentleman, Tchervyakov recognised Brizzhalov, a civilian general serving in the Department of Transport.\n\n“I have spattered him,” thought Tchervyakov, “he is not the head of my department, but still it is awkward. I must apologise.”\n\nTchervyakov gave a cough, bent his whole person forward, and whispered in the general's ear.\n\n“Pardon, your Excellency, I spattered you accidentally…”\n\n“Never mind, never mind.”\n\n“For goodness sake excuse me, I… I did not mean to.”\n\n“Oh, please, sit down! let me listen!”\n\nTchervyakov was embarrassed, he smiled stupidly and fell to gazing at the stage. He gazed at it but was no longer feeling bliss. He began to be troubled by uneasiness. In the interval, he went up to Brizzhalov, walked beside him, and overcoming his shyness, muttered:\n\n“I spattered you, your Excellency, forgive me… you see… I didn't do it to…”\n\n“Oh, that's enough… I'd forgotten it, and you keep on about it!” said the general, moving his lower lip impatiently.\n\n“He has forgotten, but there is a fiendish light in his eye,” thought Tchervyakov, looking suspiciously at the general. “And he doesn't want to talk. I ought to explain to him… that I really didn't intend… that it is the law of nature or else he will think I meant to spit on him. He doesn't think so now, but he will think so later!”",
-  "main_question": "What do you think could help Tchervyakov?",
+  "story": "It is a most extraordinary thing, but I never read a patent medicine advertisement without being impelled to the conclusion that I am suffering from the particular disease therein dealt with in its most virulent form. The diagnosis seems in every case to correspond exactly with all the sensations that I have ever felt.\n\nI remember going to the British Museum one day to read up the treatment for some slight ailment of which I had a touch—hay fever, I fancy it was. I got down the book, and read all I came to read; and then, in an unthinking moment, I idly turned the leaves, and began to indolently study diseases, generally. I forget which was the first distemper I plunged into—some fearful, devastating scourge, I know—and, before I had glanced half down the list of “premonitory symptoms,” it was borne in upon me that I had fairly got it.\n\nI sat for awhile, frozen with horror; and then, in the listlessness of despair, I again turned over the pages. I came to typhoid fever—read the symptoms—discovered that I had typhoid fever, must have had it for months without knowing it—wondered what else I had got; turned up St. Vitus’s Dance—found, as I expected, that I had that too,—began to get interested in my case, and determined to sift it to the bottom, and so started alphabetically—read up ague, and learnt that I was sickening for it, and that the acute stage would commence in about another fortnight. Bright’s disease, I was relieved to find, I had only in a modified form, and, so far as that was concerned, I might live for years. Cholera I had, with severe complications; and diphtheria I seemed to have been born with. I plodded conscientiously through the twenty-six letters, and the only malady I could conclude I had not got was housemaid’s knee.\n\nI felt rather hurt about this at first; it seemed somehow to be a sort of slight. Why hadn’t I got housemaid’s knee? Why this invidious reservation? After a while, however, less grasping feelings prevailed. I reflected that I had every other known malady in the pharmacology, and I grew less selfish, and determined to do without housemaid’s knee. Gout, in its most malignant stage, it would appear, had seized me without my being aware of it; and zymosis I had evidently been suffering with from boyhood. There were no more diseases after zymosis, so I concluded there was nothing else the matter with me.\n\n…\n\nThen I wondered how long I had to live. I tried to examine myself. I felt my pulse. I could not at first feel any pulse at all. Then, all of a sudden, it seemed to start off. I pulled out my watch and timed it. I made it a hundred and forty-seven to the minute. I tried to feel my heart. I could not feel my heart. It had stopped beating. I have since been induced to come to the opinion that it must have been there all the time, and must have been beating, but I cannot account for it. I patted myself all over my front, from what I call my waist up to my head, and I went a bit round each side, and a little way up the back. But I could not feel or hear anything. I tried to look at my tongue. I stuck it out as far as ever it would go, and I shut one eye, and tried to examine it with the other. I could only see the tip, and the only thing that I could gain from that was to feel more certain than before that I had scarlet fever.\n\nI had walked into that reading-room a happy, healthy man. I crawled out a decrepit wreck.",
+  "main_question": "What do you think could help him?",
   "branches": [
     {
       "id": "sleep",
-      "label": "Forget it and watch the show",
-      "say": "The general already said: “Never mind, never mind.” But Tchervyakov just can't stop thinking about it.",
+      "label": "Close the book and forget it",
+      "say": "He only came to read about hay fever — and then he just couldn't stop.",
       "open_question": "Why would that help?",
       "follow_up_1": "Can you remember a time when a thought wouldn't leave your head, though you really wanted to forget it?",
       "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you just manage to forget about something?” If your child can't think of an example, offer one of your own: try, right now, not to think about a white bear for one minute. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "Why do you think Tchervyakov feels the general is angry?",
+      "follow_up_2": "Why do you think he became sure he had all those illnesses?",
       "child_conclusion_maps_to": [
         "control"
       ],
       "leads_to": [
         {
-          "when": "The general answered curtly",
+          "when": "The book described them",
           "to": "level3b"
         },
         {
-          "when": "Tchervyakov worked himself up",
+          "when": "He worked himself up",
           "to": "level3a"
         },
         {
@@ -45,23 +45,23 @@
     },
     {
       "id": "prepare",
-      "label": "Apologise once more",
-      "say": "It seems that if you explain everything, you'll feel calmer. That's just what Tchervyakov thought.",
+      "label": "Go to the doctor",
+      "say": "A doctor can check properly — not by looking at the tip of your own tongue with one eye.",
       "open_question": "Why would that help?",
-      "follow_up_1": "Can you give an example of when saying sorry really helped you calm down?",
-      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you say sorry and don't feel any better?” If your child can't think of an example, offer one of your own: sometimes one apology leads to the next — like with Tchervyakov. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "What do you think will happen if Tchervyakov apologises once more?",
+      "follow_up_1": "Can you give an example of when checking something really helped you calm down?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you check and still don't feel calmer?” If your child can't think of an example, offer one of your own: some people check three times that the door is locked — and still worry. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think the doctor will say to him?",
       "child_conclusion_maps_to": [
         "action"
       ],
       "leads_to": [
         {
-          "when": "The general will get angry",
-          "to": "level3b"
+          "when": "That he's perfectly healthy",
+          "to": "level3a"
         },
         {
-          "when": "The general will forgive him and it'll all calm down",
-          "to": "level3a"
+          "when": "That he really is ill",
+          "to": "level3b"
         },
         {
           "when": "Still thinking",
@@ -72,22 +72,22 @@
     {
       "id": "worst_case",
       "label": "Imagine the worst",
-      "say": "The worst thing here is that the general gets a little angry. And he isn't even Tchervyakov's boss.",
+      "say": "He's already imagined every illness there is. And yet he walked into that room a happy, healthy man.",
       "open_question": "Why would that help?",
       "follow_up_1": "Can you remember when a small trouble seemed huge?",
       "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you imagine the worst — and feel calmer?” If your child can't think of an example, offer one of your own: it's scary to answer in front of the class, and then it turns out nothing terrible happened. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "What do you think will really happen if the general gets a little angry?",
+      "follow_up_2": "What do you think really changed in him while he was reading?",
       "child_conclusion_maps_to": [
         "premeditatio"
       ],
       "leads_to": [
         {
-          "when": "Nothing terrible",
-          "to": "level3a"
+          "when": "Nothing — he only scared himself",
+          "to": "level3b"
         },
         {
-          "when": "Tchervyakov will feel bad",
-          "to": "level3b"
+          "when": "He got tired and frightened",
+          "to": "level3a"
         },
         {
           "when": "Still thinking",
@@ -102,17 +102,17 @@
       "open_question": "Why would that help?",
       "follow_up_1": "Can you give an example of when telling someone about a worry helped?",
       "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you tell someone and it doesn't get easier?” If your child can't think of an example, offer one of your own: before a test you share it with a friend — and worrying together isn't so scary. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "What do you think a good friend would say to Tchervyakov?",
+      "follow_up_2": "What do you think a good friend would say to him?",
       "child_conclusion_maps_to": [
         "shared"
       ],
       "leads_to": [
         {
-          "when": "Forget it, it's nothing",
+          "when": "“You're fine, stop reading”",
           "to": "level3a"
         },
         {
-          "when": "Go and apologise again",
+          "when": "“Go and see a doctor”",
           "to": "level3b"
         },
         {
@@ -142,14 +142,14 @@
       "id": "level3a",
       "title": "Two piles",
       "say": "Some people, when they're worried, sort their worries into two piles: what they can do something about themselves, and what doesn't depend on them.",
-      "question": "What do you think in Tchervyakov's story depends on him, and what doesn't?",
+      "question": "What do you think in this story depends on him, and what doesn't?",
       "follow_up": "And what should we do with what doesn't depend on us?",
       "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
     },
     {
       "id": "level3b",
-      "title": "A hundred times in his head",
-      "question": "Tchervyakov imagines again and again that the general is angry with him. What do you think in that really happens, and what happens only in his head?",
+      "title": "Only in his head",
+      "question": "He couldn't feel his heart and decided it had stopped beating. What do you think in that really happened, and what happened only in his head?",
       "reveal": "How do you think you can help yourself when the scary thing is happening only in your head?"
     },
     {

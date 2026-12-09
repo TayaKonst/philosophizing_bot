@@ -7,34 +7,34 @@
   "one_question_per_screen": true,
   "skill": "rephrase",
   "source": {
-    "author": "Leo Tolstoy",
-    "title": "The Two Companions",
-    "part": "the whole fable",
-    "note": "Translated for the bot from Tolstoy's Russian."
+    "author": "Kenneth Grahame",
+    "title": "The Wind in the Willows",
+    "part": "an excerpt from chapter 5, “Dulce Domum”",
+    "note": "Kenneth Grahame's original text (1908)."
   },
-  "parent_setup": "This is a fable by Leo Tolstoy from his reading books for children. The plot goes back to the ancient Greek storyteller Aesop.\n\nWhat it is about. Two companions meet a bear in the forest. One climbs a tree, the other pretends to be dead. The bear leaves, and the one who hid laughs: “What did the bear whisper in your ear?” And the other answers that the bear told him: “bad people are those who run away from their companions in danger.” Of course it wasn't the bear — it is the companion himself, with a bitter smile, telling his friend that he was abandoned.\n\nWhat the conversation is about: who can be called a true friend, and whether you can tell from one act if someone is a friend. Your child looks for the answer to “is he a friend?” on their own.\n\nChildren often recognise themselves in the one who ran away, so it's better not to condemn him out loud. If your child defends him, don't argue: ask why they think so.\n\nThere is a telling detail: the second companion didn't stay out of courage — it was too late for him to run. If your child notices this, ask: “What made you think that?”",
-  "intro_text": "Today's theme is friendship. How is a true friend different from someone you just have fun with?\n\nRead aloud Leo Tolstoy's fable “The Two Companions”. It is very short — you can read it twice. Then ask the question — the bot will suggest where to take the conversation next.",
-  "story": "Two companions were walking through a forest when a bear sprang out at them. One of them rushed off, climbed a tree and hid, but the other stayed on the road. There was nothing he could do — he fell to the ground and pretended to be dead.\n\nThe bear came up to him and began to sniff him: he stopped breathing.\n\nThe bear sniffed his face, thought he was dead, and went away.\n\nWhen the bear had gone, the other one climbed down from the tree and laughed. “Well,” he said, “what did the bear whisper in your ear?”\n\n“He told me that bad people are those who run away from their companions in danger.”",
-  "main_question": "Do you think the one who climbed the tree is a true friend?",
+  "parent_setup": "This is an excerpt from Kenneth Grahame's “The Wind in the Willows” (1908). Mole and his friend Ratty are walking home on a winter night. Mole suddenly smells his old home, which he left long ago, and begs Ratty to stop — but Ratty is far ahead, worried about the snow, and walks on. Only later, when Mole bursts into tears, does Ratty understand, and he turns back.\n\nThe language is old-fashioned and rich, so it's fine to explain a word or two as you read. “Dulce Domum” is Latin for “sweet home”.\n\nWhat the conversation is about: who can be called a true friend, and whether a friend can let you down and still be a true friend. Children often recognise themselves in Ratty, who was busy and didn't notice, so it's better not to condemn him out loud. If your child defends him, don't argue: ask why they think so.\n\nThere is a telling detail: Mole is a true friend too — “never for a moment did he dream of abandoning him”, even though his heart was breaking. If your child notices this, ask: “What made you think that?”",
+  "intro_text": "Today's theme is friendship. How is a true friend different from someone you just have fun with?\n\nRead aloud an excerpt from Kenneth Grahame's “The Wind in the Willows”. Before reading, you can say in one sentence: Mole and his friend Ratty are walking home through the snow on a winter night, and suddenly Mole smells his old home, which he left long ago. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "The call was clear, the summons was plain. He must obey it instantly, and go. “Ratty!” he called, full of joyful excitement, “hold on! Come back! I want you, quick!”\n\n“Oh, come along, Mole, do!” replied the Rat cheerfully, still plodding along.\n\n“Please stop, Ratty!” pleaded the poor Mole, in anguish of heart. “You don't understand! It's my home, my old home! I've just come across the smell of it, and it's close by here, really quite close. And I must go to it, I must, I must! Oh, come back, Ratty! Please, please come back!”\n\nThe Rat was by this time very far ahead, too far to hear clearly what the Mole was calling, too far to catch the sharp note of painful appeal in his voice. And he was much taken up with the weather, for he too could smell something—something suspiciously like approaching snow.\n\n“Mole, we mustn't stop now, really!” he called back. “We'll come for it to-morrow, whatever it is you've found. But I daren't stop now—it's late, and the snow's coming on again, and I'm not sure of the way! And I want your nose, Mole, so come on quick, there's a good fellow!” And the Rat pressed forward on his way without waiting for an answer.\n\nPoor Mole stood alone in the road, his heart torn asunder, and a big sob gathering, gathering, somewhere low down inside him, to leap up to the surface presently, he knew, in passionate escape. But even under such a test as this his loyalty to his friend stood firm. Never for a moment did he dream of abandoning him. Meanwhile, the wafts from his old home pleaded, whispered, conjured, and finally claimed him imperiously. He dared not tarry longer within their magic circle. With a wrench that tore his very heartstrings he set his face down the road and followed submissively in the track of the Rat, while faint, thin little smells, still dogging his retreating nose, reproached him for his new friendship and his callous forgetfulness.\n\n…\n\nThe Mole subsided forlornly on a tree-stump and tried to control himself, for he felt it surely coming. The sob he had fought with so long refused to be beaten. Up and up, it forced its way to the air, and then another, and another, and others thick and fast; till poor Mole at last gave up the struggle, and cried freely and helplessly and openly, now that he knew it was all over and he had lost what he could hardly be said to have found.\n\nPoor Mole found it difficult to get any words out between the upheavals of his chest that followed one upon another so quickly and held back speech and choked it as it came. “I know it's a—shabby, dingy little place,” he sobbed forth at last, brokenly: “not like—your cosy quarters—or Toad's beautiful hall—or Badger's great house—but it was my own little home—and I was fond of it—and I went away and forgot all about it—and then I smelt it suddenly—on the road, when I called and you wouldn't listen, Rat—and everything came back to me with a rush—and I wanted it!—O dear, O dear!—and when you wouldn't turn back, Ratty—and I had to leave it, though I was smelling it all the time—I thought my heart would break.—We might have just gone and had one look at it, Ratty—only one look—it was close by—but you wouldn't turn back, Ratty, you wouldn't turn back! O dear, O dear!”\n\n…\n\nThe Rat stared straight in front of him, saying nothing, only patting Mole gently on the shoulder. After a time he muttered gloomily, “I see it all now! What a pig I have been! A pig—that's me! Just a pig—a plain pig!”\n\n…\n\n“Wherever are you (hic) going to (hic), Ratty?” cried the tearful Mole, looking up in alarm.\n\n“We're going to find that home of yours, old fellow,” replied the Rat pleasantly; “so you had better come along, for it will take some finding, and we shall want your nose.”",
+  "main_question": "Do you think Ratty is a true friend?",
   "branches": [
     {
       "id": "not_fox",
-      "label": "No",
-      "say": "He ran away and left his companion alone with the bear. The second companion told him so: “bad people are those who run away from their companions in danger.”",
+      "label": "No, he didn't listen",
+      "say": "Mole begged him to stop — “Please, please come back!” — and Ratty kept on walking.",
       "follow_up_1": "And who do you call your friend?",
       "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why is that your friend?”, “How is a friend different from someone you just know?”.",
-      "follow_up_2": "What do you think the one who climbed the tree should have done?",
+      "follow_up_2": "What do you think Ratty should have done when Mole called him?",
       "child_conclusion_maps_to": [
-        "virtue"
+        "attention"
       ],
       "leads_to": [
         {
-          "when": "Helped: called for people, distracted the bear",
+          "when": "Stopped and listened",
           "to": "level3b"
         },
         {
-          "when": "Nothing: the bear is dangerous",
-          "to": "level3c"
+          "when": "Kept going: the snow was coming",
+          "to": "level3d"
         },
         {
           "when": "Still thinking",
@@ -44,21 +44,21 @@
     },
     {
       "id": "both",
-      "label": "Yes",
-      "say": "They were walking through the forest together — so they were friends.",
-      "follow_up_1": "What do you and your friends do together?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Can you do the same things with someone who isn't a friend?”, “What matters most to you about it?”.",
-      "follow_up_2": "What do you think the second companion thought about the first one when the bear had gone?",
+      "label": "Yes, he went back",
+      "say": "When he saw Mole crying, he turned round — even though it was late and dark and the snow was coming.",
+      "follow_up_1": "What do you and your friends do when one of you is sad?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How do you know your friend is sad?”, “What helps most?”.",
+      "follow_up_2": "Do you think Ratty would still be a true friend if he hadn't gone back?",
       "child_conclusion_maps_to": [
-        "kinds"
+        "virtue"
       ],
       "leads_to": [
         {
-          "when": "That he's a bad friend",
+          "when": "No",
           "to": "level3b"
         },
         {
-          "when": "That he was just scared",
+          "when": "Yes, he's fun to be with",
           "to": "level3a"
         },
         {
@@ -69,23 +69,23 @@
     },
     {
       "id": "fox_also",
-      "label": "He was just scared",
-      "say": "A bear is really frightening. Anyone can get scared.",
+      "label": "He just didn't hear properly",
+      "say": "The story says he was far ahead and too worried about the snow to hear what Mole was calling.",
       "open_question": "So is he a friend or not? Why?",
-      "follow_up_1": "What do you do when you're really scared?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What helps you then?”, “Can you think about others at that moment?”.",
-      "follow_up_2": "Why do you think he laughed at his companion afterwards?",
+      "follow_up_1": "What do you do when you're in a hurry and someone calls you?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Do you always hear them?”, “What if it was something important?”.",
+      "follow_up_2": "Why do you think Ratty said, “What a pig I have been!”?",
       "child_conclusion_maps_to": [
         "responsibility"
       ],
       "leads_to": [
         {
-          "when": "He didn't care what happened to his friend",
-          "to": "level3d"
+          "when": "He felt sorry",
+          "to": "level3c"
         },
         {
-          "when": "He was glad they were both alive",
-          "to": "level3c"
+          "when": "He was cross with himself",
+          "to": "level3d"
         },
         {
           "when": "Still thinking",
@@ -95,22 +95,22 @@
     },
     {
       "id": "turtle",
-      "label": "The true friend is the one who stayed",
-      "say": "He didn't run away. Although the fable says “there was nothing he could do” — it was too late for him to run.",
+      "label": "Mole is the true friend",
+      "say": "Mole's heart was breaking, but he still followed Ratty: “never for a moment did he dream of abandoning him.”",
       "follow_up_1": "How do you find out that someone is your true friend?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “And if they don't do it once, what then?”, “Can you tell straight away?”.",
-      "follow_up_2": "What do you think the second companion would have done if he'd had time to run too?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “And if they let you down once, what then?”, “Can you tell straight away?”.",
+      "follow_up_2": "Why do you think Mole didn't go home by himself?",
       "child_conclusion_maps_to": [
         "loyalty"
       ],
       "leads_to": [
         {
-          "when": "Run away too",
-          "to": "level3a"
+          "when": "He didn't want to leave Ratty",
+          "to": "level3b"
         },
         {
-          "when": "Stayed and helped",
-          "to": "level3b"
+          "when": "He was scared alone in the dark",
+          "to": "level3a"
         },
         {
           "when": "Still thinking",
@@ -145,63 +145,63 @@
     },
     {
       "id": "level3b",
-      "title": "The bear",
-      "say": "Sometimes a person is having a really hard time, and a friend comes to help, even though it isn't easy for the friend either.",
-      "question": "Why do you think a friend helps, if they're scared themselves or it's hard for them?",
+      "title": "Turning back",
+      "say": "Sometimes a friend needs you at the most inconvenient moment: you're in a hurry, it's cold, and you want your supper.",
+      "question": "Why do you think a friend helps, even when it's hard or inconvenient for them?",
       "reveal": "What do you think holds friends together when they aren't having fun and the friendship brings them nothing useful?"
     },
     {
       "id": "level3c",
-      "title": "What happened next",
-      "question": "When the bear had gone, the first companion climbed down from the tree and started laughing. What do you think upset the second companion?",
-      "follow_up": "What do you think you can do for a friend when you can't help them?",
+      "title": "“What a pig I have been!”",
+      "question": "Ratty understood that he'd hurt his friend. What do you think you can do when you realise you've hurt a friend?",
+      "follow_up": "And what can the friend who was hurt do?",
       "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
     },
     {
       "id": "level3d",
-      "title": "A true friend?",
-      "question": "So he laughed at his companion, and he didn't care what happened to him. Do you think a person like that is a true friend?",
-      "follow_up": "What do you think he should have done when he climbed down from the tree?",
+      "title": "Can a true friend make a mistake?",
+      "question": "Ratty didn't notice that Mole needed him and walked on. Do you think a true friend can make a mistake like that?",
+      "follow_up": "What do you think makes it all right again?",
       "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
     },
     {
       "id": "level3v",
       "title": "An open ending",
-      "text": "Luckily, we rarely have to test a friend the way the bear tested the two companions. Usually we learn about each other through small things. What do you think — is there a rule that can tell for certain whether a friend is a true one?"
+      "text": "Ratty didn't notice at first, and then he noticed and turned back. Mole was sad, but didn't abandon his friend. What do you think — is there a rule that can tell for certain whether a friend is a true one?"
     }
   ],
   "philosopher_conclusions": {
     "virtue": {
       "philosopher": "Aristotle",
-      "text": "Aristotle, the famous ancient Greek philosopher, thought about this. He said that true friendship is when you want good things for the other person for their own sake, not for what they can give you."
-    },
-    "kinds": {
-      "philosopher": "Aristotle",
-      "text": "Aristotle thought about this. He divided friendship into three kinds: for usefulness, for fun, and for the person themselves. And he said the first two end easily — when the usefulness or the fun is gone."
+      "text": "Aristotle, the famous ancient Greek philosopher, thought about this. He said that true friendship is when you want good things for the other person for their own sake. Ratty gave up his warm fire and his supper just so that Mole could see his home."
     },
     "responsibility": {
       "philosopher": "Emmanuel Levinas",
-      "text": "The philosopher Emmanuel Levinas put it like this: when you see that someone else is hurting or scared, you can no longer pretend it has nothing to do with you. Anyone can get scared. But maybe the one who climbed the tree could at least have asked his companion how he was afterwards."
+      "text": "The philosopher Emmanuel Levinas put it like this: when you see that someone else is hurting, you can no longer pretend it has nothing to do with you. Ratty didn't see it at first. But as soon as he saw Mole crying, he turned back."
     },
     "loyalty": {
       "philosopher": "Michel de Montaigne",
-      "text": "The philosopher Michel de Montaigne was close friends with the poet Étienne de La Boétie. When people asked him why him in particular, he answered: “Because it was he, because it was I.” Montaigne believed that true friendship is either there or it isn't."
+      "text": "The philosopher Michel de Montaigne was close friends with the poet Étienne de La Boétie. When people asked him why him in particular, he answered: “Because it was he, because it was I.” Montaigne believed that true friendship doesn't need reasons — like Mole, who never thought of leaving Ratty."
     },
     "open": {
       "philosopher": "Cicero",
       "text": "The ancient Roman Cicero wrote a whole book about friendship. He said a true friend is like a second you: with them joy grows bigger and trouble grows lighter, because it is shared between two."
     },
-    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇",
+    "attention": {
+      "philosopher": "Simone Weil",
+      "text": "The philosopher Simone Weil wrote that paying attention to another person is the rarest and purest kind of generosity. To be a friend, you have to notice: to hear when someone calls, and to see when they're sad."
+    }
   },
   "closing": {
     "celebration": "A great conversation! 🎉",
     "today": "Today we talked about friendship.",
     "takeaways": [
-      "What kinds of friendship are there: for fun, for help, and for the person themselves?",
-      "Is someone who got scared and ran away a true friend?",
+      "Can a true friend let you down — and then put it right?",
+      "Is noticing that a friend is sad part of being a friend?",
       "Can you tell what a person is like from one thing they did?"
     ],
-    "thought_prompt": "Do you think you can be friends with someone who isn't any fun at all?"
+    "thought_prompt": "Do you think you can be friends with someone who sometimes doesn't notice you?"
   },
   "parent_section": {
     "philosophers": [
@@ -224,6 +224,26 @@
         "name": "Emmanuel Levinas",
         "years": "1906–1995",
         "idea": "The encounter with the face of the Other: when you truly see another person, you are already responsible for them. Friendship is responsibility."
+      },
+      {
+        "name": "Simone Weil",
+        "years": "1909–1943",
+        "idea": "“Attention is the rarest and purest form of generosity” (from a letter to Joë Bousquet, 1942). Friendship begins with seeing the other person as they are."
+      },
+      {
+        "name": "Simone Weil",
+        "years": "1909–1943",
+        "idea": "“Attention is the rarest and purest form of generosity” (from a letter to Joë Bousquet, 1942). Friendship begins with seeing the other person as they are."
+      },
+      {
+        "name": "Simone Weil",
+        "years": "1909–1943",
+        "idea": "“Attention is the rarest and purest form of generosity” (from a letter to Joë Bousquet, 1942). Friendship begins with seeing the other person as they are."
+      },
+      {
+        "name": "Simone Weil",
+        "years": "1909–1943",
+        "idea": "“Attention is the rarest and purest form of generosity” (from a letter to Joë Bousquet, 1942). Friendship begins with seeing the other person as they are."
       }
     ],
     "videos": [

@@ -6,59 +6,34 @@
   "duration_minutes": "10–15",
   "one_question_per_screen": true,
   "skill": "why",
-  "parent_setup": "“Filipok” is a story by Leo Tolstoy from his reading books for children. It is more than a hundred and fifty years old, so it has village huts, a stove the grandmother sleeps on, and a prayer. If your child asks about unfamiliar words, explain briefly.\n\nWhat it is about. Little Filipok wants very much to go to school, but his mother won't let him: he's still too small. So he slips away in secret; on the way the dogs nearly bite him, and in the end he is taken into the school.\n\nWhat the conversation is about: whether a rule can sometimes be broken, and whether there is a difference between “breaking it in secret” and “breaking it, but saying so honestly”.",
-  "intro_text": "Today's theme is rules. What are they for, and can a rule ever be broken?\n\nRead aloud Leo Tolstoy's story “Filipok”. Then ask the question — the bot will suggest where to take the conversation next.",
+  "parent_setup": "“The Tale of Peter Rabbit” by Beatrix Potter (1902) is one of the best-known children's books in English. If you have it at home with the pictures, read from the book — the text is the same.\n\nWhat it is about. Mrs Rabbit tells her children they may go anywhere except Mr McGregor's garden. Peter goes straight there, eats the vegetables, is chased, loses his jacket and shoes, and only just escapes. In the evening he feels ill and gets camomile tea, while his sisters have bread and milk and blackberries.\n\nWhat the conversation is about: what rules are for, whether a rule can sometimes be broken, and whether breaking it is wrong only when something bad happens. Notice that the book itself doesn't scold Peter — it just tells what happened. It's better if you don't scold him either: let your child decide.",
+  "intro_text": "Today's theme is rules: what they are for, and whether they can ever be broken.\n\nRead aloud Beatrix Potter's “The Tale of Peter Rabbit”. Then ask the question — the bot will suggest where to take the conversation next.",
   "source": {
-    "author": "Leo Tolstoy",
-    "title": "Filipok",
-    "part": "the whole story",
-    "note": "Translated for the bot from Tolstoy's Russian."
+    "author": "Beatrix Potter",
+    "title": "The Tale of Peter Rabbit",
+    "part": "the tale, slightly shortened",
+    "note": "Beatrix Potter's original text (1902)."
   },
-  "story": "There was a boy called Philip. One day all the children went off to school. Philip took his cap and wanted to go too. But his mother said to him:\n“Where are you off to, Filipok?”\n“To school.”\n“You're still too little, don't go,” — and his mother kept him at home.\n\nThe children went off to school. His father had left for the forest early in the morning, and his mother went out to work by the day. Only Filipok and his grandmother on the stove were left in the hut. Filipok grew bored all alone; his grandmother fell asleep, and he began to look for his cap. He couldn't find his own, so he took his father's old one and set off for school.\n\nThe school was beyond the village, by the church. While Philip was walking through his own street, the dogs didn't touch him — they knew him. But when he came out among strangers' yards, out jumped Zhuchka and began to bark, and after Zhuchka came the big dog Volchok. Filipok started to run, and the dogs ran after him. Filipok began to shout, stumbled and fell. A man came out, chased the dogs away and said:\n“Where are you running all alone, you little rascal?”\nFilipok said nothing, picked up the skirts of his coat and ran off as fast as he could.\n\nHe ran up to the school. There was nobody on the porch, but inside the school he could hear the children's voices humming. Fear came over Filipok: “What if the teacher sends me away?” And he began to think what he should do. If he went back, the dog would get him again; if he went into the school, he was afraid of the teacher. A woman with a bucket was walking past the school, and she said:\n“Everyone's at their lessons, and what are you standing here for?”\n\nSo Filipok went into the school. In the passage he took off his cap and opened the door. The school was full of children. Everyone was shouting their own thing, and the teacher in a red scarf was walking about in the middle.\n“What do you want?” he shouted at Filipok.\nFilipok clutched his cap and said nothing.\n“Who are you?”\nFilipok was silent.\n“Or can't you speak?”\nFilipok was so frightened that he couldn't speak.\n“Well then, go home, if you don't want to talk.”\nFilipok would have been glad to say something, but his throat had gone dry with fear. He looked at the teacher and began to cry. Then the teacher felt sorry for him. He stroked his head and asked the children who this boy was.\n“That's Filipok, Kostyushka's brother. He's been begging to go to school for ages, but his mother won't let him, and he's come to school on the sly.”\n“Well, sit down on the bench next to your brother, and I'll ask your mother to let you come to school.”\n\nThe teacher began to show Filipok the letters, but Filipok knew them already and could read a little.\n“Come on, spell your name.”\nFilipok said:\n“Hv-i — hvi, l-i — li, p-ok — pok.”\nEveryone laughed.\n“Good boy,” said the teacher. “Who taught you to read?”\nFilipok grew bolder and said:\n“Kostyushka. I'm a smart one, I understood everything at once. I'm ever so clever!”\nThe teacher laughed and said:\n“And do you know your prayers?”\nFilipok said, “I do,” and began to say the Hail Mary; but he said every word wrong. The teacher stopped him and said:\n“Don't you boast yet — learn first.”\n\nFrom then on Filipok went to school with the other children.",
-  "main_question": "Do you think Filipok did the right thing going to school without asking?",
+  "story": "Once upon a time there were four little Rabbits, and their names were— Flopsy, Mopsy, Cotton-tail, and Peter.\n\nThey lived with their Mother in a sand-bank, underneath the root of a very big fir-tree.\n\n‘Now my dears,’ said old Mrs. Rabbit one morning, ‘you may go into the fields or down the lane, but don’t go into Mr. McGregor’s garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.’\n\n‘Now run along, and don’t get into mischief. I am going out.’\n\n…\n\nFlopsy, Mopsy, and Cottontail, who were good little bunnies, went down the lane to gather blackberries:\n\nBut Peter, who was very naughty, ran straight away to Mr. McGregor’s garden, and squeezed under the gate!\n\nFirst he ate some lettuces and some French beans; and then he ate some radishes;\n\nAnd then, feeling rather sick, he went to look for some parsley.\n\nBut round the end of a cucumber frame, whom should he meet but Mr. McGregor!\n\nMr. McGregor was on his hands and knees planting out young cabbages, but he jumped up and ran after Peter, waving a rake and calling out, ‘Stop thief!’\n\nPeter was most dreadfully frightened; he rushed all over the garden, for he had forgotten the way back to the gate.\n\nHe lost one of his shoes among the cabbages, and the other shoe amongst the potatoes.\n\n…\n\nPeter gave himself up for lost, and shed big tears; but his sobs were overheard by some friendly sparrows, who flew to him in great excitement, and implored him to exert himself.\n\nMr. McGregor came up with a sieve, which he intended to pop upon the top of Peter; but Peter wriggled out just in time, leaving his jacket behind him.\n\n…\n\nPeter sat down to rest; he was out of breath and trembling with fright, and he had not the least idea which way to go. Also he was very damp with sitting in that can.\n\n…\n\nMr. McGregor caught sight of him at the corner, but Peter did not care. He slipped underneath the gate, and was safe at last in the wood outside the garden.\n\nPeter never stopped running or looked behind him till he got home to the big fir-tree.\n\nHe was so tired that he flopped down upon the nice soft sand on the floor of the rabbit-hole and shut his eyes. His mother was busy cooking; she wondered what he had done with his clothes. It was the second little jacket and pair of shoes that Peter had lost in a fortnight!\n\nI am sorry to say that Peter was not very well during the evening.\n\n‘One table-spoonful to be taken at bed-time.’\n\nBut Flopsy, Mopsy, and Cotton-tail had bread and milk and blackberries for supper.",
+  "main_question": "Do you think Peter was wrong to go into Mr McGregor's garden?",
   "branches": [
     {
-      "id": "go_out",
-      "label": "He did right",
-      "say": "He wanted to learn very much — and in the end they took him into the school.",
-      "follow_up_1": "What aren't you allowed to do yet, though you really want to?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why do you think it isn't allowed?”, “When will it be allowed?”.",
-      "follow_up_2": "Why do you think his mother wouldn't let Filipok go to school?",
-      "child_conclusion_maps_to": [
-        "result"
-      ],
-      "leads_to": [
-        {
-          "when": "She was afraid something would happen to him",
-          "to": "level3a"
-        },
-        {
-          "when": "She thought he wasn't ready yet",
-          "to": "level3b"
-        },
-        {
-          "when": "Still thinking",
-          "to": "level3v"
-        }
-      ]
-    },
-    {
       "id": "call_adult",
-      "label": "He did wrong",
-      "say": "His mother said “don't go”, and he went anyway — and didn't tell anyone, too.",
+      "label": "Yes, his mother told him not to",
+      "say": "His mother said it clearly: you may go anywhere, but not into Mr McGregor's garden.",
       "follow_up_1": "Which rule in our home seems the most important to you?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What would happen without that rule?”, “Can it ever be broken?”.",
-      "follow_up_2": "What do you think could have happened to Filipok on the way?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why that one?”, “What would happen without it?”.",
+      "follow_up_2": "Why do you think his mother said not to go there?",
       "child_conclusion_maps_to": [
         "rule"
       ],
       "leads_to": [
         {
-          "when": "The dogs could have bitten him",
+          "when": "Because it's dangerous",
           "to": "level3a"
         },
         {
-          "when": "Nothing bad, it all turned out fine",
+          "when": "Because it isn't their garden",
           "to": "level3b"
         },
         {
@@ -68,22 +43,22 @@
       ]
     },
     {
-      "id": "go_and_tell",
-      "label": "It's OK, but he should have told his grandmother",
-      "say": "His grandmother was asleep, and Filipok slipped out quietly without telling anyone.",
-      "follow_up_1": "What do you do when you really want something and the grown-ups won't allow it?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Does that help?”, “What are the grown-ups thinking at that moment?”.",
-      "follow_up_2": "What do you think would have changed if Filipok had told his grandmother where he was going?",
+      "id": "go_out",
+      "label": "Not really, he got home safe",
+      "say": "He escaped in the end, and got home to the big fir-tree.",
+      "follow_up_1": "What aren't you allowed to do yet, though you really want to?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why aren't you allowed?”, “What do you think would happen if you did it?”.",
+      "follow_up_2": "Peter lost his jacket and his shoes, and he felt sick all evening. Do you think the lettuces were worth it?",
       "child_conclusion_maps_to": [
-        "civil"
+        "result"
       ],
       "leads_to": [
         {
-          "when": "Grandmother wouldn't have let him go",
+          "when": "No, it went badly",
           "to": "level3a"
         },
         {
-          "when": "Nobody would have worried about him",
+          "when": "Yes, it was an adventure",
           "to": "level3b"
         },
         {
@@ -94,23 +69,23 @@
     },
     {
       "id": "ask_why",
-      "label": "It depends why you break it",
-      "say": "So there are important reasons to break a rule, and unimportant ones.",
-      "open_question": "What do you mean?",
-      "follow_up_1": "What do you think is worth breaking a rule for?",
-      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Who decides that it's important enough?”, “Do you have to tell about it afterwards?”.",
-      "follow_up_2": "What do you think would happen if all children obeyed their parents only when they agreed with them?",
+      "label": "It isn't his garden",
+      "say": "Mr McGregor shouted “Stop thief!” — Peter was eating vegetables someone else had grown.",
+      "open_question": "Why does that matter?",
+      "follow_up_1": "What do you think is the difference between breaking a rule and taking something that isn't yours?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Which is worse?”, “Can it be both at once?”.",
+      "follow_up_2": "What do you think would happen if all the rabbits went into Mr McGregor's garden?",
       "child_conclusion_maps_to": [
         "universal"
       ],
       "leads_to": [
         {
-          "when": "Nothing bad",
-          "to": "level3a"
+          "when": "Nothing would be left",
+          "to": "level3b"
         },
         {
-          "when": "Nobody would listen to anybody",
-          "to": "level3b"
+          "when": "Mr McGregor would put up a fence",
+          "to": "level3a"
         },
         {
           "when": "Still thinking",
@@ -159,19 +134,15 @@
   "philosopher_conclusions": {
     "result": {
       "philosopher": "John Stuart Mill",
-      "text": "The philosophers John Stuart Mill and Jeremy Bentham thought about this. They believed you have to look at how things turned out. If someone is better off and nobody is worse off, then the action was right."
+      "text": "The philosophers John Stuart Mill and Jeremy Bentham thought about this. They believed you have to look at how things turned out: who is better off and who is worse off. Peter got home — but without his jacket and shoes, and with a tummy ache."
     },
     "rule": {
       "philosopher": "Socrates",
       "text": "Here is what the philosopher Socrates did. When he was sentenced to death, his friends offered to help him escape from prison — and he refused. He said: all my life I have lived by the laws of this city, and if I break them now, when it doesn't suit me, what will be left of them?"
     },
-    "civil": {
-      "philosopher": "Henry Thoreau",
-      "text": "The American Henry Thoreau thought about this. When he disagreed with a law, he didn't hide or play tricks: he openly refused to pay a tax and spent a night in jail for it. For him the main thing was this: if you disagree with a rule — say so openly, don't do things in secret."
-    },
     "universal": {
       "philosopher": "Immanuel Kant",
-      "text": "The philosopher Immanuel Kant suggested a test: what would happen if everyone did this? If nothing would be left of a rule once everyone broke it — then it mustn't be broken."
+      "text": "The philosopher Immanuel Kant suggested a test: what would happen if everyone did this? If all the rabbits went into the garden, there would be nothing left of it. So, Kant would say, nobody should."
     },
     "open": {
       "philosopher": "Socrates",
@@ -185,7 +156,7 @@
     "takeaways": [
       "What are rules for?",
       "Can a rule ever be broken — and for the sake of what?",
-      "Is there a difference between “breaking it and telling honestly” and “breaking it and hiding”?"
+      "Is breaking a rule wrong only if something bad happens?"
     ],
     "thought_prompt": "Let's make up one new rule for our home — and explain what it's for."
   },
@@ -245,9 +216,9 @@
   },
   "stimulus": [
     {
-      "title": "The Tale of Peter Rabbit",
+      "title": "The Tale of Benjamin Bunny",
       "author": "Beatrix Potter",
-      "why": "“Don't go into Mr McGregor's garden” — the rule is broken, and you can see exactly what it was protecting from"
+      "why": "Peter goes back into the garden to fetch his clothes — this time with his cousin"
     },
     {
       "title": "Pippi Longstocking",

@@ -6,34 +6,34 @@
   "duration_minutes": "10–15",
   "one_question_per_screen": true,
   "skill": "why",
-  "parent_setup": "“Kashtanka” is a story by Anton Chekhov about a red dog who gets lost in a big city. We read an excerpt from the beginning: Kashtanka looks for her master, freezes and whimpers. Don't worry about her: later a kind man takes her in, and at the end she finds her master. You can tell your child this after the conversation.\n\nWhat the lesson is about. Chekhov writes as if he knows what is going on inside the dog. But can we really know what an animal feels?\n\nWhat the conversation is about: how to know what another feels — an animal or a person — if you can't be in their place. Don't hurry to the ready answer “of course they feel”.\n\nIf your child asks “but how does Chekhov know that?” — that's the best question of the lesson. Ask back: “What do you think?”",
-  "intro_text": "Today's theme is how animals feel. Can you find out what a dog feels?\n\nRead aloud an excerpt from Anton Chekhov's story “Kashtanka”. Before reading, you can say in one sentence: the dog Kashtanka was out walking in town with her master, a carpenter, got frightened by a military band, ran off — and got lost. Then ask the question — the bot will suggest where to take the conversation next.",
+  "parent_setup": "“Black Beauty” by Anna Sewell (1877) is told by the horse himself. In this excerpt the young horse is being “broken in” — taught to wear a bit, a saddle and a harness — and he describes how it feels. His master is kind, so don't worry about him here.\n\nAnna Sewell wrote the book so that people would treat horses more kindly, and it really did change how many people treated them.\n\nWhat the lesson is about. The book is written as if the author knows what is going on inside the horse. But can we really know what an animal feels?\n\nWhat the conversation is about: how to know what another feels — an animal or a person — if you can't be in their place. Don't hurry to the ready answer “of course they feel”.\n\nIf your child asks “but how does the writer know that?” — that's the best question of the lesson. Ask back: “What do you think?”",
+  "intro_text": "Today's theme is whether animals feel, and how we could ever know.\n\nRead aloud an excerpt from Anna Sewell's “Black Beauty”. Before reading, you can say: this whole book is told by a horse. Then ask the question — the bot will suggest where to take the conversation next.",
   "source": {
-    "author": "Anton Chekhov",
-    "title": "Kashtanka",
-    "part": "an excerpt from the first chapter",
-    "note": "Translated by Constance Garnett (1918)."
+    "author": "Anna Sewell",
+    "title": "Black Beauty",
+    "part": "an excerpt from chapter 3, “My Breaking In”",
+    "note": "Anna Sewell's original text (1877)."
   },
-  "story": "A young dog, a reddish mongrel, between a dachshund and a “yard-dog,” very like a fox in face, was running up and down the pavement looking uneasily from side to side. From time to time she stopped and, whining and lifting first one chilled paw and then another, tried to make up her mind how it could have happened that she was lost.\n\n…\n\nShe ran across the road to the spot where she had left her master, but alas, the carpenter was no longer there. She dashed forward, then back again and ran across the road once more, but the carpenter seemed to have vanished into the earth. Kashtanka began sniffing the pavement, hoping to find her master by the scent of his tracks, but some wretch had been that way just before in new rubber goloshes, and now all delicate scents were mixed with an acute stench of india-rubber, so that it was impossible to make out anything.\n\nKashtanka ran up and down and did not find her master, and meanwhile it had got dark. The street lamps were lighted on both sides of the road, and lights appeared in the windows. Big, fluffy snowflakes were falling and painting white the pavement, the horses' backs and the cabmen's caps, and the darker the evening grew the whiter were all these objects.\n\n…\n\nWhen it got quite dark, Kashtanka was overcome by despair and horror. She huddled up in an entrance and began whining piteously. The long day's journeying with Luka Alexandritch had exhausted her, her ears and her paws were freezing, and, what was more, she was terribly hungry.",
-  "main_question": "Do you think Kashtanka really felt frightened and sad?",
+  "story": "I was now beginning to grow handsome; my coat had grown fine and soft, and was bright black. I had one white foot and a pretty white star on my forehead. I was thought very handsome; my master would not sell me till I was four years old; he said lads ought not to work like men, and colts ought not to work like horses till they were quite grown up.\n\nWhen I was four years old Squire Gordon came to look at me. He examined my eyes, my mouth, and my legs; he felt them all down; and then I had to walk and trot and gallop before him. He seemed to like me, and said, “When he has been well broken in he will do very well.” My master said he would break me in himself, as he should not like me to be frightened or hurt, and he lost no time about it, for the next day he began.\n\n…\n\nI had of course long been used to a halter and a headstall, and to be led about in the fields and lanes quietly, but now I was to have a bit and bridle; my master gave me some oats as usual, and after a good deal of coaxing he got the bit into my mouth, and the bridle fixed, but it was a nasty thing! Those who have never had a bit in their mouths cannot think how bad it feels; a great piece of cold hard steel as thick as a man’s finger to be pushed into one’s mouth, between one’s teeth, and over one’s tongue, with the ends coming out at the corner of your mouth, and held fast there by straps over your head, under your throat, round your nose, and under your chin; so that no way in the world can you get rid of the nasty hard thing; it is very bad! yes, very bad! at least I thought so; but I knew my mother always wore one when she went out, and all horses did when they were grown up; and so, what with the nice oats, and what with my master’s pats, kind words, and gentle ways, I got to wear my bit and bridle.\n\nNext came the saddle, but that was not half so bad; my master put it on my back very gently, while old Daniel held my head; he then made the girths fast under my body, patting and talking to me all the time; then I had a few oats, then a little leading about; and this he did every day till I began to look for the oats and the saddle. At length, one morning, my master got on my back and rode me round the meadow on the soft grass. It certainly did feel queer; but I must say I felt rather proud to carry my master, and as he continued to ride me a little every day I soon became accustomed to it.\n\n…\n\nAnd now having got so far, my master went on to break me to harness; there were more new things to wear. First, a stiff heavy collar just on my neck, and a bridle with great side-pieces against my eyes called blinkers, and blinkers indeed they were, for I could not see on either side, but only straight in front of me; next, there was a small saddle with a nasty stiff strap that went right under my tail; that was the crupper. I hated the crupper; to have my long tail doubled up and poked through that strap was almost as bad as the bit. I never felt more like kicking, but of course I could not kick such a good master, and so in time I got used to everything, and could do my work as well as my mother.",
+  "main_question": "Do you think Black Beauty really felt all that?",
   "branches": [
     {
       "id": "yes_feels",
       "label": "Yes",
-      "say": "She was whining, freezing and couldn't find her master — anyone would be frightened.",
-      "follow_up_1": "And how can you tell that a dog or a cat you know is sad?",
+      "say": "A cold, hard piece of steel in your mouth that you can't get rid of — anyone would hate that.",
+      "follow_up_1": "And how can you tell that a horse, a dog or a cat is unhappy?",
       "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What else could that mean?”, “Can you get it wrong?”.",
-      "follow_up_2": "How do you think Chekhov knows what Kashtanka felt?",
+      "follow_up_2": "How do you think Anna Sewell knows what Black Beauty felt?",
       "child_conclusion_maps_to": [
         "suffering"
       ],
       "leads_to": [
         {
-          "when": "He watched how dogs behave",
+          "when": "She watched horses closely",
           "to": "level3a"
         },
         {
-          "when": "He made it up",
+          "when": "She made it up",
           "to": "level3b"
         },
         {
@@ -45,20 +45,20 @@
     {
       "id": "just_habit",
       "label": "No",
-      "say": "You can't ask a dog what she feels: she can't say it in words.",
-      "follow_up_1": "And what does a dog do when she's happy?",
+      "say": "A horse can't tell anyone what it feels: it can't say it in words.",
+      "follow_up_1": "And what does a horse or a dog do when it's happy?",
       "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How do you know that's happiness?”, “Can you do that and not be happy?”.",
-      "follow_up_2": "Why do you think Kashtanka was whining, if she wasn't sad?",
+      "follow_up_2": "Black Beauty says he “never felt more like kicking”. Why do you think a horse would want to kick, if it didn't feel anything?",
       "child_conclusion_maps_to": [
         "machine"
       ],
       "leads_to": [
         {
-          "when": "She was cold and hungry",
+          "when": "The strap hurt",
           "to": "level3b"
         },
         {
-          "when": "It just happened",
+          "when": "It just happens",
           "to": "level3a"
         },
         {
@@ -70,20 +70,20 @@
     {
       "id": "cant_know",
       "label": "There's no way to know",
-      "say": "Kashtanka can't tell anyone what's going on inside her.",
+      "say": "In the book a person is writing for the horse. Only the horse knows what is really going on inside him.",
       "follow_up_1": "And how can you tell that your friend is sad?",
       "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “And if your friend doesn't show anything, how can you know?”, “Can you get it wrong?”.",
-      "follow_up_2": "How do you think Chekhov knows what Kashtanka felt?",
+      "follow_up_2": "How do you think Anna Sewell knows what Black Beauty felt?",
       "child_conclusion_maps_to": [
         "unknowable"
       ],
       "leads_to": [
         {
-          "when": "He made it up",
+          "when": "She made it up",
           "to": "level3b"
         },
         {
-          "when": "He got lost once himself",
+          "when": "She knew horses very well",
           "to": "level3a"
         },
         {
@@ -94,22 +94,22 @@
     },
     {
       "id": "different",
-      "label": "She feels, but in her own way",
-      "say": "Kashtanka, for example, looked for her master with her nose — by smell. We can't do that.",
+      "label": "He feels, but in his own way",
+      "say": "For us a bit is just a piece of metal, but for a horse it's “very bad! yes, very bad!”",
       "open_question": "What do you mean — in her own way?",
-      "follow_up_1": "What do you think a dog senses better than a person?",
+      "follow_up_1": "What do you think a horse senses differently from a person?",
       "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How did people find that out?”, “What does it mean to sense better?”.",
-      "follow_up_2": "What do you think Kashtanka felt when her master's scent disappeared?",
+      "follow_up_2": "What do you think Black Beauty felt when the blinkers stopped him seeing to the side?",
       "child_conclusion_maps_to": [
         "kinship"
       ],
       "leads_to": [
         {
-          "when": "She got scared",
+          "when": "He felt scared",
           "to": "level3a"
         },
         {
-          "when": "She got confused",
+          "when": "He got used to it",
           "to": "level3b"
         },
         {
@@ -153,7 +153,7 @@
     {
       "id": "level3v",
       "title": "An open ending",
-      "text": "A dog can't say that it hurts or that she's sad. We guess from her eyes, her tail, her voice. But nobody can look inside someone else and check what they feel. What do you think — how could you check it? And if a dog could say “I'm sad” — would we know for sure then?"
+      "text": "A horse can't say that the bit hurts or that it feels proud. We guess from its eyes, its ears, how it moves. But nobody can look inside someone else and check what they feel. What do you think — how could you check it? And if a horse could say “I'm proud” — would we know for sure then?"
     }
   ],
   "philosopher_conclusions": {
@@ -183,7 +183,7 @@
     "celebration": "A great conversation! 🎉",
     "today": "Today we talked about what animals feel.",
     "takeaways": [
-      "Can you find out what someone else feels — a dog or a person?",
+      "Can you find out what someone else feels — a horse or a person?",
       "If we don't know something, that doesn't mean it isn't there.",
       "Does it matter what animals feel, even if they can't tell us?"
     ],
