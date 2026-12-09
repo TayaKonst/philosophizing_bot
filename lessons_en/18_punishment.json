@@ -6,23 +6,24 @@
   "duration_minutes": "10–15",
   "one_question_per_screen": true,
   "skill": "objection",
-  "parent_setup": "“How the Rhinoceros Got His Skin” is one of Rudyard Kipling's “Just So Stories” (1902) — funny made-up tales about how animals got to be the way they are. A Rhinoceros with no manners eats a man's cake; a few weeks later the man gets his own back by filling the Rhinoceros's skin with cake-crumbs, and from that day every rhinoceros has folds in its skin and a bad temper.\n\nA few words from the text: a Parsee is a man from a community that lives in India; a Sloka is a short verse; The long strange place names are Kipling's joke — read them with pleasure, there's no need to explain them.\n\nWhat the conversation is about: what kind of punishment can be called fair, how punishment differs from revenge, and how “punishing” differs from “putting right”. There's a detail worth noticing: the Rhinoceros ate one cake, but every rhinoceros since has had itchy folds — even those who never took any cake. If your child notices this themselves, give them time to think about it.\n\nThe conversation may touch on your own punishments. If your child turns the conversation to you, answer honestly, without justifying yourself — including “I think I was wrong that time”. The last question of the lesson is about your punishments; if you're not ready to ask it, skip it.",
-  "intro_text": "Today's theme is punishment. When is a punishment fair, and when isn't it?\n\nRead aloud Rudyard Kipling's “How the Rhinoceros Got His Skin”. It's a funny tale — read it with a smile. Then ask the question — the bot will suggest where to take the conversation next.",
+  "parent_setup": "“The Story of a Fierce Bad Rabbit” by Beatrix Potter (1906) is a tiny picture book for the very young. A bad Rabbit snatches a good Rabbit's carrot and scratches him. Then a man with a gun mistakes the bad Rabbit for a funny bird and shoots — and the bad Rabbit runs off without his tail and whiskers.\n\nIn the book the pictures do part of the telling. Where the text says “This is what happens—” and “this is all he finds on the bench”, the pictures show the tail and whiskers left lying on the bench. If you don't have the book, say it in your own words as you read: the shot only took off the bad Rabbit's tail and whiskers.\n\nWhat the conversation is about: what kind of punishment can be called fair, whether a punishment should be the same size as the wrong, and how “punishing” differs from “putting right”. There's a detail worth noticing: nobody punished the bad Rabbit on purpose — the man didn't even know about the carrot. If your child notices this themselves, give them time to think about it. And the good Rabbit never gets his carrot back.\n\nThe conversation may touch on your own punishments. If your child turns the conversation to you, answer honestly, without justifying yourself — including “I think I was wrong that time”. The last question of the lesson is about your punishments; if you're not ready to ask it, skip it.",
+  "intro_text": "Today's theme is punishment. When is a punishment fair, and when isn't it?\n\nRead aloud Beatrix Potter's “The Story of a Fierce Bad Rabbit”. It's very short. Then ask the question — the bot will suggest where to take the conversation next.",
   "source": {
-    "author": "Rudyard Kipling",
-    "title": "How the Rhinoceros Got His Skin",
-    "part": "from the Just So Stories (1902), slightly shortened"
+    "author": "Beatrix Potter",
+    "title": "The Story of a Fierce Bad Rabbit",
+    "part": "the whole story",
+    "note": "Beatrix Potter's original text (1906)."
   },
-  "story": "Once upon a time, on an uninhabited island on the shores of the Red Sea, there lived a Parsee from whose hat the rays of the sun were reflected in more-than-oriental splendour. And the Parsee lived by the Red Sea with nothing but his hat and his knife and a cooking-stove of the kind that you must particularly never touch. And one day he took flour and water and currants and plums and sugar and things, and made himself one cake which was two feet across and three feet thick. … But just as he was going to eat it there came down to the beach from the Altogether Uninhabited Interior one Rhinoceros with a horn on his nose, two piggy eyes, and few manners. In those days the Rhinoceros’s skin fitted him quite tight. There were no wrinkles in it anywhere. He looked exactly like a Noah’s Ark Rhinoceros, but of course much bigger. All the same, he had no manners then, and he has no manners now, and he never will have any manners. He said, “How!” and the Parsee left that cake and climbed to the top of a palm tree with nothing on but his hat, from which the rays of the sun were always reflected in more-than-oriental splendour. And the Rhinoceros upset the oil-stove with his nose, and the cake rolled on the sand, and he spiked that cake on the horn of his nose, and he ate it, and he went away, waving his tail, to the desolate and Exclusively Uninhabited Interior which abuts on the islands of Mazanderan, Socotra, and Promontories of the Larger Equinox. Then the Parsee came down from his palm-tree and put the stove on its legs and recited the following Sloka, which, as you have not heard, I will now proceed to relate:\n\nThem that takes cakes\nWhich the Parsee-man bakes\nMakes dreadful mistakes.\n\nAnd there was a great deal more in that than you would think.\n\nBecause, five weeks later, there was a heat wave in the Red Sea, and everybody took off all the clothes they had. The Parsee took off his hat; but the Rhinoceros took off his skin and carried it over his shoulder as he came down to the beach to bathe. In those days it buttoned underneath with three buttons and looked like a waterproof. He said nothing whatever about the Parsee’s cake, because he had eaten it all; and he never had any manners, then, since, or henceforward. He waddled straight into the water and blew bubbles through his nose, leaving his skin on the beach.\n\nPresently the Parsee came by and found the skin, and he smiled one smile that ran all round his face two times. Then he danced three times round the skin and rubbed his hands. Then he went to his camp and filled his hat with cake-crumbs, for the Parsee never ate anything but cake, and never swept out his camp. He took that skin, and he shook that skin, and he scrubbed that skin, and he rubbed that skin just as full of old, dry, stale, tickly cake-crumbs and some burned currants as ever it could possibly hold. Then he climbed to the top of his palm-tree and waited for the Rhinoceros to come out of the water and put it on.\n\nAnd the Rhinoceros did. He buttoned it up with the three buttons, and it tickled like cake crumbs in bed. Then he wanted to scratch, but that made it worse; and then he lay down on the sands and rolled and rolled and rolled, and every time he rolled the cake crumbs tickled him worse and worse and worse. Then he ran to the palm-tree and rubbed and rubbed and rubbed himself against it. He rubbed so much and so hard that he rubbed his skin into a great fold over his shoulders, and another fold underneath, where the buttons used to be (but he rubbed the buttons off), and he rubbed some more folds over his legs. And it spoiled his temper, but it didn’t make the least difference to the cake-crumbs. They were inside his skin and they tickled. So he went home, very angry indeed and horribly scratchy; and from that day to this every rhinoceros has great folds in his skin and a very bad temper, all on account of the cake-crumbs inside.",
-  "main_question": "Do you think the Parsee was right to fill the Rhinoceros's skin with cake-crumbs?",
+  "story": "This is a fierce bad Rabbit; look at his savage whiskers, and his claws and his turned-up tail.\n\nThis is a nice gentle Rabbit. His mother has given him a carrot.\n\nThe bad Rabbit would like some carrot.\n\nHe doesn’t say “Please.” He takes it!\n\nAnd he scratches the good Rabbit very badly.\n\nThe good Rabbit creeps away, and hides in a hole. It feels sad.\n\nThis is a man with a gun.\n\nHe sees something sitting on a bench. He thinks it is a very funny bird!\n\nHe comes creeping up behind the trees.\n\nAnd then he shoots—BANG!\n\nThis is what happens—\n\nBut this is all he finds on the bench, when he rushes up with his gun.\n\nThe good Rabbit peeps out of its hole,\n\nAnd it sees the bad Rabbit tearing past—without any tail or whiskers!",
+  "main_question": "Do you think the bad Rabbit got what he deserved?",
   "branches": [
     {
       "id": "fair",
-      "label": "Yes, the Rhino ate his cake",
-      "say": "The Rhinoceros upset the stove and ate the whole cake — and didn't even say anything about it.",
-      "follow_up_1": "Who do you think could say that the Parsee was wrong? What would they say?",
-      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the Rhinoceros could say: “It was only one cake — and now I'll itch for ever!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
-      "follow_up_2": "Do you think one cake is worth itching for the rest of your life?",
+      "label": "Yes, he deserved it",
+      "say": "He took the carrot without saying “Please” and scratched the good Rabbit very badly.",
+      "follow_up_1": "Who do you think could say that the bad Rabbit didn't deserve it? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the bad Rabbit could say: “I only took one carrot — and now I've got no tail and no whiskers!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Do you think a tail and whiskers for a carrot is fair?",
       "child_conclusion_maps_to": [
         "justice"
       ],
@@ -32,7 +33,7 @@
           "to": "level3a"
         },
         {
-          "when": "Yes, he deserved it",
+          "when": "Yes, he hurt the good Rabbit",
           "to": "level3b"
         },
         {
@@ -43,21 +44,21 @@
     },
     {
       "id": "unfair",
-      "label": "No, and now all rhinos suffer",
-      "say": "The Rhinoceros ate one cake, but from that day every rhinoceros has itchy folds — even the ones who never took any cake.",
-      "follow_up_1": "Who do you think could say that the Parsee was right? What would they say?",
-      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the Parsee could say: “He took my cake and didn't even say sorry. What was I supposed to do?” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
-      "follow_up_2": "How do you think the Parsee could have punished only that one Rhinoceros?",
+      "label": "No, that's too much for a carrot",
+      "say": "He took one carrot — and lost his tail and his whiskers.",
+      "follow_up_1": "Who do you think could say that it wasn't too much? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the good Rabbit could say: “He didn't just take my carrot, he scratched me very badly!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What do you think would have been a fair punishment for him?",
       "child_conclusion_maps_to": [
-        "innocent"
+        "proportion"
       ],
       "leads_to": [
         {
-          "when": "Just tell him off",
+          "when": "Give the carrot back and say sorry",
           "to": "level3b"
         },
         {
-          "when": "He couldn't, it just turned out that way",
+          "when": "Something smaller, but still a punishment",
           "to": "level3a"
         },
         {
@@ -68,21 +69,21 @@
     },
     {
       "id": "no_point",
-      "label": "It's pointless, he won't change",
-      "say": "The story says the Rhinoceros never had any manners — “then, since, or henceforward”. The crumbs didn't teach him anything.",
-      "follow_up_1": "Who do you think could say that punishing him was necessary after all? What would they say?",
-      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “If nobody stops him, he'll come back and eat the next cake too.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
-      "follow_up_2": "What do you think the Rhinoceros understood when the crumbs began to tickle?",
+      "label": "Nobody punished him, it just happened",
+      "say": "The man didn't know anything about the carrot — he thought the bad Rabbit was a funny bird.",
+      "follow_up_1": "Who do you think could say that it was a punishment all the same? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “If he hadn't been so bad, he'd have been at home, not sitting on that bench.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Do you think the bad Rabbit will stop taking other people's carrots now?",
       "child_conclusion_maps_to": [
-        "repair"
+        "deterrence"
       ],
       "leads_to": [
         {
-          "when": "That he shouldn't take cakes",
+          "when": "Yes, he got a fright",
           "to": "level3b"
         },
         {
-          "when": "Nothing, he just got angry",
+          "when": "No, he doesn't know why it happened",
           "to": "level3a"
         },
         {
@@ -93,21 +94,21 @@
     },
     {
       "id": "find_guilty",
-      "label": "So nobody takes his cakes again",
-      "say": "The Parsee even made up a rhyme: “Them that takes cakes which the Parsee-man bakes makes dreadful mistakes.”",
-      "follow_up_1": "Who do you think could say that this won't help? What would they say?",
-      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “The Rhinoceros is just angrier now — and the other animals don't even know why he itches.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
-      "follow_up_2": "Do you think the other animals will be afraid to take the Parsee's cakes now?",
+      "label": "The good Rabbit should get his carrot back",
+      "say": "The bad Rabbit ran off, but the good Rabbit is still hurt and still has no carrot.",
+      "follow_up_1": "Who do you think could say that getting the carrot back isn't enough? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “If he only has to give it back, he'll just take it again tomorrow.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What else do you think the bad Rabbit could do to put things right?",
       "child_conclusion_maps_to": [
-        "deterrence"
+        "repair"
       ],
       "leads_to": [
         {
-          "when": "Yes, they'll have heard",
+          "when": "Say sorry",
           "to": "level3b"
         },
         {
-          "when": "No, they won't even know",
+          "when": "Nothing — the scratches still hurt",
           "to": "level3a"
         },
         {
@@ -135,15 +136,15 @@
   "level3": [
     {
       "id": "level3a",
-      "title": "Everyone was punished",
-      "question": "One Rhinoceros ate the cake, and now every rhinoceros has folds in its skin. It happens at school too: one person misbehaves, and the whole class is punished. Why do you think a teacher does that?",
+      "title": "How big should a punishment be?",
+      "question": "The bad Rabbit took one carrot and lost his tail and whiskers. Who do you think should decide how big a punishment should be?",
       "follow_up": "And is there a punishment after which things only get worse?",
       "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
     },
     {
       "id": "level3b",
       "title": "If he had said sorry",
-      "question": "Imagine the Rhinoceros came back and said to the Parsee: “I'm sorry I ate your cake.” What do you think the Parsee should have done then?",
+      "question": "Imagine the bad Rabbit came back and said to the good Rabbit: “I'm sorry I took your carrot and scratched you.” What do you think the good Rabbit should do then?",
       "reveal": "How do you think “punishing” is different from “helping someone put things right”?"
     },
     {
@@ -153,31 +154,31 @@
     }
   ],
   "philosopher_conclusions": {
-    "innocent": {
-      "philosopher": "Immanuel Kant",
-      "text": "The philosopher Immanuel Kant thought about this. He believed a person must never be used as a means to someone else's end. And making the innocent suffer along with the guilty one — like all the rhinoceroses who never took any cake — is exactly that kind of case.",
-      "objection": "Someone could object: the Parsee didn't plan to punish all the rhinoceroses — it just turned out that way. Is he really to blame for that?"
-    },
     "deterrence": {
       "philosopher": "Jeremy Bentham",
-      "text": "The philosopher Jeremy Bentham reasoned like this: punishment is itself an evil, and the only thing that can justify it is that it prevents a bigger evil — for example, that nobody takes cakes any more. Though he would have asked the Parsee: are you sure it will help?",
-      "objection": "Someone could object: the Rhinoceros never had any manners and never will. If a punishment changes nothing, what is it for?"
+      "text": "The philosopher Jeremy Bentham reasoned like this: punishment is itself an evil, and the only thing that can justify it is that it prevents a bigger evil — for example, that the bad Rabbit stops taking carrots. But if he doesn't even know why it happened, will it help?",
+      "objection": "Someone could object: whether or not it helps, the bad Rabbit hurt someone. Shouldn't something happen to him anyway?"
     },
     "repair": {
       "philosopher": "Plato",
       "text": "The philosopher Plato wrote that punishment should heal, not take revenge. He compared it to medicine: bitter, unpleasant, but needed so that a person gets better, not worse.",
-      "objection": "Someone could object: if nobody punishes the Rhinoceros at all, he'll decide he can take anything, and will go on taking cakes."
+      "objection": "Someone could object: if all he has to do is give the carrot back, he'll decide he can take anything, and just give it back if he's caught."
     },
     "justice": {
       "philosopher": "Aristotle",
       "text": "Aristotle thought about this. He said that justice is when everyone gets what their deeds deserve. And if someone gets what they don't deserve, that isn't justice any more, whatever you call it.",
-      "objection": "Someone could object: the Rhinoceros ate one cake, and now he'll itch for the rest of his life. Is that really what his deed deserved?"
+      "objection": "Someone could object: the bad Rabbit took one carrot and lost his tail for ever. Is that really what his deed deserved?"
     },
     "open": {
       "philosopher": "Seneca",
       "text": "The philosopher Seneca wrote a whole book about anger. He advised never to punish in the heat of the moment: while you're angry, it's better to wait and cool down. Whoever punishes in anger is more often thinking not about how to put things right, but about how to get their own back."
     },
-    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇",
+    "proportion": {
+      "philosopher": "Cesare Beccaria",
+      "text": "The Italian thinker Cesare Beccaria wrote a famous book about punishments. He said a punishment should be the right size for the wrong: not much bigger, and not much smaller. Otherwise it stops being fair and just becomes cruel.",
+      "objection": "Someone could object: but how do you measure it? Who can say how many whiskers a carrot is worth?"
+    }
   },
   "closing": {
     "celebration": "A great conversation! 🎉",
@@ -215,6 +216,11 @@
         "name": "Jeremy Bentham",
         "years": "1748–1832",
         "idea": "Punishment is itself an evil and is justified only by preventing a greater evil. The whole modern debate about effectiveness starts here."
+      },
+      {
+        "name": "Cesare Beccaria",
+        "years": "1738–1794",
+        "idea": "On Crimes and Punishments (1764): a punishment must be proportionate to the crime, certain rather than severe, and never crueller than needed to prevent harm."
       }
     ],
     "modern_applications": [
@@ -246,14 +252,14 @@
   },
   "stimulus": [
     {
+      "title": "The Tale of Two Bad Mice",
+      "author": "Beatrix Potter",
+      "why": "Two mice smash up a dolls' house — and then try to put things right"
+    },
+    {
       "title": "The Fisherman and His Wife",
       "author": "the Brothers Grimm",
       "why": "The wife asks for more and more — and in the end they're back in their old hovel. Was that fair to the fisherman?"
-    },
-    {
-      "title": "Mother Holle",
-      "author": "the Brothers Grimm",
-      "why": "A reward for one sister and a punishment for the other — but is it fair?"
     }
   ]
 }

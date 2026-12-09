@@ -6,35 +6,35 @@
   "duration_minutes": "15–20",
   "one_question_per_screen": true,
   "skill": "example",
-  "parent_setup": "“Three Men in a Boat” by Jerome K. Jerome (1889) is one of the funniest books in English. In this excerpt from the first chapter the narrator goes to the library to read about his hay fever, starts leafing through a medical book — and by the end is sure he has every disease in it except one, “housemaid's knee” (a swelling of the knee people used to get from kneeling to scrub floors).\n\nA few words from the text: a “patent medicine advertisement” is an advert for ready-made pills; the British Museum had a big reading room where anyone could read books; St Vitus's Dance, ague, Bright's disease and zymosis are old names for illnesses — your child doesn't need to know what they are, that's part of the joke.\n\nWhat the conversation is about: what in worry depends on us and what doesn't, and which bad things really happen and which happen only in our heads.\n\nThis is a lesson about worry as an ordinary human state. If your child's anxiety is constant and gets in the way of sleeping and eating — that's a reason to see a doctor, not a topic for a philosophical conversation.",
-  "intro_text": "Today's theme is worry. What do you do when a thought just won't let go?\n\nRead aloud an excerpt from Jerome K. Jerome's “Three Men in a Boat”. It's a funny story — read it with a smile. Then ask the question — the bot will suggest where to take the conversation next.",
+  "parent_setup": "This is an excerpt from Lewis Carroll's “Through the Looking-Glass” (1871), the second book about Alice. In the Looking-Glass world the White Queen “lives backwards”: she remembers things before they happen. So she screams about pricking her finger before she has pricked it — and when it finally happens, she doesn't scream at all: “I've done all the screaming already.”\n\nWhat the conversation is about: what in worry depends on us and what doesn't, and which bad things really happen and which happen only in our heads. The Queen is a funny picture of something very human: suffering in advance.\n\nA detail worth knowing: a little later in the same chapter the Queen gives Alice advice on how not to cry — “Consider anything, only don't cry! … nobody can do two things at once.” If the conversation turns to how to stop worrying, you can tell your child about it.\n\nThis is a lesson about worry as an ordinary human state. If your child's anxiety is constant and gets in the way of sleeping and eating — that's a reason to see a doctor, not a topic for a philosophical conversation.",
+  "intro_text": "Today's theme is worry. What do you do when a thought just won't let go?\n\nRead aloud an excerpt from Lewis Carroll's “Through the Looking-Glass”. Before reading, you can say: Alice has gone through the mirror into a world where everything is back to front, and she meets the White Queen there. It's a funny scene — read it with a smile. Then ask the question — the bot will suggest where to take the conversation next.",
   "source": {
-    "author": "Jerome K. Jerome",
-    "title": "Three Men in a Boat",
-    "part": "an excerpt from the first chapter",
-    "note": "Jerome K. Jerome's original text (1889)."
+    "author": "Lewis Carroll",
+    "title": "Through the Looking-Glass",
+    "part": "an excerpt from chapter 5, “Wool and Water”",
+    "note": "Lewis Carroll's original text (1871)."
   },
-  "story": "It is a most extraordinary thing, but I never read a patent medicine advertisement without being impelled to the conclusion that I am suffering from the particular disease therein dealt with in its most virulent form. The diagnosis seems in every case to correspond exactly with all the sensations that I have ever felt.\n\nI remember going to the British Museum one day to read up the treatment for some slight ailment of which I had a touch—hay fever, I fancy it was. I got down the book, and read all I came to read; and then, in an unthinking moment, I idly turned the leaves, and began to indolently study diseases, generally. I forget which was the first distemper I plunged into—some fearful, devastating scourge, I know—and, before I had glanced half down the list of “premonitory symptoms,” it was borne in upon me that I had fairly got it.\n\nI sat for awhile, frozen with horror; and then, in the listlessness of despair, I again turned over the pages. I came to typhoid fever—read the symptoms—discovered that I had typhoid fever, must have had it for months without knowing it—wondered what else I had got; turned up St. Vitus’s Dance—found, as I expected, that I had that too,—began to get interested in my case, and determined to sift it to the bottom, and so started alphabetically—read up ague, and learnt that I was sickening for it, and that the acute stage would commence in about another fortnight. Bright’s disease, I was relieved to find, I had only in a modified form, and, so far as that was concerned, I might live for years. Cholera I had, with severe complications; and diphtheria I seemed to have been born with. I plodded conscientiously through the twenty-six letters, and the only malady I could conclude I had not got was housemaid’s knee.\n\nI felt rather hurt about this at first; it seemed somehow to be a sort of slight. Why hadn’t I got housemaid’s knee? Why this invidious reservation? After a while, however, less grasping feelings prevailed. I reflected that I had every other known malady in the pharmacology, and I grew less selfish, and determined to do without housemaid’s knee. Gout, in its most malignant stage, it would appear, had seized me without my being aware of it; and zymosis I had evidently been suffering with from boyhood. There were no more diseases after zymosis, so I concluded there was nothing else the matter with me.\n\n…\n\nThen I wondered how long I had to live. I tried to examine myself. I felt my pulse. I could not at first feel any pulse at all. Then, all of a sudden, it seemed to start off. I pulled out my watch and timed it. I made it a hundred and forty-seven to the minute. I tried to feel my heart. I could not feel my heart. It had stopped beating. I have since been induced to come to the opinion that it must have been there all the time, and must have been beating, but I cannot account for it. I patted myself all over my front, from what I call my waist up to my head, and I went a bit round each side, and a little way up the back. But I could not feel or hear anything. I tried to look at my tongue. I stuck it out as far as ever it would go, and I shut one eye, and tried to examine it with the other. I could only see the tip, and the only thing that I could gain from that was to feel more certain than before that I had scarlet fever.\n\nI had walked into that reading-room a happy, healthy man. I crawled out a decrepit wreck.",
-  "main_question": "What do you think could help him?",
+  "story": "“That’s the effect of living backwards,” the Queen said kindly: “it always makes one a little giddy at first—”\n\n“Living backwards!” Alice repeated in great astonishment. “I never heard of such a thing!”\n\n“—but there’s one great advantage in it, that one’s memory works both ways.”\n\n“I’m sure mine only works one way,” Alice remarked. “I can’t remember things before they happen.”\n\n“It’s a poor sort of memory that only works backwards,” the Queen remarked.\n\n…\n\nAlice was just beginning to say “There’s a mistake somewhere—,” when the Queen began screaming so loud that she had to leave the sentence unfinished. “Oh, oh, oh!” shouted the Queen, shaking her hand about as if she wanted to shake it off. “My finger’s bleeding! Oh, oh, oh, oh!”\n\nHer screams were so exactly like the whistle of a steam-engine, that Alice had to hold both her hands over her ears.\n\n“What is the matter?” she said, as soon as there was a chance of making herself heard. “Have you pricked your finger?”\n\n“I haven’t pricked it yet,” the Queen said, “but I soon shall—oh, oh, oh!”\n\n“When do you expect to do it?” Alice asked, feeling very much inclined to laugh.\n\n“When I fasten my shawl again,” the poor Queen groaned out: “the brooch will come undone directly. Oh, oh!” As she said the words the brooch flew open, and the Queen clutched wildly at it, and tried to clasp it again.\n\n“Take care!” cried Alice. “You’re holding it all crooked!” And she caught at the brooch; but it was too late: the pin had slipped, and the Queen had pricked her finger.\n\n“That accounts for the bleeding, you see,” she said to Alice with a smile. “Now you understand the way things happen here.”\n\n“But why don’t you scream now?” Alice asked, holding her hands ready to put over her ears again.\n\n“Why, I’ve done all the screaming already,” said the Queen. “What would be the good of having it all over again?”",
+  "main_question": "What do you think could help the White Queen?",
   "branches": [
     {
       "id": "sleep",
-      "label": "Close the book and forget it",
-      "say": "He only came to read about hay fever — and then he just couldn't stop.",
+      "label": "Stop thinking about it in advance",
+      "say": "She hasn't even pricked her finger yet — and she's already screaming.",
       "open_question": "Why would that help?",
       "follow_up_1": "Can you remember a time when a thought wouldn't leave your head, though you really wanted to forget it?",
       "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you just manage to forget about something?” If your child can't think of an example, offer one of your own: try, right now, not to think about a white bear for one minute. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "Why do you think he became sure he had all those illnesses?",
+      "follow_up_2": "Why do you think the Queen screamed before it had happened?",
       "child_conclusion_maps_to": [
         "control"
       ],
       "leads_to": [
         {
-          "when": "The book described them",
+          "when": "She knew it would happen",
           "to": "level3b"
         },
         {
-          "when": "He worked himself up",
+          "when": "She worked herself up",
           "to": "level3a"
         },
         {
@@ -45,22 +45,22 @@
     },
     {
       "id": "prepare",
-      "label": "Go to the doctor",
-      "say": "A doctor can check properly — not by looking at the tip of your own tongue with one eye.",
+      "label": "Fasten the brooch carefully",
+      "say": "Alice saw it straight away: “You're holding it all crooked!”",
       "open_question": "Why would that help?",
-      "follow_up_1": "Can you give an example of when checking something really helped you calm down?",
-      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you check and still don't feel calmer?” If your child can't think of an example, offer one of your own: some people check three times that the door is locked — and still worry. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "What do you think the doctor will say to him?",
+      "follow_up_1": "Can you give an example of when doing something about it really helped you calm down?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you do everything right and still worry?” If your child can't think of an example, offer one of your own: some people check three times that the door is locked — and still worry. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think the Queen would have pricked her finger if she hadn't been in such a state?",
       "child_conclusion_maps_to": [
         "action"
       ],
       "leads_to": [
         {
-          "when": "That he's perfectly healthy",
+          "when": "No, she was flustered",
           "to": "level3a"
         },
         {
-          "when": "That he really is ill",
+          "when": "Yes, it was bound to happen",
           "to": "level3b"
         },
         {
@@ -72,22 +72,22 @@
     {
       "id": "worst_case",
       "label": "Imagine the worst",
-      "say": "He's already imagined every illness there is. And yet he walked into that room a happy, healthy man.",
+      "say": "The worst thing here is a pricked finger. It hurts a little, and then it passes.",
       "open_question": "Why would that help?",
       "follow_up_1": "Can you remember when a small trouble seemed huge?",
       "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you imagine the worst — and feel calmer?” If your child can't think of an example, offer one of your own: it's scary to answer in front of the class, and then it turns out nothing terrible happened. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "What do you think really changed in him while he was reading?",
+      "follow_up_2": "The Queen said she'd “done all the screaming already”. Do you think worrying in advance makes things easier afterwards?",
       "child_conclusion_maps_to": [
         "premeditatio"
       ],
       "leads_to": [
         {
-          "when": "Nothing — he only scared himself",
-          "to": "level3b"
+          "when": "Yes, she didn't scream afterwards",
+          "to": "level3a"
         },
         {
-          "when": "He got tired and frightened",
-          "to": "level3a"
+          "when": "No, she just suffered for longer",
+          "to": "level3b"
         },
         {
           "when": "Still thinking",
@@ -98,21 +98,21 @@
     {
       "id": "tell_someone",
       "label": "Tell someone",
-      "say": "When you tell someone, it often gets easier.",
+      "say": "Alice was right there beside her — and even tried to help.",
       "open_question": "Why would that help?",
       "follow_up_1": "Can you give an example of when telling someone about a worry helped?",
       "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you tell someone and it doesn't get easier?” If your child can't think of an example, offer one of your own: before a test you share it with a friend — and worrying together isn't so scary. Don't judge the answer: you can ask clarifying questions.",
-      "follow_up_2": "What do you think a good friend would say to him?",
+      "follow_up_2": "What do you think a good friend would say to the Queen?",
       "child_conclusion_maps_to": [
         "shared"
       ],
       "leads_to": [
         {
-          "when": "“You're fine, stop reading”",
+          "when": "“Don't worry, it's only a pin”",
           "to": "level3a"
         },
         {
-          "when": "“Go and see a doctor”",
+          "when": "“Let me fasten it for you”",
           "to": "level3b"
         },
         {
@@ -142,14 +142,14 @@
       "id": "level3a",
       "title": "Two piles",
       "say": "Some people, when they're worried, sort their worries into two piles: what they can do something about themselves, and what doesn't depend on them.",
-      "question": "What do you think in this story depends on him, and what doesn't?",
+      "question": "What do you think in this story depends on the Queen, and what doesn't?",
       "follow_up": "And what should we do with what doesn't depend on us?",
       "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
     },
     {
       "id": "level3b",
-      "title": "Only in his head",
-      "question": "He couldn't feel his heart and decided it had stopped beating. What do you think in that really happened, and what happened only in his head?",
+      "title": "Screaming in advance",
+      "question": "The Queen screams about something that hasn't happened yet. What do you think in that really happens, and what happens only in her head?",
       "reveal": "How do you think you can help yourself when the scary thing is happening only in your head?"
     },
     {
