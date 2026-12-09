@@ -1,0 +1,267 @@
+{
+  "lesson_id": "boredom",
+  "title": "I'm Bored",
+  "age_group": "5-8",
+  "theme": "boredom and empty time",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "example",
+  "parent_setup": "In this excerpt Alice is first sitting on the bank, bored: she has nothing at all to do. That's why this is a conversation about boredom.\n\nWhat the conversation is about: whether being bored is good or bad — and what happens to us and our thoughts when we have nothing to do. The answer “boredom is bad” is just as legitimate here as “it's good”.\n\nThe moral “be bored and a miracle will happen” has nothing to do with it. What matters is something else: a busy Alice wouldn't have noticed the Rabbit, and a sleepy one at first wasn't even surprised. When we let ourselves be a little bored, we may see something interesting. And if we're busy all the time, we may miss a lot of the unexpected.",
+  "intro_text": "Today's theme is boredom.\n\nRead aloud the beginning of “Alice's Adventures in Wonderland”. This tale begins with a girl who has nothing to do. Then ask the question — the bot will suggest where to take the conversation next.\n\nIf you have “Alice” at home, read from your own book: the questions work with any edition.",
+  "story": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversations?”\n\nSo she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.\n\nThere was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!” (when she thought it over afterwards, it occurred to her that she ought to have wondered at this, but at the time it all seemed quite natural); but when the Rabbit actually took a watch out of its waistcoat-pocket, and looked at it, and then hurried on, Alice started to her feet, for it flashed across her mind that she had never before seen a rabbit with either a waistcoat-pocket, or a watch to take out of it, and burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole under the hedge.",
+  "main_question": "Alice was bored on the bank. Do you think boredom is bad or good?",
+  "branches": [
+    {
+      "id": "bad",
+      "label": "Bad",
+      "say": "Boredom is when things aren't interesting or fun. Alice was bored: nothing to do, and no pictures or conversations in the book.",
+      "follow_up_1": "Can you remember a time when you were bored — and it was bad?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is it ever boring but not bad?” If your child can't think of an example, offer one of your own: waiting in a queue with nothing to do, you sometimes notice something funny. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think Alice would have run after the Rabbit if she hadn't been bored?",
+      "child_conclusion_maps_to": [
+        "unpleasant"
+      ],
+      "leads_to": [
+        {
+          "when": "No, she wouldn't even have noticed",
+          "to": "level3a"
+        },
+        {
+          "when": "She'd have run anyway",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "good",
+      "label": "Good",
+      "say": "Alice was bored, and then a whole adventure happened to her.",
+      "follow_up_1": "Can you remember a time when being bored ended in something interesting?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is it ever boring and nothing good comes of it?” If your child can't think of an example, offer one of your own: sometimes out of boredom you make up a new game. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think the adventure happened because of the boredom, or was it just a coincidence?",
+      "child_conclusion_maps_to": [
+        "source"
+      ],
+      "leads_to": [
+        {
+          "when": "Because of the boredom",
+          "to": "level3a"
+        },
+        {
+          "when": "Just a coincidence",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "fill_it",
+      "label": "If you're bored, you should do something",
+      "say": "Lots of people do that. Alice was also wondering what to do: maybe make a daisy-chain.",
+      "follow_up_1": "Can you give an example of the best thing to do when you're bored?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you do something and you're still bored?” If your child can't think of an example, offer one of your own: you put on a cartoon and it isn't interesting. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "If Alice had found something to do straight away, what do you think would have happened when the Rabbit ran past?",
+      "child_conclusion_maps_to": [
+        "escape"
+      ],
+      "leads_to": [
+        {
+          "when": "She wouldn't have noticed, she'd be busy",
+          "to": "level3a"
+        },
+        {
+          "when": "She'd have noticed and run anyway",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "depends",
+      "label": "It depends on the kind of boredom",
+      "say": "There are different kinds of boredom. At first Alice was so sleepy that she wasn't even surprised by a talking Rabbit. And then she suddenly jumped up and ran after it.",
+      "open_question": "What do you mean?",
+      "follow_up_1": "Can you give an example of the kind of boredom you get?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is there a completely different kind of boredom, not like that one?” If your child can't think of an example, offer one of your own: one kind is sleepy, when you don't feel like anything, and another is when you're waiting for something and can't wait any longer. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Why do you think Alice wasn't surprised at first, and then jumped up?",
+      "child_conclusion_maps_to": [
+        "own_time"
+      ],
+      "leads_to": [
+        {
+          "when": "She saw the watch — it got interesting",
+          "to": "level3a"
+        },
+        {
+          "when": "She was sleepy, and then she woke up",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "The White Rabbit",
+      "say": "It happens: you're waiting in a queue without a phone and suddenly notice something you usually don't see. For example, what funny hats the people around you are wearing.",
+      "question": "What do you notice when you have nothing to do?",
+      "follow_up": "Why do you think that happens?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "Empty time",
+      "say": "There are days that are busy from morning till night, without a single free minute. By the evening your head feels empty: nothing of your own comes to mind.",
+      "question": "What do you think disappears when there isn't a single free minute?",
+      "reveal": "What do you think your head can come up with when it has nothing to do?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "Some people think boredom is a really bad thing. Others think everything new comes out of it: games, inventions, thoughts. What do you think — who is right?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "unpleasant": {
+      "philosopher": "Arthur Schopenhauer",
+      "text": "The philosopher Arthur Schopenhauer thought about this. He wrote that life swings between two unpleasant things: while you want something, you suffer, and as soon as you get it, you're bored."
+    },
+    "source": {
+      "philosopher": "Bertrand Russell",
+      "text": "The philosopher Bertrand Russell thought about this. He wrote that a child who is never left to be bored will grow up into someone who has nothing to invent. He called being able to bear empty time one of the most important skills."
+    },
+    "escape": {
+      "philosopher": "Blaise Pascal",
+      "text": "The philosopher Blaise Pascal noticed that people keep themselves busy all the time, just so as not to be left alone with themselves. He called it diversion — and believed that most troubles come from it."
+    },
+    "own_time": {
+      "philosopher": "Søren Kierkegaard",
+      "text": "The philosopher Søren Kierkegaard thought about this. He told apart two kinds of boredom. Empty boredom, he wrote, destroys, while the kind in which you stay with yourself is the opposite — everything interesting is born from it."
+    },
+    "open": {
+      "philosopher": "Michel de Montaigne",
+      "text": "The philosopher Michel de Montaigne said that the hardest skill in the world is to belong to yourself. Being bored, it seems, is exactly how you learn it."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about boredom.",
+    "takeaways": [
+      "Is it bad or good to be bored?",
+      "What does your head notice and come up with when it has nothing to do?",
+      "Should you fill boredom with something straight away?"
+    ],
+    "thought_prompt": "Let's agree: at the weekend, half an hour when neither of us has anything to do and no screens. We'll see what we come up with."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Blaise Pascal",
+        "years": "1623–1662",
+        "idea": "Diversion as an escape from yourself: people fill every minute just so as not to be left alone with their own thoughts."
+      },
+      {
+        "name": "Arthur Schopenhauer",
+        "years": "1788–1860",
+        "idea": "Life swings between suffering and boredom: desire torments, satisfaction empties."
+      },
+      {
+        "name": "Søren Kierkegaard",
+        "years": "1813–1855",
+        "idea": "He distinguished empty boredom, which destroys, from the kind that becomes a source of creativity. In Either/Or his aesthete calls boredom the root of all evil."
+      },
+      {
+        "name": "Bertrand Russell",
+        "years": "1872–1970",
+        "idea": "In The Conquest of Happiness: a child develops better if their life isn't entirely filled with entertainment. He called the capacity to endure boredom a condition of a productive life."
+      },
+      {
+        "name": "Michel de Montaigne",
+        "years": "1533–1592",
+        "idea": "“The greatest thing in the world is to know how to belong to oneself.” Being able to stay in empty time is exactly that skill."
+      }
+    ],
+    "modern_applications": [
+      "A screen in the queue and in the car removes exactly those empty gaps in which children's inventions used to be born.",
+      "Research on boredom and creativity shows that after a boring task people come up with more unusual solutions.",
+      "“I'm bored” from a child is often not a request for entertainment but a request for attention. It's worth checking first what exactly they're asking for."
+    ],
+    "videos": [
+      {
+        "title": "You Need to Be Bored. Here is Why.",
+        "url": "https://www.youtube.com/watch?v=orQKfIXMiA8",
+        "audience": "parent",
+        "duration": "Harvard Business Review",
+        "lang": "en"
+      },
+      {
+        "title": "What Boredom Teaches Us — James Danckert",
+        "url": "https://www.youtube.com/watch?v=ncIwhKk3smM",
+        "audience": "parent",
+        "duration": "TEDx, a boredom researcher",
+        "lang": "en"
+      },
+      {
+        "title": "The Benefits of Boredom — Cindy Foley",
+        "url": "https://www.youtube.com/watch?v=ckxiJDnlmeA",
+        "audience": "parent",
+        "duration": "TEDx",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Bertrand Russell. The Conquest of Happiness — the chapter on boredom and excitement",
+      "Blaise Pascal. Pensées — the fragments on diversion",
+      "Lars Svendsen. A Philosophy of Boredom — a whole book on exactly this",
+      "Søren Kierkegaard. Either/Or — the section “The Rotation of Crops”, on boredom, seriously and with irony"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Phantom Tollbooth",
+      "author": "Norton Juster",
+      "why": "Milo is bored with absolutely everything — until a tollbooth appears in his room"
+    },
+    {
+      "title": "Telephone Tales",
+      "author": "Gianni Rodari",
+      "why": "Very short stories that are themselves about making things up"
+    }
+  ],
+  "source": {
+    "author": "Lewis Carroll",
+    "title": "Alice's Adventures in Wonderland",
+    "part": "the beginning of the first chapter",
+    "note": "Lewis Carroll's original text (1865)."
+  }
+}

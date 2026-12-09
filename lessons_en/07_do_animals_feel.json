@@ -1,0 +1,259 @@
+{
+  "lesson_id": "do_animals_feel",
+  "title": "Do Animals Feel?",
+  "age_group": "5-8",
+  "theme": "other minds",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "why",
+  "parent_setup": "“Kashtanka” is a story by Anton Chekhov about a red dog who gets lost in a big city. We read an excerpt from the beginning: Kashtanka looks for her master, freezes and whimpers. Don't worry about her: later a kind man takes her in, and at the end she finds her master. You can tell your child this after the conversation.\n\nWhat the lesson is about. Chekhov writes as if he knows what is going on inside the dog. But can we really know what an animal feels?\n\nWhat the conversation is about: how to know what another feels — an animal or a person — if you can't be in their place. Don't hurry to the ready answer “of course they feel”.\n\nIf your child asks “but how does Chekhov know that?” — that's the best question of the lesson. Ask back: “What do you think?”",
+  "intro_text": "Today's theme is how animals feel. Can you find out what a dog feels?\n\nRead aloud an excerpt from Anton Chekhov's story “Kashtanka”. Before reading, you can say in one sentence: the dog Kashtanka was out walking in town with her master, a carpenter, got frightened by a military band, ran off — and got lost. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Anton Chekhov",
+    "title": "Kashtanka",
+    "part": "an excerpt from the first chapter",
+    "note": "Translated by Constance Garnett (1918)."
+  },
+  "story": "A young dog, a reddish mongrel, between a dachshund and a “yard-dog,” very like a fox in face, was running up and down the pavement looking uneasily from side to side. From time to time she stopped and, whining and lifting first one chilled paw and then another, tried to make up her mind how it could have happened that she was lost.\n\n…\n\nShe ran across the road to the spot where she had left her master, but alas, the carpenter was no longer there. She dashed forward, then back again and ran across the road once more, but the carpenter seemed to have vanished into the earth. Kashtanka began sniffing the pavement, hoping to find her master by the scent of his tracks, but some wretch had been that way just before in new rubber goloshes, and now all delicate scents were mixed with an acute stench of india-rubber, so that it was impossible to make out anything.\n\nKashtanka ran up and down and did not find her master, and meanwhile it had got dark. The street lamps were lighted on both sides of the road, and lights appeared in the windows. Big, fluffy snowflakes were falling and painting white the pavement, the horses' backs and the cabmen's caps, and the darker the evening grew the whiter were all these objects.\n\n…\n\nWhen it got quite dark, Kashtanka was overcome by despair and horror. She huddled up in an entrance and began whining piteously. The long day's journeying with Luka Alexandritch had exhausted her, her ears and her paws were freezing, and, what was more, she was terribly hungry.",
+  "main_question": "Do you think Kashtanka really felt frightened and sad?",
+  "branches": [
+    {
+      "id": "yes_feels",
+      "label": "Yes",
+      "say": "She was whining, freezing and couldn't find her master — anyone would be frightened.",
+      "follow_up_1": "And how can you tell that a dog or a cat you know is sad?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What else could that mean?”, “Can you get it wrong?”.",
+      "follow_up_2": "How do you think Chekhov knows what Kashtanka felt?",
+      "child_conclusion_maps_to": [
+        "suffering"
+      ],
+      "leads_to": [
+        {
+          "when": "He watched how dogs behave",
+          "to": "level3a"
+        },
+        {
+          "when": "He made it up",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "just_habit",
+      "label": "No",
+      "say": "You can't ask a dog what she feels: she can't say it in words.",
+      "follow_up_1": "And what does a dog do when she's happy?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How do you know that's happiness?”, “Can you do that and not be happy?”.",
+      "follow_up_2": "Why do you think Kashtanka was whining, if she wasn't sad?",
+      "child_conclusion_maps_to": [
+        "machine"
+      ],
+      "leads_to": [
+        {
+          "when": "She was cold and hungry",
+          "to": "level3b"
+        },
+        {
+          "when": "It just happened",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "cant_know",
+      "label": "There's no way to know",
+      "say": "Kashtanka can't tell anyone what's going on inside her.",
+      "follow_up_1": "And how can you tell that your friend is sad?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “And if your friend doesn't show anything, how can you know?”, “Can you get it wrong?”.",
+      "follow_up_2": "How do you think Chekhov knows what Kashtanka felt?",
+      "child_conclusion_maps_to": [
+        "unknowable"
+      ],
+      "leads_to": [
+        {
+          "when": "He made it up",
+          "to": "level3b"
+        },
+        {
+          "when": "He got lost once himself",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "different",
+      "label": "She feels, but in her own way",
+      "say": "Kashtanka, for example, looked for her master with her nose — by smell. We can't do that.",
+      "open_question": "What do you mean — in her own way?",
+      "follow_up_1": "What do you think a dog senses better than a person?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How did people find that out?”, “What does it mean to sense better?”.",
+      "follow_up_2": "What do you think Kashtanka felt when her master's scent disappeared?",
+      "child_conclusion_maps_to": [
+        "kinship"
+      ],
+      "leads_to": [
+        {
+          "when": "She got scared",
+          "to": "level3a"
+        },
+        {
+          "when": "She got confused",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "How to tell someone is sad",
+      "say": "Sometimes a person is sad and doesn't tell anyone. But the people close to them notice anyway.",
+      "question": "How do you think people find out that someone else is sad?",
+      "follow_up": "And can you get it wrong and not notice?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "The bat",
+      "question": "A bat sees with its ears: it squeaks and listens to the echo. What do you think it's like — to see with sound?",
+      "follow_up": "Do you think you can find out what a bat feels?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "A dog can't say that it hurts or that she's sad. We guess from her eyes, her tail, her voice. But nobody can look inside someone else and check what they feel. What do you think — how could you check it? And if a dog could say “I'm sad” — would we know for sure then?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "suffering": {
+      "philosopher": "Jeremy Bentham",
+      "text": "The philosopher Jeremy Bentham said this about animals: the question is not whether they can reason, nor whether they can talk, but whether they can suffer. Much of today's care for animals began with this thought."
+    },
+    "machine": {
+      "philosopher": "René Descartes",
+      "text": "The philosopher René Descartes thought about this. He believed animals are built like clever machines — like clockwork. Today almost no scientist agrees with him, but he asked an important question: how could you check it at all?"
+    },
+    "unknowable": {
+      "philosopher": "Thomas Nagel",
+      "text": "The philosopher Thomas Nagel wrote a whole article asking: what is it like to be a bat? And he answered honestly — we will never know. But that doesn't mean at all that the bat feels nothing."
+    },
+    "kinship": {
+      "philosopher": "Frans de Waal",
+      "text": "The scientist Frans de Waal spent many years watching monkeys and showed that they are upset by unfairness. If one gets a grape for doing a task and the other gets a cucumber, the second one throws the cucumber back. They have feelings — just their own."
+    },
+    "open": {
+      "philosopher": "Peter Singer",
+      "text": "The philosopher Peter Singer puts it like this: if a creature can suffer, its suffering matters, whoever it is. But how to know for sure whether it suffers — he didn't answer either."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about what animals feel.",
+    "takeaways": [
+      "Can you find out what someone else feels — a dog or a person?",
+      "If we don't know something, that doesn't mean it isn't there.",
+      "Does it matter what animals feel, even if they can't tell us?"
+    ],
+    "thought_prompt": "Tomorrow let's watch some animal and try to guess what it feels. Then we'll compare whether we agreed."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "René Descartes",
+        "years": "1596–1650",
+        "idea": "Animals as automata: they have no thinking soul, so no feelings either. Most philosophers today consider this view mistaken, but it matters as the starting point of the debate."
+      },
+      {
+        "name": "Jeremy Bentham",
+        "years": "1748–1832",
+        "idea": "“The question is not, Can they reason? nor, Can they talk? but, Can they suffer?” The foundation of all modern ethics towards animals."
+      },
+      {
+        "name": "Thomas Nagel",
+        "years": "born 1937",
+        "idea": "“What is it like to be a bat?” Another creature's subjective experience is in principle closed to us — but it doesn't follow that there isn't any."
+      },
+      {
+        "name": "Peter Singer",
+        "years": "born 1946",
+        "idea": "Speciesism — discrimination on the basis of species. If a creature can suffer, its suffering has moral weight."
+      },
+      {
+        "name": "Frans de Waal",
+        "years": "1948–2024",
+        "idea": "The primatologist who showed empathy and a sense of fairness in monkeys. A monkey rejects a cucumber after seeing that another got a grape."
+      }
+    ],
+    "modern_applications": [
+      "Shelters, and responsibility for an animal that can't ask for help.",
+      "Zoos: who are they good for — the animals or us?",
+      "Food: a question every child asks sooner or later, and it's better to be ready for it."
+    ],
+    "videos": [
+      {
+        "title": "Monkeys reject unequal pay",
+        "url": "https://www.youtube.com/watch?v=lKhAd0Tyny0",
+        "audience": "child",
+        "duration": "2 minutes, very clear",
+        "lang": "en"
+      },
+      {
+        "title": "The Angry Monkey That Proved Fairness is a Thing",
+        "url": "https://www.youtube.com/watch?v=l4DtDkUKLQs",
+        "audience": "parent",
+        "duration": "the experiment explained",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Thomas Nagel. “What Is It Like to Be a Bat?” — a fifteen-page article, essential reading",
+      "Frans de Waal. Are We Smart Enough to Know How Smart Animals Are?",
+      "Peter Singer. Animal Liberation — the text that started the movement"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "Greyfriars Bobby",
+      "author": "Eleanor Atkinson",
+      "why": "A little dog who wouldn't leave his master even after the master died. A sad one — read it when your child is ready"
+    },
+    {
+      "title": "Wild Animals I Have Known",
+      "author": "Ernest Thompson Seton",
+      "why": "Animals with character, choices and grief"
+    }
+  ]
+}

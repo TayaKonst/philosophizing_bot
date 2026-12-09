@@ -1,0 +1,255 @@
+{
+  "lesson_id": "who_decides",
+  "title": "Who Should Decide?",
+  "age_group": "9-12",
+  "theme": "power, majority and minority",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "objection",
+  "parent_setup": "A class votes on where to go for a school trip. The zoo wins, but then it turns out that some have been there four times already, some aren't allowed on the high ropes course, and the teacher has her own reasons for choosing the museum.\n\nWhat the conversation is about: whether the majority decides who is right, and how to come up with a rule that's fair to everyone — even to those who end up in the minority.\n\nKeep the conversation on the class and the trip: with a class as the example, your child thinks for themselves; with elections and politics, they're more likely to repeat what grown-ups say.",
+  "intro_text": "Today's theme is how shared decisions are made, and why the majority isn't always right.\n\nRead the story aloud. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "The class is going on a school trip, and they have to choose where. There are three options: the museum, the zoo, the high ropes course.\n\nThey voted. The zoo — thirteen votes, the museum — nine, the high ropes course — three.\n\nThe zoo wins.\n\nBut then this comes out.\n\nThe three who voted for the high ropes course have each been to the zoo four times already — they get taken there every year.\n\nTwo children in the class can't go on the high ropes course at all: they're not allowed to for health reasons.\n\nAnd the teacher says a new exhibition has just opened at the museum — the very reason she planned the whole trip.",
+  "main_question": "Where do you think the class should go?",
+  "branches": [
+    {
+      "id": "majority",
+      "label": "To the zoo",
+      "say": "By the rules of the vote, the zoo won.",
+      "follow_up_1": "Who do you think might disagree that they should go to the zoo? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, one of those who's been there four times: “The zoo again? We've seen everything there!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What do you think the ones who voted for the museum and the ropes course feel?",
+      "child_conclusion_maps_to": [
+        "majority"
+      ],
+      "leads_to": [
+        {
+          "when": "They feel hard done by",
+          "to": "level3a"
+        },
+        {
+          "when": "It's fine, that's fair",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "teacher",
+      "label": "To the museum",
+      "say": "The teacher planned all this, and she knows best what it's for.",
+      "follow_up_1": "Who do you think might disagree that they should go to the museum? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone in the class: “But we voted! Why ask us, then?” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Why do you think they voted at all, then?",
+      "child_conclusion_maps_to": [
+        "authority"
+      ],
+      "leads_to": [
+        {
+          "when": "So that everyone was asked",
+          "to": "level3a"
+        },
+        {
+          "when": "There was no point",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "minority",
+      "label": "Think about those who can't go and those who've been",
+      "say": "Some have been to the zoo four times already, and some aren't allowed on the ropes course.",
+      "open_question": "How could you do that?",
+      "follow_up_1": "Who do you think might disagree that the minority should be taken into account? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, one of those who voted for the zoo: “There are more of us — why should the ones who are fewer decide?” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "How do you think they could be taken into account?",
+      "child_conclusion_maps_to": [
+        "minority"
+      ],
+      "leads_to": [
+        {
+          "when": "Give them more votes",
+          "to": "level3a"
+        },
+        {
+          "when": "Find a place everyone can go",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "label": "Don't vote — agree together",
+      "say": "Yes, agreeing can be hard, but afterwards everyone is happier.",
+      "follow_up_1": "Who do you think could say it's better to vote? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “If we try to agree, we could argue till evening, and the trip is tomorrow.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What do you think they should do if they still can't agree after a whole hour?",
+      "child_conclusion_maps_to": [
+        "deliberation"
+      ],
+      "leads_to": [
+        {
+          "when": "Vote after all",
+          "to": "level3b"
+        },
+        {
+          "when": "Keep talking",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "One rule",
+      "question": "Let's come up with one rule the class will always use to decide questions like this. Just one. What is it?",
+      "follow_up": "Do you think the rule would be the same if you didn't know in advance whether you'd be in the majority or the minority?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "Thirteen against twelve",
+      "question": "Thirteen against nine is a win. And thirteen against twelve? Do you think a difference of one vote is a win too?",
+      "reveal": "How do you think you can tell who's right if the votes split almost evenly?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "People have tried deciding together in different ways: the strongest decided, the most important person decided, the majority decided. Each way has its downsides: even after a fair vote someone is left unhappy — like the ones who've been to the zoo four times already. What do you think — how should you decide so that as few people as possible are unhappy?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "majority": {
+      "philosopher": "Jean-Jacques Rousseau",
+      "text": "The philosopher Jean-Jacques Rousseau thought that when people decide together, each of them should ask not “what do I want?” but “what will be best for all of us?” That is, not “where do I want to go?” but “where is it best for the whole class to go?” But he also warned: what the majority voted for isn't always what's best for everyone.",
+      "objection": "Someone could object: but how do you know what's best for everyone, if everyone thinks differently?"
+    },
+    "authority": {
+      "philosopher": "Plato",
+      "text": "The philosopher Plato thought about it like this. He said: a ship is trusted not to whoever got the most votes, but to whoever knows how to steer it. So the one who should decide is the one who knows best — like the teacher who knows about the exhibition.",
+      "objection": "Someone could object: and who decides who knows best? And why should the children go on the trip, but a grown-up decide?"
+    },
+    "minority": {
+      "philosopher": "John Stuart Mill",
+      "text": "The philosopher John Stuart Mill warned that a majority can be as unfair to those who are fewer as a wicked king. And it's hard to notice, because everything was fair — there was a vote. That's why he believed you have to think separately about those who end up in the minority.",
+      "objection": "Someone could object: if you always adjust to the minority, the majority is left unhappy."
+    },
+    "deliberation": {
+      "philosopher": "Jürgen Habermas",
+      "text": "The philosopher Jürgen Habermas thought about this. He believed a decision is fair when everyone could say their piece and was listened to, not only when the votes were counted. It takes longer, but afterwards nobody feels cheated.",
+      "objection": "Someone could object: by the time everyone agrees, the exhibition will be over. Sometimes you have to decide quickly."
+    },
+    "open": {
+      "philosopher": "John Rawls",
+      "text": "The philosopher John Rawls came up with a good test: make up the rule as if you don't yet know who you'll turn out to be. What if you're one of those who aren't allowed on the ropes course, or one of those who've been to the zoo four times already? Then the rule comes out fairer for everyone."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about who should decide for everyone.",
+    "takeaways": [
+      "Does the majority decide who is right?",
+      "What would the rule be like if you didn't know in advance whose side you'd be on?",
+      "What's better: voting or agreeing together — and when?"
+    ],
+    "thought_prompt": "Let's come up with one rule for how we decide disagreements at home. And test it on something real."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Plato",
+        "years": "c. 427–347 BC",
+        "idea": "Those who know should rule: governing is a skill, like steering a ship, and voting can't replace it. The oldest critique of democracy."
+      },
+      {
+        "name": "Jean-Jacques Rousseau",
+        "years": "1712–1778",
+        "idea": "The general will differs from the sum of private interests and emerges when people decide together about what they share. How to recognise it in practice is the theory's weak spot."
+      },
+      {
+        "name": "John Stuart Mill",
+        "years": "1806–1873",
+        "idea": "The tyranny of the majority: public opinion presses harder than the law, and the minority needs protecting precisely from it."
+      },
+      {
+        "name": "John Rawls",
+        "years": "1921–2002",
+        "idea": "The veil of ignorance: just rules are those you would choose without knowing your place in society."
+      },
+      {
+        "name": "Jürgen Habermas",
+        "years": "1929–2026",
+        "idea": "Deliberative democracy: a decision's legitimacy comes from a discussion in which everyone could be heard, not from counting votes."
+      }
+    ],
+    "modern_applications": [
+      "Any family decision made by a vote is a ready model for this conversation, including the losers' hurt feelings.",
+      "In school councils the same questions come up in full, and there you can try them out for real.",
+      "Rawls's test works on grown-ups too: come up with a rule without knowing which side you'll be on."
+    ],
+    "videos": [
+      {
+        "title": "Is Democracy Impossible? Arrow's theorem",
+        "url": "https://www.youtube.com/watch?v=Q60ZXoXP6Hg",
+        "audience": "parent",
+        "duration": "why there's no perfect voting system",
+        "lang": "en"
+      },
+      {
+        "title": "Political Theory: John Rawls",
+        "url": "https://www.youtube.com/watch?v=5-JQ17X6VNg",
+        "audience": "parent",
+        "duration": "The School of Life, 7 minutes",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "John Stuart Mill. On Liberty — on the tyranny of the majority",
+      "John Rawls. A Theory of Justice — the chapter on the veil of ignorance",
+      "Plato. The Republic, Book VI — the state compared to a ship"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "Animal Farm",
+      "author": "George Orwell",
+      "why": "The animals take over the farm and decide everything together — until some of them become “more equal than others”. Better read together"
+    },
+    {
+      "title": "The Hundred Dresses",
+      "author": "Eleanor Estes",
+      "why": "The whole class laughs at one girl, and the narrator stays silent — about how a majority can be cruel without meaning to be"
+    }
+  ]
+}

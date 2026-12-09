@@ -1,0 +1,235 @@
+{
+  "lesson_id": "fair_share",
+  "title": "Who Shared Fairly?",
+  "age_group": "5-8",
+  "theme": "fairness and ownership",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "rephrase",
+  "parent_setup": "This is a fable by Leo Tolstoy from his reading books for children. Tolstoy took the plot from the ancient Greek fable-teller Aesop.\n\nWhat it is about. A lion, a donkey and a fox go hunting together and share out what they catch. The donkey divides it equally — and the lion eats him. The fox gives almost everything to the lion — and the lion praises her.\n\nWhat the conversation is about: what “fair” means — equally, by the work done, or to whoever needs it most — and whether you can call it “sharing” if the strong one simply takes more. Let your child find for themselves what bothers them.",
+  "intro_text": "Today's theme is fairness. How do you share fairly: equally, by the work done, or however the strongest says?\n\nRead aloud Leo Tolstoy's fable “The Lion, the Donkey and the Fox”. It is very short. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Leo Tolstoy",
+    "title": "The Lion, the Donkey and the Fox",
+    "part": "the whole fable",
+    "note": "Translated for the bot from Tolstoy's Russian."
+  },
+  "story": "A lion, a donkey and a fox went out hunting. They caught a great many animals, and the lion told the donkey to share them out. The donkey divided everything equally into three parts and said: “There, now take your shares!” The lion grew angry, ate the donkey and told the fox to share again. The fox gathered everything into one pile and kept just a tiny bit for herself. The lion looked and said: “Well, clever girl! Who taught you to share so well?”\n\nShe said: “Why, what happened to the donkey?”",
+  "main_question": "What do you think it means to “share fairly”? And who shared fairly then — the donkey or the fox?",
+  "branches": [
+    {
+      "id": "share",
+      "label": "The donkey",
+      "say": "The donkey made three equal parts — the same for everyone.",
+      "follow_up_1": "And how do you share when there's one treat for everybody?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why that way?”, “What if someone doesn't like it?”.",
+      "follow_up_2": "Do you think equal is always fair?",
+      "child_conclusion_maps_to": [
+        "equal"
+      ],
+      "leads_to": [
+        {
+          "when": "No: catch more — get more",
+          "to": "level3a"
+        },
+        {
+          "when": "Always",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "strongest",
+      "label": "The fox",
+      "say": "The fox gave almost everything to the lion, and the lion left her alone.",
+      "follow_up_1": "What do you think the fox was thinking about when she shared out the catch?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How can you tell?”, “Did the fox herself like sharing that way?”. If your child says the fox was scared, you can ask: “Are fair and careful the same thing?”",
+      "follow_up_2": "Since the lion took everything, do you think the catch is his now?",
+      "child_conclusion_maps_to": [
+        "force"
+      ],
+      "leads_to": [
+        {
+          "when": "His — he took it",
+          "to": "level3a"
+        },
+        {
+          "when": "Not his — they caught it together",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "saw_first",
+      "label": "It depends who caught how much",
+      "say": "The fable says they hunted together. But it doesn't say who caught how much.",
+      "open_question": "What do you mean?",
+      "follow_up_1": "And when you do something together with someone, how do you share afterwards?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Does everyone agree with that?”, “What if someone helped less?”.",
+      "follow_up_2": "How do you think you should share if someone caught more than everyone else?",
+      "child_conclusion_maps_to": [
+        "labour"
+      ],
+      "leads_to": [
+        {
+          "when": "Whoever caught more gets more",
+          "to": "level3a"
+        },
+        {
+          "when": "Equally all the same",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "What does “mine” mean?",
+      "say": "Say someone finds a beautiful stone in the street — and already it feels like the stone is theirs. Even though a minute ago it belonged to nobody.",
+      "question": "When do you think a thing becomes yours?",
+      "follow_up": "And what makes a thing someone else's?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "The flute",
+      "question": "Let's imagine: three children and one flute. One made it with her own hands. Another is the only one who can play it. The third is poor and doesn't have a single toy. Who should get the flute?",
+      "follow_up": "Why that one?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "The donkey shared equally, the fox shared out of fear. But there are other ways too: by the work done, or to whoever needs it most. Each way seems fair until you try it for real. What do you think is more right?"
+    }
+  ],
+  "closing": {
+    "celebration": "You had a great conversation! 🎉",
+    "today": "Today we talked about what it means to share fairly.",
+    "takeaways": [
+      "What does it mean to “share fairly”: equally, by the work done, or to whoever needs it most?",
+      "Is it fair when the strong one takes more for himself?",
+      "Asking “but why is it like that?” — that's what philosophy is."
+    ],
+    "thought_prompt": "Remember the fable about the lion? Do you think the same as at the start of our conversation, or differently?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "John Locke",
+        "years": "1632–1704",
+        "idea": "The labour theory of property: put your work into a thing — and it is yours."
+      },
+      {
+        "name": "Jean-Jacques Rousseau",
+        "years": "1712–1778",
+        "idea": "The idea “this is mine” is the root of inequality. The first person who fenced off a piece of land and called it his own gave birth to inequality."
+      },
+      {
+        "name": "Thomas Hobbes",
+        "years": "1588–1679",
+        "idea": "Without shared rules and a power that enforces them, whoever is stronger owns things. Rules arise not out of kindness but out of not wanting to live in such a world."
+      },
+      {
+        "name": "John Rawls",
+        "years": "1921–2002",
+        "idea": "The veil of ignorance: if you didn't know who you would be born as — what rules of justice would you set up?"
+      },
+      {
+        "name": "Amartya Sen",
+        "years": "born 1933",
+        "idea": "The author of the flute example: different theories of justice give different answers, and none of them is the main one."
+      }
+    ],
+    "videos": [
+      {
+        "title": "What Is Justice? — Philosophy for Kids",
+        "url": "https://www.youtube.com/watch?v=ltj3rhj2xJc",
+        "audience": "child",
+        "duration": "5 min",
+        "lang": "en"
+      },
+      {
+        "title": "The Fair Share — a cartoon about sharing fairly",
+        "url": "https://www.youtube.com/watch?v=fsNlmZ3jkvc",
+        "audience": "child",
+        "duration": "a short cartoon",
+        "lang": "en"
+      },
+      {
+        "title": "Justice: What's The Right Thing To Do? Episode 01 — Michael Sandel",
+        "url": "https://www.youtube.com/watch?v=kBdfcR-8hEY",
+        "audience": "parent",
+        "duration": "a Harvard University lecture, 55 minutes",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "John Rawls. A Theory of Justice — at least the chapter on the “veil of ignorance”",
+      "Amartya Sen. The Idea of Justice — the flute example is in the introduction",
+      "John Locke. Two Treatises of Government — on property",
+      "For children: Cheese Belongs to You! by Alexis Deacon"
+    ],
+    "modern_applications": []
+  },
+  "philosopher_conclusions": {
+    "labour": {
+      "philosopher": "John Locke",
+      "text": "The philosopher John Locke thought about this. He believed a thing becomes yours when you put your work into it. Picking an apple makes it yours. Just noticing it on the branch doesn't yet."
+    },
+    "force": {
+      "philosopher": "Thomas Hobbes",
+      "text": "The philosopher Thomas Hobbes thought about it like this: as long as there are no shared rules, whoever is stronger takes. That is exactly why, he said, people invented rules — so as not to live like that forever."
+    },
+    "equal": {
+      "philosopher": "John Rawls",
+      "text": "The philosopher John Rawls suggested a test. Imagine you are sharing out the catch, but you don't yet know who you'll turn out to be: the lion, the donkey or the fox. How would you share then? Rawls believed that then everyone would be sure to think about the weakest one — what if that turns out to be you."
+    },
+    "open": {
+      "philosopher": "Amartya Sen",
+      "text": "The philosopher Amartya Sen is the one who made up the riddle about the flute. He believed each of the three children has a serious argument: one made the flute, another can play it, and the third needs it most of all. And you can't say straight away which argument matters more. Which one seems strongest to you?"
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "stimulus": [
+    {
+      "title": "Two Greedy Bears",
+      "author": "Mirra Ginsburg, from a Hungarian folk tale",
+      "why": "Two bear cubs share a round of cheese — and a fox shares it for them"
+    },
+    {
+      "title": "Cheese Belongs to You!",
+      "author": "Alexis Deacon",
+      "why": "About whose cheese it is, without a single word of moralising"
+    }
+  ],
+  "main_question_hint": "Use the buttons to mark the answer to the second question."
+}

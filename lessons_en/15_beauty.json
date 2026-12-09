@@ -1,0 +1,240 @@
+{
+  "lesson_id": "beauty",
+  "title": "What Is Beautiful?",
+  "age_group": "5-8",
+  "theme": "beauty and taste",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "example",
+  "parent_setup": "“The Ugly Duckling” is a fairy tale by Hans Christian Andersen. A duckling who hatched looking different from the others is teased by everyone as ugly, and in spring he sees his reflection in the water — and it turns out he is a swan. We read the end of the tale.\n\nWhat the conversation is about: whether you can argue about beauty with reasons, or whether everyone simply has their own taste. If your child says “everyone has their own”, that's a legitimate answer — just ask why they think so.",
+  "intro_text": "Today's theme is beauty. Who decides what is beautiful and what isn't?\n\nRead aloud the end of Hans Christian Andersen's tale “The Ugly Duckling”. Before reading, you can say in one sentence: a duckling who hatched looking different from the others was teased as ugly by everyone in the farmyard and chased away. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Hans Christian Andersen",
+    "title": "The Ugly Duckling",
+    "part": "the end of the tale",
+    "note": "Translated by Mrs. H. B. Paull (1872)."
+  },
+  "story": "It would be very sad, were I to relate all the misery and privations which the poor little duckling endured during the hard winter; but when it had passed, he found himself lying one morning in a moor, amongst the rushes. He felt the warm sun shining, and heard the lark singing, and saw that all around was beautiful spring. Then the young bird felt that his wings were strong, as he flapped them against his sides, and rose high into the air. They bore him onwards, until he found himself in a large garden, before he well knew how it had happened. The apple-trees were in full blossom, and the fragrant elders bent their long green branches down to the stream which wound round a smooth lawn. Everything looked beautiful, in the freshness of early spring. From a thicket close by came three beautiful white swans, rustling their feathers, and swimming lightly over the smooth water. The duckling remembered the lovely birds, and felt more strangely unhappy than ever.\n\n“I will fly to those royal birds,” he exclaimed, “and they will kill me, because I am so ugly, and dare to approach them; but it does not matter: better be killed by them than pecked by the ducks, beaten by the hens, pushed about by the maiden who feeds the poultry, or starved with hunger in the winter.”\n\nThen he flew to the water, and swam towards the beautiful swans. The moment they espied the stranger, they rushed to meet him with outstretched wings.\n\n“Kill me,” said the poor bird; and he bent his head down to the surface of the water, and awaited death.\n\nBut what did he see in the clear stream below? His own image; no longer a dark, gray bird, ugly and disagreeable to look at, but a graceful and beautiful swan. To be born in a duck's nest, in a farmyard, is of no consequence to a bird, if it is hatched from a swan's egg. He now felt glad at having suffered sorrow and trouble, because it enabled him to enjoy so much better all the pleasure and happiness around him; for the great swans swam round the new-comer, and stroked his neck with their beaks, as a welcome.\n\nInto the garden presently came some little children, and threw bread and cake into the water.\n\n“See,” cried the youngest, “there is a new one;” and the rest were delighted, and ran to their father and mother, dancing and clapping their hands, and shouting joyously, “There is another swan come; a new one has arrived.”\n\nThen they threw more bread and cake into the water, and said, “The new one is the most beautiful of all; he is so young and pretty.” And the old swans bowed their heads before him.\n\nThen he felt quite ashamed, and hid his head under his wing; for he did not know what to do, he was so happy, and yet not at all proud. He had been persecuted and despised for his ugliness, and now he heard them say he was the most beautiful of all the birds. Even the elder-tree bent down its bows into the water before him, and the sun shone warm and bright. Then he rustled his feathers, curved his slender neck, and cried joyfully, from the depths of his heart, “I never dreamed of such happiness as this, while I was an ugly duckling.”",
+  "main_question": "Do you think the duckling used to be ugly?",
+  "branches": [
+    {
+      "id": "pyh",
+      "label": "Yes",
+      "say": "That's exactly what everyone in the farmyard said: ugly.",
+      "follow_up_1": "Can you give an example of when something seemed ugly to you and then you came to like it?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does something ugly ever just stay ugly?” If your child can't think of an example, offer one of your own: lots of people don't like some picture or song as a child, and then come to like it. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Why do you think the children in the garden said straight away that the new swan was the most beautiful of all?",
+      "child_conclusion_maps_to": [
+        "order"
+      ],
+      "leads_to": [
+        {
+          "when": "Because he really is beautiful",
+          "to": "level3a"
+        },
+        {
+          "when": "Because he's new and white",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "tim",
+      "label": "No",
+      "say": "He was just different from the ducklings — that's why they teased him.",
+      "follow_up_1": "Can you give an example of someone being teased just for being different from everyone else?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that people who are different aren't teased, but loved instead?” If your child can't think of an example, offer one of your own: in a class someone may be the tallest or the most red-haired — and someone laughs at it. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think would have happened if the duckling had stayed grey?",
+      "child_conclusion_maps_to": [
+        "taste"
+      ],
+      "leads_to": [
+        {
+          "when": "They'd have kept teasing him",
+          "to": "level3b"
+        },
+        {
+          "when": "He'd have found those who like him",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "own_taste",
+      "label": "Everyone has their own idea of beautiful",
+      "say": "The ducks thought one thing, and the swans and the children thought something completely different.",
+      "open_question": "What do you mean?",
+      "follow_up_1": "Can you give an example: what seems beautiful to you that others might not think is?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is there anything beautiful for everyone?” If your child can't think of an example, offer one of your own: almost everyone calls a sunset or a rainbow beautiful. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Who do you think was right about the duckling — the ducks in the farmyard or the children in the garden?",
+      "child_conclusion_maps_to": [
+        "kinds"
+      ],
+      "leads_to": [
+        {
+          "when": "The children",
+          "to": "level3a"
+        },
+        {
+          "when": "Nobody, everyone has their own",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Can you be wrong?",
+      "say": "It happens: as a child someone doesn't like a certain picture, and when they grow up they suddenly see how beautiful it is.",
+      "question": "Do you think you can be wrong when you say something is ugly?",
+      "follow_up": "And how is “being wrong” different from “changing your mind”?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "What changed",
+      "question": "The duckling grew up, and suddenly everyone said he was beautiful. What do you think changed — the duckling himself, or the way people looked at him?",
+      "reveal": "Do you think you can explain to someone else why something is beautiful? How?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "It happens that one person likes something and another wrinkles their nose. Some say: so everyone has their own beauty. Others say that real beauty is something you can learn to see, the way you learn to read. What do you think?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "kinds": {
+      "philosopher": "Immanuel Kant",
+      "text": "The philosopher Immanuel Kant thought about it like this: when we call something beautiful, we don't just mean “I like it” — it's as if we expect others to agree. You can't prove it, and yet for some reason we expect it anyway."
+    },
+    "taste": {
+      "philosopher": "David Hume",
+      "text": "The philosopher David Hume said: people's tastes differ, but not everyone sees equally sharply. Someone who has seen and compared a lot can tell more apart. And the ducks in the farmyard had never seen swans — so they didn't recognise who was in front of them."
+    },
+    "order": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle thought about this. He believed that beautiful is what has everything fitting together: nothing too big or too small, everything in its place. A chick is still growing: long neck, big feet, feathers sticking out. And when he grew up, everything came out right — and the result was a beautiful swan."
+    },
+    "open": {
+      "philosopher": "Plato",
+      "text": "The philosopher Plato thought that, besides beautiful flowers, people and songs, there is also Beauty itself, and all beautiful things are like it, the way reflections are. Seeing it whole, he believed, is very hard for a person. His student Aristotle disagreed with this."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about beauty.",
+    "takeaways": [
+      "Can you argue about beauty — and how is an argument different from a quarrel?",
+      "Are “I like it” and “it's beautiful” the same thing?",
+      "Can you learn to see beauty?"
+    ],
+    "thought_prompt": "Tomorrow let's each show the other something we think is beautiful, and explain why."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Plato",
+        "years": "c. 427–347 BC",
+        "idea": "Beauty exists in itself, as a Form, and beautiful things merely partake in it. The whole later debate about whether beauty is objective starts here."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Poetics, chapter 7: beauty lies in size and order — in the proportion of the parts and the fitting size of the whole. Beauty here is not the viewer's taste but a property of the thing itself."
+      },
+      {
+        "name": "David Hume",
+        "years": "1711–1776",
+        "idea": "In the essay “Of the Standard of Taste”: beauty exists not in things but in the mind that contemplates them — and yet taste can be developed or undeveloped, and these are not the same."
+      },
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "A judgement of taste claims universality without having proofs. We say “this is beautiful”, not “this pleases me” — and we expect agreement."
+      },
+      {
+        "name": "Leo Tolstoy",
+        "years": "1828–1910",
+        "idea": "In the treatise What Is Art?: art is the infection of others with a feeling. If the feeling has been passed on, the art has happened, regardless of skill."
+      },
+      {
+        "name": "John Ruskin",
+        "years": "1819–1900",
+        "idea": "He valued honest craftsmanship: a thing should show the human hand. Machine perfection, he believed, is dead."
+      }
+    ],
+    "videos": [
+      {
+        "title": "Art Appreciation for Kids — portraits by Frida Kahlo, Picasso, Mary Cassatt and Botero",
+        "url": "https://www.youtube.com/watch?v=N35bY7EVAyg",
+        "audience": "child",
+        "duration": "watch together",
+        "lang": "en"
+      },
+      {
+        "title": "For the Birds — a Pixar short about not accepting a stranger",
+        "url": "https://www.youtube.com/watch?v=ibEmXooPRA4",
+        "audience": "child",
+        "duration": "3 minutes, no words",
+        "lang": "none"
+      },
+      {
+        "title": "A Darwinian theory of beauty — Denis Dutton",
+        "url": "https://www.youtube.com/watch?v=PktUzdnBqWI",
+        "audience": "parent",
+        "duration": "TED, animated",
+        "lang": "en"
+      },
+      {
+        "title": "How your brain decides what is beautiful",
+        "url": "https://www.youtube.com/watch?v=Wgt8QUHQjw8",
+        "audience": "parent",
+        "duration": "TED",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "David Hume. “Of the Standard of Taste” — a short essay, an evening's read",
+      "Leo Tolstoy. What Is Art? — contentious and passionate",
+      "Immanuel Kant. Critique of Judgement — the first part, if you have the patience",
+      "John Ruskin. “The Nature of Gothic” — a chapter from The Stones of Venice"
+    ],
+    "modern_applications": []
+  },
+  "stimulus": [
+    {
+      "title": "Beauty and the Beast",
+      "author": "Jeanne-Marie Leprince de Beaumont",
+      "why": "Beauty turns out not to be where people were looking for it"
+    }
+  ]
+}

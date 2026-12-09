@@ -1,0 +1,262 @@
+{
+  "lesson_id": "anxiety",
+  "title": "A Thought That Won't Let Go",
+  "age_group": "9-12",
+  "theme": "worry, and what is in our power",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "example",
+  "parent_setup": "“The Death of a Government Clerk” is a funny story by Anton Chekhov. A minor clerk, Tchervyakov, accidentally sneezes on a general's bald head at the theatre and can't calm down: he apologises again and again, although the general long ago said “never mind”. We read only the beginning.\n\nA couple of words from the story: the Cloches de Corneville is an operetta that was popular at the time; “privy councillors” were very high-ranking officials.\n\nWhat the conversation is about: what in worry depends on us and what doesn't, and which bad things really happen and which happen only in our heads.\n\nThis is a lesson about worry as an ordinary human state. If your child's anxiety is constant and gets in the way of sleeping and eating — that's a reason to see a doctor, not a topic for a philosophical conversation.",
+  "intro_text": "Today's theme is worry. What do you do when a thought just won't let go?\n\nRead aloud the beginning of Anton Chekhov's story “The Death of a Government Clerk”. It's a funny story — read it with a smile. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Anton Chekhov",
+    "title": "The Death of a Government Clerk",
+    "part": "the beginning of the story",
+    "note": "Translated by Constance Garnett (1922)."
+  },
+  "story": "One fine evening, a no less fine government clerk called Ivan Dmitritch Tchervyakov was sitting in the second row of the stalls, gazing through an opera glass at the Cloches de Corneville. He gazed and felt at the acme of bliss. But suddenly… In stories one so often meets with this “But suddenly.” The authors are right: life is so full of surprises! But suddenly his face puckered up, his eyes disappeared, his breathing was arrested… he took the opera glass from his eyes, bent over and… “Aptchee!!” he sneezed as you perceive. It is not reprehensible for anyone to sneeze anywhere. Peasants sneeze and so do police superintendents, and sometimes even privy councillors. All men sneeze. Tchervyakov was not in the least confused, he wiped his face with his handkerchief, and like a polite man, looked round to see whether he had disturbed any one by his sneezing. But then he was overcome with confusion. He saw that an old gentleman sitting in front of him in the first row of the stalls was carefully wiping his bald head and his neck with his glove and muttering something to himself. In the old gentleman, Tchervyakov recognised Brizzhalov, a civilian general serving in the Department of Transport.\n\n“I have spattered him,” thought Tchervyakov, “he is not the head of my department, but still it is awkward. I must apologise.”\n\nTchervyakov gave a cough, bent his whole person forward, and whispered in the general's ear.\n\n“Pardon, your Excellency, I spattered you accidentally…”\n\n“Never mind, never mind.”\n\n“For goodness sake excuse me, I… I did not mean to.”\n\n“Oh, please, sit down! let me listen!”\n\nTchervyakov was embarrassed, he smiled stupidly and fell to gazing at the stage. He gazed at it but was no longer feeling bliss. He began to be troubled by uneasiness. In the interval, he went up to Brizzhalov, walked beside him, and overcoming his shyness, muttered:\n\n“I spattered you, your Excellency, forgive me… you see… I didn't do it to…”\n\n“Oh, that's enough… I'd forgotten it, and you keep on about it!” said the general, moving his lower lip impatiently.\n\n“He has forgotten, but there is a fiendish light in his eye,” thought Tchervyakov, looking suspiciously at the general. “And he doesn't want to talk. I ought to explain to him… that I really didn't intend… that it is the law of nature or else he will think I meant to spit on him. He doesn't think so now, but he will think so later!”",
+  "main_question": "What do you think could help Tchervyakov?",
+  "branches": [
+    {
+      "id": "sleep",
+      "label": "Forget it and watch the show",
+      "say": "The general already said: “Never mind, never mind.” But Tchervyakov just can't stop thinking about it.",
+      "open_question": "Why would that help?",
+      "follow_up_1": "Can you remember a time when a thought wouldn't leave your head, though you really wanted to forget it?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you just manage to forget about something?” If your child can't think of an example, offer one of your own: try, right now, not to think about a white bear for one minute. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Why do you think Tchervyakov feels the general is angry?",
+      "child_conclusion_maps_to": [
+        "control"
+      ],
+      "leads_to": [
+        {
+          "when": "The general answered curtly",
+          "to": "level3b"
+        },
+        {
+          "when": "Tchervyakov worked himself up",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "prepare",
+      "label": "Apologise once more",
+      "say": "It seems that if you explain everything, you'll feel calmer. That's just what Tchervyakov thought.",
+      "open_question": "Why would that help?",
+      "follow_up_1": "Can you give an example of when saying sorry really helped you calm down?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you say sorry and don't feel any better?” If your child can't think of an example, offer one of your own: sometimes one apology leads to the next — like with Tchervyakov. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think will happen if Tchervyakov apologises once more?",
+      "child_conclusion_maps_to": [
+        "action"
+      ],
+      "leads_to": [
+        {
+          "when": "The general will get angry",
+          "to": "level3b"
+        },
+        {
+          "when": "The general will forgive him and it'll all calm down",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "worst_case",
+      "label": "Imagine the worst",
+      "say": "The worst thing here is that the general gets a little angry. And he isn't even Tchervyakov's boss.",
+      "open_question": "Why would that help?",
+      "follow_up_1": "Can you remember when a small trouble seemed huge?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you imagine the worst — and feel calmer?” If your child can't think of an example, offer one of your own: it's scary to answer in front of the class, and then it turns out nothing terrible happened. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think will really happen if the general gets a little angry?",
+      "child_conclusion_maps_to": [
+        "premeditatio"
+      ],
+      "leads_to": [
+        {
+          "when": "Nothing terrible",
+          "to": "level3a"
+        },
+        {
+          "when": "Tchervyakov will feel bad",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "tell_someone",
+      "label": "Tell someone",
+      "say": "When you tell someone, it often gets easier.",
+      "open_question": "Why would that help?",
+      "follow_up_1": "Can you give an example of when telling someone about a worry helped?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you tell someone and it doesn't get easier?” If your child can't think of an example, offer one of your own: before a test you share it with a friend — and worrying together isn't so scary. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think a good friend would say to Tchervyakov?",
+      "child_conclusion_maps_to": [
+        "shared"
+      ],
+      "leads_to": [
+        {
+          "when": "Forget it, it's nothing",
+          "to": "level3a"
+        },
+        {
+          "when": "Go and apologise again",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Two piles",
+      "say": "Some people, when they're worried, sort their worries into two piles: what they can do something about themselves, and what doesn't depend on them.",
+      "question": "What do you think in Tchervyakov's story depends on him, and what doesn't?",
+      "follow_up": "And what should we do with what doesn't depend on us?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "A hundred times in his head",
+      "question": "Tchervyakov imagines again and again that the general is angry with him. What do you think in that really happens, and what happens only in his head?",
+      "reveal": "How do you think you can help yourself when the scary thing is happening only in your head?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "Many philosophers advised not to worry about what you can't influence. Others thought worry can be useful too: it tells us what matters to us. What do you think — can worry ever be useful?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "control": {
+      "philosopher": "Epictetus",
+      "text": "The book of the philosopher Epictetus's thoughts begins like this: some things are in our power, and others are not. In our power is what we think and what we do. Not in our power — the weather, other people's decisions and what has already happened. He believed almost all our torment comes from mixing up these two lists."
+    },
+    "action": {
+      "philosopher": "Marcus Aurelius",
+      "text": "The Roman emperor Marcus Aurelius thought about this. In his notes he reminded himself again and again: do your work and don't waste your strength on what doesn't depend on you. He wrote it not for a book but for himself — so he needed reminding too."
+    },
+    "premeditatio": {
+      "philosopher": "Seneca",
+      "text": "The philosopher Seneca advised this: calmly imagine the worst in advance and see what would happen then. He said we suffer more often in imagination than in reality — and imagination shouldn't be chased away, but followed through to the end."
+    },
+    "shared": {
+      "philosopher": "Epicurus",
+      "text": "The philosopher Epicurus considered friends the best medicine for worry. He wrote that the very thought of a friend you can share things with is calming even before you talk to them."
+    },
+    "open": {
+      "philosopher": "Michel de Montaigne",
+      "text": "The philosopher Michel de Montaigne noticed: he who fears he shall suffer, already suffers what he fears. He admitted that he too often worried in advance — and learned to laugh at himself a little for it."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about worry.",
+    "takeaways": [
+      "Does worrying help with what you're worried about?",
+      "What depends on us, and what doesn't?",
+      "What really happens, and what happens only in our heads?"
+    ],
+    "thought_prompt": "Shall we sort what's worrying you this week into two piles?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Epictetus",
+        "years": "c. 50–135",
+        "idea": "The dichotomy of control: some things are in our power, others are not. A former slave; the founders of modern cognitive therapy referred to his ideas."
+      },
+      {
+        "name": "Seneca",
+        "years": "c. 4 BC — AD 65",
+        "idea": "“We suffer more often in imagination than in reality.” The practice of premeditatio malorum: think through the worst in advance, so that it loses its power."
+      },
+      {
+        "name": "Marcus Aurelius",
+        "years": "121–180",
+        "idea": "The Meditations were written as notes to himself, not as a treatise. The main theme: bringing yourself back to what is in your power right now."
+      },
+      {
+        "name": "Epicurus",
+        "years": "341–270 BC",
+        "idea": "Ataraxia — peace of mind. It is reached not through wealth or success, but through a simple life and friends."
+      },
+      {
+        "name": "Michel de Montaigne",
+        "years": "1533–1592",
+        "idea": "“He who fears he shall suffer, already suffers what he fears.” Watching yourself as a way to disarm worry."
+      }
+    ],
+    "modern_applications": [
+      "The founders of cognitive behavioural therapy — one of the best-tested methods for anxiety — referred directly to Epictetus: both Albert Ellis and Aaron Beck quoted his words “Men are disturbed not by things, but by the views which they take of them” (Enchiridion, 5).",
+      "The news feed is built to make you worry about things you can't influence. That is literally the opposite of Epictetus's advice.",
+      "If your child's anxiety is constant and gets in the way of sleeping, eating and going to school — that isn't a philosophical conversation, it's a reason to see a specialist."
+    ],
+    "videos": [
+      {
+        "title": "What is the Dichotomy of Control (Simply Explained)",
+        "url": "https://www.youtube.com/watch?v=bM-GgtIUmrY",
+        "audience": "parent",
+        "duration": "short and clear",
+        "lang": "en"
+      },
+      {
+        "title": "Epictetus and the Dichotomy Of Control",
+        "url": "https://www.youtube.com/watch?v=-JcFn4Jfb04",
+        "audience": "parent",
+        "duration": "in more depth",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Epictetus. Enchiridion — a pocket handbook, thirty pages",
+      "Seneca. Letters to Lucilius — letters 5, 13 and 78, on fear",
+      "Marcus Aurelius. Meditations — Book Two",
+      "Michel de Montaigne. Essays, “That to Philosophise Is to Learn to Die”"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "There's a Nightmare in My Closet",
+      "author": "Mercer Mayer",
+      "why": "The whole fear lives in the imagination — until the boy switches on the light"
+    },
+    {
+      "title": "The Wonderful Wizard of Oz",
+      "author": "L. Frank Baum",
+      "why": "The Cowardly Lion is afraid the whole way and goes on anyway"
+    }
+  ]
+}

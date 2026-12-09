@@ -1,0 +1,255 @@
+{
+  "lesson_id": "punishment",
+  "title": "Is Punishment Fair?",
+  "age_group": "5-8",
+  "theme": "punishment and fairness",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "objection",
+  "parent_setup": "Alexander Pushkin's “The Tale of the Fisherman and the Fish” is known by almost everyone in Russia; English readers may know the same plot from the Brothers Grimm's “The Fisherman and His Wife”. We read the end: the old woman wants to become Ruler of the Sea, the fish silently swims away — and the old man and the old woman are sitting by their broken washtub again.\n\nWhat the conversation is about: what kind of punishment can be called fair, and how “punishing” differs from “putting right”. The main question is hidden in the ending: it's the old woman who is punished, but the old man, who never asked for anything for himself, also ends up by the broken washtub. If your child notices this themselves, give them time to think about it.\n\nThe conversation may touch on your own punishments. If your child turns the conversation to you, answer honestly, without justifying yourself — including “I think I was wrong that time”. The last question of the lesson is about your punishments; if you're not ready to ask it, skip it.",
+  "intro_text": "Today's theme is punishment. When is a punishment fair, and when isn't it?\n\nRead aloud the end of Alexander Pushkin's “The Tale of the Fisherman and the Fish”. Before reading, you can remind your child of the beginning: an old man caught a golden fish and let it go, and his wife, through the old man, kept asking the fish for more and more — a new washtub, a cottage, to become a noblewoman and even a queen. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Alexander Pushkin",
+    "title": "The Tale of the Fisherman and the Fish",
+    "part": "the end of the tale",
+    "note": "Translated for the bot from Pushkin's Russian verse."
+  },
+  "story": "A week goes by, and then another,\nAnd the old woman grows more foolish still:\nShe sends her courtiers for her husband;\nThey find the old man and bring him to her.\nAnd the old woman says to the old man:\n“Go back, and bow down to the fish.\nI don't want to be a free queen any more,\nI want to be the Ruler of the Sea,\nSo that I may live in the Ocean-sea,\nAnd the golden fish may serve me\nAnd run my errands for me.”\n\nThe old man did not dare to contradict her,\nDid not dare to say a word against her.\nSo he goes to the blue sea,\nAnd sees a black storm on the sea:\nThe angry waves have swollen up,\nThey heave and roll, and howl and howl.\nHe began to call the golden fish.\nThe fish swam up to him and asked:\n“What is it you want, old man?”\nThe old man bowed and answered her:\n“Have mercy, Your Majesty the fish!\nWhat am I to do with my wretched old woman?\nShe doesn't want to be a queen any more,\nShe wants to be the Ruler of the Sea;\nSo that she may live in the Ocean-sea,\nSo that you yourself may serve her\nAnd run her errands for her.”\nThe fish said nothing at all,\nOnly splashed the water with her tail\nAnd went away into the deep sea.\nLong he waited by the sea for an answer,\nNone came, and he went back to the old woman —\nAnd look: there is the hut before him again;\nOn the threshold sits his old woman,\nAnd in front of her — the broken washtub.",
+  "main_question": "Do you think the fish acted fairly?",
+  "branches": [
+    {
+      "id": "fair",
+      "label": "Fairly",
+      "say": "The old woman asked for more and more, and even wanted the fish as her servant.",
+      "follow_up_1": "Who do you think could say that the fish acted unfairly? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the old man could say: “But what did I do?” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "And what do you think the old man was punished for?",
+      "child_conclusion_maps_to": [
+        "justice"
+      ],
+      "leads_to": [
+        {
+          "when": "For nothing, it isn't his fault",
+          "to": "level3a"
+        },
+        {
+          "when": "He did what she said and didn't argue",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "unfair",
+      "label": "Unfairly",
+      "say": "The old man never asked for anything for himself, but he ended up by the broken washtub along with the old woman.",
+      "follow_up_1": "Who do you think could say that the fish acted fairly? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the fish could say: “But the old man came himself every time and asked for the old woman.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "How do you think the fish could have punished only the old woman?",
+      "child_conclusion_maps_to": [
+        "innocent"
+      ],
+      "leads_to": [
+        {
+          "when": "The old man gets the cottage, she gets the washtub",
+          "to": "level3a"
+        },
+        {
+          "when": "She couldn't, they live together",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "no_point",
+      "label": "It's pointless, she won't change",
+      "say": "Punishment won't make the old woman kinder. The main thing is for her to understand herself that she was wrong.",
+      "follow_up_1": "Who do you think could say that punishing her was necessary after all? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “If you don't punish her, the old woman will just keep on being greedy.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What do you think the old woman understood when she saw the broken washtub again?",
+      "child_conclusion_maps_to": [
+        "repair"
+      ],
+      "leads_to": [
+        {
+          "when": "That she shouldn't have been greedy",
+          "to": "level3b"
+        },
+        {
+          "when": "She understood nothing",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "find_guilty",
+      "label": "She should have said “enough” sooner",
+      "say": "The fish kept granting and granting the wishes, until it was too late.",
+      "follow_up_1": "Who do you think could say the fish isn't to blame at all? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the fish could say: “I only granted wishes, it was the old woman who was greedy.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Why do you think the fish granted the old woman's wishes for so long?",
+      "child_conclusion_maps_to": [
+        "deterrence"
+      ],
+      "leads_to": [
+        {
+          "when": "She was grateful to the old man",
+          "to": "level3a"
+        },
+        {
+          "when": "She waited for the old woman to stop by herself",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Everyone was punished",
+      "question": "The old man suffered along with the old woman, though it was she who was greedy. It happens at school too: one person misbehaves, and the whole class is punished. Why do you think a teacher does that?",
+      "follow_up": "And is there a punishment after which things only get worse?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "If she had said sorry",
+      "question": "Imagine the old woman came to the sea herself and said to the fish: “I'm sorry, I was greedy.” What do you think the fish should have done then?",
+      "reveal": "How do you think “punishing” is different from “helping someone put things right”?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "Punishments aren't only in fairy tales: real laws are written about them, and people decide what is fair and what isn't. What do you think a fair punishment should be like?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "innocent": {
+      "philosopher": "Immanuel Kant",
+      "text": "The philosopher Immanuel Kant thought about this. He believed a person must never be used as a means to someone else's end. And punishing an innocent person to put pressure on the guilty one is exactly that kind of case.",
+      "objection": "Someone could object: the old man went to the sea time after time himself and asked for the old woman. Is he really not involved at all?"
+    },
+    "deterrence": {
+      "philosopher": "Jeremy Bentham",
+      "text": "The philosopher Jeremy Bentham reasoned like this: punishment is itself an evil, and the only thing that can justify it is that it prevents a bigger evil. Though he would have asked the fish: are you sure it will help?",
+      "objection": "Someone could object: the fish didn't have to stop the old woman — everyone is responsible for their own greed."
+    },
+    "repair": {
+      "philosopher": "Plato",
+      "text": "The philosopher Plato wrote that punishment should heal, not take revenge. He compared it to medicine: bitter, unpleasant, but needed so that a person gets better, not worse.",
+      "objection": "Someone could object: if you don't punish her at all, the old woman will decide she can do anything, and will keep on being greedy."
+    },
+    "justice": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle thought about this. He said that justice is when everyone gets what their deeds deserve. And if someone gets what they don't deserve, that isn't justice any more, whatever you call it.",
+      "objection": "Someone could object: the old man suffered too, and he never asked for anything for himself. Is that what his deeds deserved?"
+    },
+    "open": {
+      "philosopher": "Seneca",
+      "text": "The philosopher Seneca wrote a whole book about anger. He advised never to punish in the heat of the moment: while you're angry, it's better to wait and cool down. Whoever punishes in anger is more often thinking not about how to put things right, but about how to take revenge."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about punishment and fairness.",
+    "takeaways": [
+      "Can a punishment be unfair — and what then?",
+      "How is “punishing” different from “helping someone put things right”?",
+      "Do things get better after a punishment?"
+    ],
+    "thought_prompt": "Which of my punishments seemed unfair to you? Tell me, I really want to know."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Plato",
+        "years": "c. 427–347 BC",
+        "idea": "In the Gorgias: punishment heals the soul as medicine heals the body. For Plato, getting away with it is worse than being punished."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Retributive justice: to each according to their deeds. Punishing the innocent isn't strictness, it's a different thing altogether."
+      },
+      {
+        "name": "Seneca",
+        "years": "c. 4 BC — AD 65",
+        "idea": "In the treatise On Anger: do nothing while you're angry, and punish not because a wrong has been done, but so that it won't be done again — he attributes this thought to Plato."
+      },
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "A person is not a means: punishing one person in order to influence another is unacceptable, even if it works."
+      },
+      {
+        "name": "Jeremy Bentham",
+        "years": "1748–1832",
+        "idea": "Punishment is itself an evil and is justified only by preventing a greater evil. The whole modern debate about effectiveness starts here."
+      }
+    ],
+    "modern_applications": [
+      "Punishing the whole class for one pupil is the quickest way to get bullying: the punishment is passed from the teacher onto the children.",
+      "Restorative practices, where the one at fault puts right what they did, work better than penalties in many schools.",
+      "A child who was punished unfairly remembers not the lesson but the unfairness. This applies to rules at home too."
+    ],
+    "videos": [
+      {
+        "title": "How restorative justice could end mass incarceration",
+        "url": "https://www.youtube.com/watch?v=wPA-p6UUDl4",
+        "audience": "parent",
+        "duration": "TEDx, restorative justice",
+        "lang": "en"
+      },
+      {
+        "title": "Who Belongs In Prison? — Erin Kelly",
+        "url": "https://www.youtube.com/watch?v=rvhOm8THysM",
+        "audience": "parent",
+        "duration": "TEDx, a philosopher on punishment",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Plato. Gorgias — an argument about whether it's better to suffer injustice or to commit it",
+      "Aristotle. Nicomachean Ethics, Book V — on the kinds of justice",
+      "Michel Foucault. Discipline and Punish — a history of how punishment has changed"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "Mother Holle",
+      "author": "the Brothers Grimm",
+      "why": "A reward for one sister and a punishment for the other — but is it fair?"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "lesson_id": "ship_of_theseus",
+  "title": "The Ship of Theseus",
+  "age_group": "9-12",
+  "theme": "identity and sameness",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "rephrase",
+  "parent_setup": "The first person to write down this riddle was the ancient Greek historian Plutarch, almost two thousand years ago. Some fifteen hundred years later the English philosopher Thomas Hobbes added a second ship to it — one built from the old planks.\n\nWhat it is about. The ship of the hero Theseus is repaired for many years, until not a single old plank is left in it. And someone builds a second ship out of the old planks. Which one is the real one?\n\nWhat the conversation is about: whether a thing stays the same if all its parts have been replaced, and what makes it “that very thing”. Pay attention not to the answer but to the reasoning: “Why do you think so?”",
+  "intro_text": "Today's theme is what makes a thing that very thing. People were already asking this in ancient Greece.\n\nRead the story aloud. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Plutarch and Thomas Hobbes",
+    "title": "The Ship of Theseus",
+    "part": "an old riddle, retold for the bot"
+  },
+  "story": "In ancient Greece there lived a hero called Theseus. He defeated the terrible monster, the Minotaur, and sailed home on his ship. The people of Athens were so proud of that ship that they decided to keep it forever.\n\nBut time went by. The planks rotted. Every year the shipwrights replaced one old plank with a new one — exactly the same, made of the same wood.\n\nA hundred years later, not a single plank from the original was left on the ship. Every one had been replaced.\n\nNow imagine: someone gathered up all the old planks and built a second ship out of them. Now there are two. Which one is the real ship of Theseus?",
+  "main_question": "Which of the two ships do you think is the real ship of Theseus?",
+  "branches": [
+    {
+      "id": "port_ship",
+      "label": "The one that stayed in the harbour",
+      "say": "Not a single old plank is left in it — everything is new.",
+      "follow_up_1": "What do you think makes the ship in the harbour the ship of Theseus, if none of the original planks are left?",
+      "child_conclusion_maps_to": [
+        "continuity"
+      ],
+      "leads_to": [
+        {
+          "when": "Everyone remembers it's that ship",
+          "to": "level3a"
+        },
+        {
+          "when": "It stayed in the same place all along",
+          "to": "level3b",
+          "say": "And if the ship were moved to another harbour — would it stop being the ship of Theseus? Let's think about a similar riddle, where everything also changes little by little."
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "old_planks",
+      "label": "The one made of old planks",
+      "say": "These are the very planks Theseus walked on.",
+      "follow_up_1": "What do you think: if you cut your favourite T-shirt into scraps and then sewed a new one out of them, would it be the same T-shirt?",
+      "child_conclusion_maps_to": [
+        "matter"
+      ],
+      "leads_to": [
+        {
+          "when": "The same one",
+          "to": "level3a"
+        },
+        {
+          "when": "A different one now",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "label": "Both are real",
+      "say": "As if the ship split in two: one got the shape, the other got the material.",
+      "open_question": "How can both be real?",
+      "follow_up_1": "Do you think one thing can be in two places at once?",
+      "child_conclusion_maps_to": [
+        "two_aspects"
+      ],
+      "leads_to": [
+        {
+          "when": "No, so they're two things now",
+          "to": "level3b"
+        },
+        {
+          "when": "It can, if it split",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "neither",
+      "label": "Neither is real",
+      "say": "So the real ship has vanished somewhere.",
+      "follow_up_1": "At what moment do you think the real ship stopped existing?",
+      "child_conclusion_maps_to": [
+        "flux"
+      ],
+      "leads_to": [
+        {
+          "when": "When the first plank was replaced",
+          "to": "level3b"
+        },
+        {
+          "when": "When the last plank was replaced",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "unsure",
+      "label": "I don't know / it's hard to decide",
+      "say": "The riddle really is hard.",
+      "open_question": "What's the hardest part here?",
+      "follow_up_1": "What do you think is missing to decide?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Ask Theseus himself",
+          "to": "level3b",
+          "say": "Even Theseus probably couldn't say after which plank the ship became a different one. Let's try it on another example."
+        },
+        {
+          "when": "A rule for what counts as real",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Are you the same person?",
+      "say": "The cells of our body keep renewing themselves: skin, blood and bones are slowly replaced by new ones. And yet a person stays themselves.",
+      "question": "What do you think makes you you, if your body keeps renewing itself?",
+      "follow_up": "And if all your memories disappeared, would that still be you?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "A heap of sand",
+      "question": "Here is a heap of sand. Take away one grain — is it still a heap? Yes. Another one? Yes. After which grain do you think the heap stops being a heap?",
+      "follow_up": "And if there's one grain left — is it a heap? What about two? Ten?",
+      "follow_up_hint": "Children often answer: “When there's not a single grain left.” That's a good answer — test it with this question. Almost everyone agrees that one grain isn't a heap yet. So the heap ended earlier. But after which grain? Let your child try to name a number — and notice for themselves that any number looks random.",
+      "reveal": "Do you think the ship has a plank like that too — after which it stops being the ship of Theseus?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "Theseus is long gone, the ship has rotted away, but the riddle is still here. Grown-ups and children ask it to each other. What do you think — are there questions that have no right answer at all?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "continuity": {
+      "philosopher": "John Locke",
+      "text": "The English philosopher John Locke thought about this. He believed that a person stays themselves as long as they remember who they are — even if their body has changed completely. Maybe it's the same with the ship: as long as people remember that it's the ship of Theseus, that's what it stays."
+    },
+    "matter": {
+      "philosopher": "Thomas Hobbes",
+      "text": "The riddle about the second ship made of old planks was invented by the English philosopher Thomas Hobbes almost four hundred years ago. And this is how he solved it: it all depends on what we call “the same” — the material, the shape or the name. By material, the real one is the ship made of old planks."
+    },
+    "flux": {
+      "philosopher": "Heraclitus",
+      "text": "The ancient Greek philosopher Heraclitus thought about this. He said: “You cannot step into the same river twice” — because the water is already different, and you are a little different too. The whole world is changing all the time."
+    },
+    "two_aspects": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle thought about this. He said every thing has a “form” — what it is for and how it is put together — and “matter” — what it is made of. So one ship kept the form, and the other kept the matter."
+    },
+    "open": {
+      "philosopher": "Plutarch",
+      "text": "The first person to write down this question was the ancient Greek historian and philosopher Plutarch. He didn't choose an answer: he just wrote down that people argue about it — and left everyone to think for themselves."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about what makes a thing that very thing.",
+    "takeaways": [
+      "What makes a thing the same: its material, its shape, its name or our memory of it?",
+      "Are there questions without one right answer? Philosophers answer this differently."
+    ],
+    "thought_prompt": "Think about your favourite toy or thing — if it changed little by little, at what moment would it stop being the same?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Plutarch",
+        "years": "c. AD 46 — after 119",
+        "idea": "The first to write down the paradox, in his Lives. He gave no answer — just recorded that people argue about it."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Distinguished “form” (structure, purpose) from “matter” (what a thing is made of)."
+      },
+      {
+        "name": "Thomas Hobbes",
+        "years": "1588–1679",
+        "idea": "Made the paradox harder with a second ship built from the old planks."
+      },
+      {
+        "name": "John Locke",
+        "years": "1632–1704",
+        "idea": "Personal identity is continuity of consciousness, not of the body."
+      },
+      {
+        "name": "Heraclitus",
+        "years": "c. 535–475 BC",
+        "idea": "“You cannot step into the same river twice”: everything in the world flows and changes. Hence the question of what stays “the same” at all."
+      },
+      {
+        "name": "Derek Parfit",
+        "years": "1942–2017",
+        "idea": "Personal identity is not what matters. What matters is psychological connectedness."
+      }
+    ],
+    "modern_applications": [
+      "Law: a company has changed all its owners and its address — is it still liable for its old debts?",
+      "Medicine: after a face transplant — is it the same person?",
+      "Technology: if you copy an AI to another server — is it the same AI?"
+    ],
+    "videos": [
+      {
+        "title": "Who am I? A philosophical inquiry — TED-Ed",
+        "url": "https://www.youtube.com/watch?v=UHwVyplU3Pg",
+        "audience": "child",
+        "duration": "an animation, 5 minutes",
+        "lang": "en"
+      },
+      {
+        "title": "Personal Identity: Crash Course Philosophy #19",
+        "url": "https://www.youtube.com/watch?v=trqDnLNRuSc",
+        "audience": "parent",
+        "duration": "Crash Course, 9 minutes",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Plutarch. Life of Theseus, chapter 23",
+      "Derek Parfit. Reasons and Persons — Part III",
+      "John Locke. An Essay Concerning Human Understanding — Book II, chapter 27",
+      "Simon Blackburn. Think — an introduction to philosophy"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Wonderful Wizard of Oz",
+      "author": "L. Frank Baum",
+      "why": "The Tin Woodman was once a man, and his whole body was replaced piece by piece. Is he the same or not?"
+    },
+    {
+      "title": "The Adventures of Pinocchio",
+      "author": "Carlo Collodi",
+      "why": "A wooden puppet becomes a boy. At exactly what moment did it happen?"
+    }
+  ]
+}

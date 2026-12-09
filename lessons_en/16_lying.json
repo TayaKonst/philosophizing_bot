@@ -1,0 +1,229 @@
+{
+  "lesson_id": "lying",
+  "title": "Is It OK to Lie?",
+  "age_group": "5-8",
+  "theme": "truth and lies",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "example",
+  "parent_setup": "“The Plum Stone” is a true story by Leo Tolstoy from his reading books for children. A boy called Vanya secretly eats a plum and says he didn't. Then his father says that swallowing the stone is dangerous — and Vanya gives himself away: “No, I threw the stone out of the window.”\n\nWhat the conversation is about: why people tell untruths, and whether all untruths are the same. The answer “he was right to lie” is not a reason for a lecture: ask why your child thinks so.\n\nAll the questions here are about Vanya and about people in general, not about your child. So it's better not to bring up times your child lied to you, even jokingly: then they'll start giving the “right” answers. Welcome the answer “it was OK to lie” as warmly as the others.\n\nThe father in the story uses a trick to make Vanya give himself away. If your child asks whether that was honest of the father — that's an excellent question, discuss it.",
+  "intro_text": "Today's theme is truth and lies. Why is it so hard to own up, and what happens when you lie?\n\nRead aloud Leo Tolstoy's true story “The Plum Stone”. It is very short. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Leo Tolstoy",
+    "title": "The Plum Stone",
+    "part": "the whole true story",
+    "note": "Translated for the bot from Tolstoy's Russian."
+  },
+  "story": "A mother bought some plums and wanted to give them to the children after dinner. They lay on a plate. Vanya had never eaten plums, and he kept sniffing them. He liked them very much. He wanted to eat one very much. He kept walking past the plums. When there was nobody in the room, he couldn't hold back: he grabbed one plum and ate it. Before dinner the mother counted the plums and saw that one was missing. She told the father.\n\nAt dinner the father said: “Well, children, has anyone eaten a plum?” Everyone said: “No.” Vanya went as red as a lobster and also said: “No, I didn't eat one.”\n\nThen the father said: “If one of you has eaten it, that isn't good; but that isn't the trouble. The trouble is that plums have stones, and if someone doesn't know how to eat them and swallows a stone, he will die within a day. That is what I'm afraid of.”\n\nVanya turned pale and said: “No, I threw the stone out of the window.”\n\nAnd everyone laughed, and Vanya began to cry.",
+  "main_question": "Do you think Vanya was right to lie?",
+  "branches": [
+    {
+      "id": "truth",
+      "label": "He was wrong",
+      "say": "Vanya lied — and gave himself away. And then he felt so ashamed that he cried.",
+      "follow_up_1": "Can you give an example of when it's hard for a person to tell the truth?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is it ever easy to tell the truth?” If your child can't think of an example, offer one of your own: you broke a cup and you're afraid you'll be told off. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Why do you think the father didn't scold Vanya, but told them about the stone?",
+      "child_conclusion_maps_to": [
+        "duty"
+      ],
+      "leads_to": [
+        {
+          "when": "He wanted Vanya to own up himself",
+          "to": "level3a"
+        },
+        {
+          "when": "He was really scared for Vanya",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "lied",
+      "label": "He was right",
+      "say": "Vanya was scared he'd be told off — that's a very familiar feeling.",
+      "follow_up_1": "Can you give an example of when you think it's better to lie than to tell the truth?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does an untruth like that ever get in the way later?” If your child can't think of an example, offer one of your own: Grandma asks if the soup is tasty, and it isn't. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think happened because Vanya lied?",
+      "child_conclusion_maps_to": [
+        "consequences"
+      ],
+      "leads_to": [
+        {
+          "when": "Everyone laughed, he felt ashamed",
+          "to": "level3a"
+        },
+        {
+          "when": "Nothing bad happened",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "depends",
+      "label": "It depends what you lie about",
+      "say": "So there are bigger and smaller untruths.",
+      "open_question": "What do you mean?",
+      "follow_up_1": "Can you give an example of a small untruth and a big one?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does a small untruth ever grow into a big one?” If your child can't think of an example, offer one of your own: saying you liked a present is a small untruth; saying you didn't eat the plum when the stone might hurt you is a bigger one. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think Vanya's untruth about the plum is small or big?",
+      "child_conclusion_maps_to": [
+        "kind_truth"
+      ],
+      "leads_to": [
+        {
+          "when": "Big, what if he got ill",
+          "to": "level3a"
+        },
+        {
+          "when": "Small, it's just a plum",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Telling the truth",
+      "say": "It happens: you do something wrong and you really want to say “it wasn't me”.",
+      "question": "Does it ever feel easier after telling the truth? Why?",
+      "follow_up": "Do you think there's a truth that's better left unsaid?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "If it weren't for the stone",
+      "question": "Imagine the father hadn't said anything about the stone. What do you think would have happened next?",
+      "reveal": "What do you think Vanya would have had to do so that his untruth wasn't found out?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "Almost all grown-ups teach children not to lie — and almost all of them sometimes say “delicious” when it isn't. Some believe you must never lie, not even a little. Others believe that sometimes an untruth protects a person. What do you think — who is right?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "duty": {
+      "philosopher": "Immanuel Kant",
+      "text": "The philosopher Immanuel Kant thought about this very strictly. He believed you must never lie at all, not even to save someone — because as soon as there is one exception, people will stop trusting words altogether."
+    },
+    "kind_truth": {
+      "philosopher": "Thomas Aquinas",
+      "text": "The philosopher Thomas Aquinas looked at this in great detail. This is what he came to: a lie is when you say something you yourself believe to be untrue. But choosing which truth to tell, and keeping quiet about something, is not a lie — although it takes care."
+    },
+    "consequences": {
+      "philosopher": "John Stuart Mill",
+      "text": "The philosopher John Stuart Mill looked at consequences: if an action made everyone better off and nobody worse off, then it was right. But he also warned: trust between people is too precious to spend on small things."
+    },
+    "open": {
+      "philosopher": "Augustine",
+      "text": "The philosopher Augustine considered every lie bad — absolutely every one. But he honestly wrote down that some cases troubled him and he didn't know what to do. So if you find it hard to answer, you're in very good company."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about truth and lies.",
+    "takeaways": [
+      "Why do people sometimes lie?",
+      "What happens after one untruth?",
+      "Is it ever better to lie?"
+    ],
+    "thought_prompt": "What do you think is better to hear: a pleasant untruth or an unpleasant truth?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "You must not lie under any circumstances: a rule that allows exceptions stops being a rule. The strictest position in this debate."
+      },
+      {
+        "name": "Benjamin Constant",
+        "years": "1767–1830",
+        "idea": "He objected to Kant: telling the truth is a duty only towards someone who has a right to it. Their argument became a classic."
+      },
+      {
+        "name": "Thomas Aquinas",
+        "years": "1225–1274",
+        "idea": "He distinguished lying from keeping silent: a lie is asserting what you yourself believe to be untrue. Choosing which truth to tell is not a lie."
+      },
+      {
+        "name": "Augustine",
+        "years": "354–430",
+        "idea": "He wrote two treatises on lying and condemned it entirely — but honestly admitted that some cases left him at a loss."
+      },
+      {
+        "name": "John Stuart Mill",
+        "years": "1806–1873",
+        "idea": "Utilitarianism: judge by consequences. At the same time he warned that trust in words is a public good that lying wears away."
+      }
+    ],
+    "modern_applications": [
+      "Children under six or seven often don't tell made-up stories apart from lies: for them fantasy and deception are the same act, and scolding them for fantasy makes no sense.",
+      "A child who regularly gets into more trouble for telling the truth than for keeping quiet quickly draws the correct conclusion. That isn't about honesty, it's about arithmetic.",
+      "Asking “did you break it?” when the answer is obvious is almost an invitation to lie. It's better to say “I see it got broken” and talk from there."
+    ],
+    "videos": [
+      {
+        "title": "Ethical dilemma: Would you lie? — Sarah Stroud",
+        "url": "https://www.youtube.com/watch?v=OI-G23HF6Sw",
+        "audience": "parent",
+        "duration": "TED-Ed, animated",
+        "lang": "en"
+      },
+      {
+        "title": "The language of lying — Noah Zandan",
+        "url": "https://www.youtube.com/watch?v=H0-WkpmTPrM",
+        "audience": "parent",
+        "duration": "TED-Ed",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Immanuel Kant. On a Supposed Right to Lie from Philanthropy — four pages, a reply to Constant",
+      "Augustine. On Lying — a treatise where you can see him doubting",
+      "Paul Ekman. Why Kids Lie — practical and without moralising"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Adventures of Pinocchio",
+      "author": "Carlo Collodi",
+      "why": "A nose that shows everything you'd like to hide"
+    },
+    {
+      "title": "The Boy Who Cried Wolf",
+      "author": "Aesop",
+      "why": "A lie breaks trust — it isn't punished by a thunderbolt"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "lesson_id": "is_it_art",
+  "title": "Is It Art?",
+  "age_group": "9-12",
+  "theme": "what counts as art",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "example",
+  "parent_setup": "This story is true. In 1917 the artist Marcel Duchamp bought an ordinary urinal in a shop, signed it with someone else's name and sent it to an exhibition. Today this work is called one of the most important in twentieth-century art. It's worth opening its photo in advance and showing it to your child: https://commons.wikimedia.org/wiki/File:Duchamp_Fountaine.jpg\n\nWhat the conversation is about: how a work of art differs from an ordinary thing, and who decides.\n\nBoth answers — “it's art” and “it isn't” — are equally legitimate. Children quickly sense when a grown-up already knows the “right” answer, so it's better neither to defend Duchamp nor to mock him.",
+  "intro_text": "Today's theme is where the line around art runs, and who draws it.\n\nRead the story aloud. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "In 1917 an exhibition was announced in New York with an unusual rule: they would take a work from anybody, as long as the person paid a fee. No jury, no selection.\n\nThe artist Marcel Duchamp bought an ordinary urinal in a plumbing shop.\n\nHe laid it on its side, wrote someone else's name on it and sent it to the exhibition.\n\nThe organisers didn't know what to do. By the rules they couldn't refuse — the fee had been paid. But they didn't want to show it either: they decided it wasn't art. The urinal was put behind a partition, and the visitors never saw it.\n\nToday this work is called one of the most important in the art of the twentieth century. The original was lost, and museums display copies — made many years later with Duchamp's own permission.",
+  "main_question": "Do you think this is art?",
+  "branches": [
+    {
+      "id": "no_craft",
+      "label": "No",
+      "say": "He didn't paint or sculpt anything — he just bought a thing in a shop.",
+      "follow_up_1": "Can you give an example of something that's definitely art for you?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is there art that the artist didn't make with their own hands?” If your child can't think of an example, offer one of your own: a photograph — the photographer doesn't draw anything, they only choose what to shoot. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think Duchamp did do, if people have been talking about it for a hundred years?",
+      "child_conclusion_maps_to": [
+        "craft"
+      ],
+      "leads_to": [
+        {
+          "when": "He made everyone think",
+          "to": "level3a"
+        },
+        {
+          "when": "He was just joking",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "yes_idea",
+      "label": "Yes",
+      "say": "So what matters isn't how it's made, but what was thought up.",
+      "follow_up_1": "Can you give an example of something else where the main thing is the idea, not how it's made?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is there ever an idea, but it didn't turn into art?” If your child can't think of an example, offer one of your own: a drawing of three lines with a whole thought behind it. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What idea do you think Duchamp had?",
+      "child_conclusion_maps_to": [
+        "idea"
+      ],
+      "leads_to": [
+        {
+          "when": "Anything can be art",
+          "to": "level3a"
+        },
+        {
+          "when": "To laugh at the exhibition",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "museum",
+      "label": "The museum made it art",
+      "say": "Nobody calls an identical urinal in a toilet art.",
+      "open_question": "How could the museum do that?",
+      "follow_up_1": "Can you give an example of a thing that became art only when it got into a museum?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is there art that has never been in a museum?” If your child can't think of an example, offer one of your own: drawings on the walls of ancient caves, or a song people sing at home. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Who do you think decides what goes into a museum?",
+      "child_conclusion_maps_to": [
+        "institution"
+      ],
+      "leads_to": [
+        {
+          "when": "Experts",
+          "to": "level3a"
+        },
+        {
+          "when": "Whoever is richer and more famous",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "joke",
+      "label": "It was a joke, and everyone fell for it",
+      "say": "Duchamp did love a joke.",
+      "follow_up_1": "Can you give an example of a joke that people remember for a very long time?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is there a joke that just stayed a joke?” If your child can't think of an example, offer one of your own: a funny picture everyone forgot the next day. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think a joke can become art over time?",
+      "child_conclusion_maps_to": [
+        "joke"
+      ],
+      "leads_to": [
+        {
+          "when": "It can, if people remember it for long",
+          "to": "level3a"
+        },
+        {
+          "when": "No, a joke is a joke",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Where the line runs",
+      "question": "If the urinal in the museum is art, is an identical one in a toilet art too? What do you think changes: the thing or the place?",
+      "follow_up": "And what else can turn an ordinary thing into art?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "What if it's your backpack",
+      "question": "Imagine: your backpack was sent to an exhibition, and it was accepted. Do you think it has become art?",
+      "reveal": "What do you think it takes for an ordinary thing to become art?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "About the urinal story, some say it was the end of real art, and others say it was the beginning. What do you think — who is closer to the truth?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "craft": {
+      "philosopher": "Leo Tolstoy",
+      "text": "The writer Leo Tolstoy thought about this. He wrote that art is when one person passes on their feeling to another. If nothing was passed on, then no fame and no museum changes that."
+    },
+    "idea": {
+      "philosopher": "Arthur Danto",
+      "text": "The philosopher Arthur Danto thought about this. He said: put the urinal from the museum next to an identical one from a shop, and you can't tell them apart with your eyes. What makes a thing art isn't how it looks, but the thought the artist put into it."
+    },
+    "institution": {
+      "philosopher": "George Dickie",
+      "text": "The philosopher George Dickie thought about this: art is what museums, artists and experts have recognised as art. After all, in 1917 Duchamp's urinal was hidden behind a partition, and it was called art only many years later, when others recognised it."
+    },
+    "joke": {
+      "philosopher": "Marcel Duchamp",
+      "text": "Duchamp himself said later that he wanted to tease the public. And he was annoyed when people started seriously calling his urinal beautiful."
+    },
+    "open": {
+      "philosopher": "Immanuel Kant",
+      "text": "The philosopher Immanuel Kant noticed: you can't prove a thing is beautiful — and yet people will always argue about it. People think differently about Duchamp's urinal too."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about what can be counted as art.",
+    "takeaways": [
+      "Does art depend on how hard a thing was to make?",
+      "Why does the same thing mean something different in a museum and in a shop?",
+      "Who decides what counts as art: the artist, the museum or the viewers?"
+    ],
+    "thought_prompt": "Find an object at home that could become a work of art if it were displayed the right way. Explain why."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Arthur Danto",
+        "years": "1924–2013",
+        "idea": "“The Artworld”: a work and a thing indistinguishable from it differ not in how they look, but in the context, theory and history they are part of."
+      },
+      {
+        "name": "George Dickie",
+        "years": "1926–2020",
+        "idea": "The institutional theory: art is whatever has had the status of art conferred on it by the institutions of the artworld."
+      },
+      {
+        "name": "Leo Tolstoy",
+        "years": "1828–1910",
+        "idea": "Art is the infection of others with a feeling. Whatever doesn't pass on a feeling isn't art, whatever its reputation."
+      },
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "A judgement of taste can't be proved, but claims universality. Hence these arguments never end."
+      },
+      {
+        "name": "Marcel Duchamp",
+        "years": "1887–1968",
+        "idea": "The inventor of the readymade. He claimed that choosing the object is itself the artistic act, and later regretted that his provocation was taken as aesthetics. An interesting fact: some historians believe Fountain was really sent in by the artist Elsa von Freytag-Loringhoven. In a letter to his sister Duchamp wrote that a female friend of his had sent the urinal under a male pseudonym. Most scholars still consider Duchamp the author, but the argument about authorship is another twist of the same question: what makes a thing someone's work."
+      }
+    ],
+    "modern_applications": [
+      "In 2019 the artist Maurizio Cattelan taped a banana to a wall and called the work “Comedian”. It sold for 120,000 dollars, and in 2024 at auction — for 6.2 million. The same argument as with Duchamp, just a hundred-odd years later.",
+      "Pictures made by a neural network: again the question of who the author is, and whether one is needed at all.",
+      "The price of a work is set by the very artworld Dickie talked about — and that explains a lot."
+    ],
+    "videos": [
+      {
+        "title": "Duchamp's Fountain Explained",
+        "url": "https://www.youtube.com/watch?v=Bqglq1jGdws",
+        "audience": "parent",
+        "duration": "short",
+        "lang": "en"
+      },
+      {
+        "title": "Marcel Duchamp's Readymade Sculptures, Explained",
+        "url": "https://www.youtube.com/watch?v=4RLFbT2GMn4",
+        "audience": "parent",
+        "duration": "PBS, in more depth",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Arthur Danto. “The Artworld” — the 1964 article where it all began",
+      "Leo Tolstoy. What Is Art? — the opposite end of the argument",
+      "Calvin Tomkins. Duchamp: A Biography — an easy read"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Emperor's New Clothes",
+      "author": "Hans Christian Andersen",
+      "why": "Everyone admires something that isn't there, because that's what everyone does"
+    },
+    {
+      "title": "From the Mixed-Up Files of Mrs. Basil E. Frankweiler",
+      "author": "E. L. Konigsburg",
+      "why": "Two children hiding in a museum try to find out whether a little statue is really by Michelangelo — and what difference that makes"
+    }
+  ]
+}

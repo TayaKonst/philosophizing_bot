@@ -1,0 +1,274 @@
+{
+  "lesson_id": "happiness",
+  "title": "The Living Nightingale",
+  "age_group": "9-12",
+  "theme": "the living and the artificial",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "rephrase",
+  "parent_setup": "“The Nightingale” is a fairy tale by Hans Christian Andersen. The Emperor of China had a living nightingale who sang so that tears came into the emperor's eyes. One day the emperor is given an artificial nightingale, covered all over with jewels — and the living one flies away. We read that part. At the end of the tale the living nightingale comes back to the sick emperor and drives Death away with her song — you can read that later.\n\nWhat the conversation is about: whether a copy can replace something living, if it is prettier, more convenient and sings without mistakes. The fisherman says: “there seems something wanting” — but he can't explain what.\n\nThe answer “the artificial one is no worse at all” is just as legitimate as the others: it has strong arguments. Let your child decide for themselves what the artificial nightingale lacks — and whether it lacks anything at all.",
+  "intro_text": "Today's theme is the living and the artificial. How is the real thing different from a very good copy?",
+  "source": {
+    "author": "Hans Christian Andersen",
+    "title": "The Nightingale",
+    "part": "an excerpt",
+    "note": "Translated by Mrs. H. B. Paull (1872)."
+  },
+  "story": "One day the emperor received a large packet on which was written “The Nightingale.” “Here is no doubt a new book about our celebrated bird,” said the emperor. But instead of a book, it was a work of art contained in a casket, an artificial nightingale made to look like a living one, and covered all over with diamonds, rubies, and sapphires. As soon as the artificial bird was wound up, it could sing like the real one, and could move its tail up and down, which sparkled with silver and gold. Round its neck hung a piece of ribbon, on which was written “The Emperor of China's nightingale is poor compared with that of the Emperor of Japan's.”\n\n“This is very beautiful,” exclaimed all who saw it, and he who had brought the artificial bird received the title of “Imperial nightingale-bringer-in-chief.”\n\n“Now they must sing together,” said the court, “and what a duet it will be.” But they did not get on well, for the real nightingale sang in its own natural way, but the artificial bird sang only waltzes.\n\n“That is not a fault,” said the music-master, “it is quite perfect to my taste,” so then it had to sing alone, and was as successful as the real bird; besides, it was so much prettier to look at, for it sparkled like bracelets and breast-pins. Three and thirty times did it sing the same tunes without being tired; the people would gladly have heard it again, but the emperor said the living nightingale ought to sing something. But where was she? No one had noticed her when she flew out at the open window, back to her own green woods.\n\n“What strange conduct,” said the emperor, when her flight had been discovered; and all the courtiers blamed her, and said she was a very ungrateful creature.\n\n“But we have the best bird after all,” said one, and then they would have the bird sing again, although it was the thirty-fourth time they had listened to the same piece, and even then they had not learnt it, for it was rather difficult. But the music-master praised the bird in the highest degree, and even asserted that it was better than a real nightingale, not only in its dress and the beautiful diamonds, but also in its musical power. “For you must perceive, my chief lord and emperor, that with a real nightingale we can never tell what is going to be sung, but with this bird everything is settled. It can be opened and explained, so that people may understand how the waltzes are formed, and why one note follows upon another.”\n\n“This is exactly what we think,” they all replied, and then the music-master received permission to exhibit the bird to the people on the following Sunday, and the emperor commanded that they should be present to hear it sing. When they heard it they were like people intoxicated; however it must have been with drinking tea, which is quite a Chinese custom. They all said “Oh!” and held up their forefingers and nodded, but a poor fisherman, who had heard the real nightingale, said, “it sounds prettily enough, and the melodies are all alike; yet there seems something wanting, I cannot exactly tell what.”\n\nAnd after this the real nightingale was banished from the empire…",
+  "main_question": "Do you think the artificial nightingale is worse than the living one? If it is — how?",
+  "branches": [
+    {
+      "id": "agree",
+      "label": "It's no worse at all",
+      "say": "It's beautiful, it never gets tired and it sings without mistakes.",
+      "follow_up_1": "And what music do you like best of all?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What do you like about it?”, “Does it matter who plays it?”.",
+      "follow_up_2": "Why do you think the fisherman said “there seems something wanting”?",
+      "child_conclusion_maps_to": [
+        "copy"
+      ],
+      "leads_to": [
+        {
+          "when": "He was just used to the living one",
+          "to": "level3a"
+        },
+        {
+          "when": "Something was missing, nobody knows what",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "refuse_real",
+      "label": "It isn't real",
+      "say": "It sang because it was wound up, not because it wanted to.",
+      "open_question": "What does “not real” mean?",
+      "follow_up_1": "What thing is precious to you exactly because it's real?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How is it different from an exact copy?”, “What if nobody told you it was a copy?”.",
+      "follow_up_2": "Why do you think the emperor forgot the living nightingale so quickly?",
+      "child_conclusion_maps_to": [
+        "real"
+      ],
+      "leads_to": [
+        {
+          "when": "The artificial one is more convenient",
+          "to": "level3a"
+        },
+        {
+          "when": "The artificial one is prettier",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "refuse_freedom",
+      "label": "It can't fly away like the living one",
+      "say": "That's just what the living nightingale did: she flew off to her own woods.",
+      "open_question": "Why does that matter?",
+      "follow_up_1": "What do you think you need in order to feel free?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “When do you get that feeling?”, “Can you have all that and still not be free?”.",
+      "follow_up_2": "Why do you think the living nightingale flew away?",
+      "child_conclusion_maps_to": [
+        "freedom"
+      ],
+      "leads_to": [
+        {
+          "when": "She was hurt that they swapped her",
+          "to": "level3b"
+        },
+        {
+          "when": "She's free, she felt bad in the palace",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "refuse_people",
+      "label": "With it, everything is known in advance",
+      "say": "That's exactly what the music-master boasted about: with the living one you can't tell what she'll sing, but with the artificial one everything is settled.",
+      "open_question": "Why does that matter?",
+      "follow_up_1": "What do you like more: when everything is known in advance, or when there are surprises?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What's good about that?”, “And when do you like it the other way round?”.",
+      "follow_up_2": "Why do you think the music-master liked it that everything was settled in advance?",
+      "child_conclusion_maps_to": [
+        "alive"
+      ],
+      "leads_to": [
+        {
+          "when": "It's calmer that way",
+          "to": "level3a"
+        },
+        {
+          "when": "It's easier to praise and explain",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "A robot dog",
+      "question": "Imagine a robot dog: it wags its tail, barks, fetches the ball, never gets ill and never asks to go for a walk. Do you think it can replace a living dog?",
+      "follow_up": "And what won't it have that a living dog has?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "Something wanting",
+      "say": "It happens: someone is given a very beautiful, expensive thing, and it brings less joy than a simple card a friend drew.",
+      "question": "In Andersen's tale the artificial nightingale sparkled all over with jewels, while the living one was a little grey bird. Why do you think a simple thing sometimes brings more joy than an expensive one?",
+      "reveal": "What do you think makes a thing precious to a person, if not how it sparkles?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "The fisherman couldn't explain what the artificial nightingale was missing — but he heard the difference at once. What do you think — does it happen that you feel a difference but can't explain it?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "copy": {
+      "philosopher": "Alan Turing",
+      "text": "The mathematician Alan Turing thought about a similar riddle — about machines that talk. He suggested a test: if you can't tell a machine from a person by their answers, on what grounds do we say the machine is worse? But the fisherman did hear the difference. Who do you think is right — the fisherman or Turing?"
+    },
+    "real": {
+      "philosopher": "Robert Nozick",
+      "text": "The philosopher Robert Nozick imagined a machine that gives you any pleasant experience you like — rather like the artificial nightingale singing any song to order. And he asked: would you plug into it forever? He was sure almost nobody would agree. So what matters to us is not only what we feel, but also what really happens."
+    },
+    "freedom": {
+      "philosopher": "Michel de Montaigne",
+      "text": "The philosopher Michel de Montaigne once wrote: “When I play with my cat, who knows whether she is not amusing herself with me more than I with her?” He was sure animals have their own “I want”. The living nightingale had one too — that's why she flew away. The clockwork one only has its clockwork."
+    },
+    "alive": {
+      "philosopher": "Henri Bergson",
+      "text": "The philosopher Henri Bergson thought about this: the living is a little new every time, while a mechanism repeats the same thing. He even noticed that we find it funny when a person behaves like a wind-up toy. Remember the courtiers who all said “Oh!” together and held up their fingers."
+    },
+    "open": {
+      "philosopher": "Blaise Pascal",
+      "text": "The philosopher Blaise Pascal wrote: “The heart has its reasons, which reason does not know.” That's just what the fisherman said: something is wanting, I cannot exactly tell what."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about the living and the artificial.",
+    "takeaways": [
+      "Can a copy replace something living, if it's prettier and more convenient?",
+      "How is the living different from the wind-up?",
+      "Does it happen that you feel a difference but can't explain it?"
+    ],
+    "thought_prompt": "Who or what can't be replaced by any copy, even the most beautiful one?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Alan Turing",
+        "years": "1912–1954",
+        "idea": "“Computing Machinery and Intelligence” (1950): instead of asking “can machines think?”, Turing proposed the imitation game — if a judge can't tell the machine from a person by their answers, is there any ground for denying that the machine thinks? Today, with chatbots, the question has become a practical one."
+      },
+      {
+        "name": "Robert Nozick",
+        "years": "1938–2002",
+        "idea": "The experience machine: if you could plug into a perfect virtual experience forever — would you? Nozick believed most people would refuse: what matters to us is not only experiencing, but really doing and being. Later surveys showed that people's answers are not so unanimous."
+      },
+      {
+        "name": "Henri Bergson",
+        "years": "1859–1941",
+        "idea": "Life is continuous creation, nothing in it repeats exactly; a mechanism repeats. In Laughter (1900) Bergson explains the comic as “something mechanical encrusted upon the living” — Andersen's courtiers saying “Oh!” in chorus are almost an illustration."
+      },
+      {
+        "name": "Walter Benjamin",
+        "years": "1892–1940",
+        "idea": "The essay “The Work of Art in the Age of Mechanical Reproduction” (1936): even the most perfect copy loses the “aura” of the original — its here-and-now, its uniqueness and its history."
+      },
+      {
+        "name": "Michel de Montaigne",
+        "years": "1533–1592",
+        "idea": "In the “Apology for Raymond Sebond” he argued with those who place humans immeasurably above animals: “When I play with my cat, who knows whether she is not amusing herself with me more than I with her?”"
+      },
+      {
+        "name": "Blaise Pascal",
+        "years": "1623–1662",
+        "idea": "“The heart has its reasons, which reason does not know” (Pensées). Part of our knowledge comes not through reasoning, but through direct feeling."
+      }
+    ],
+    "modern_applications": [
+      "Voice assistants and chatbots talk smoothly and tirelessly — like the artificial nightingale. A good occasion to ask your child how talking to them differs from talking to a friend.",
+      "Robot pets: they don't get ill or need walks — and yet almost nobody considers them an equal replacement for a living animal.",
+      "A concert recording sounds cleaner than a live performance, and people still go to concerts. Why?"
+    ],
+    "videos": [
+      {
+        "title": "Artificial Intelligence & Personhood: Crash Course Philosophy #23",
+        "url": "https://www.youtube.com/watch?v=39EdqUbj92U",
+        "audience": "parent",
+        "duration": "9 minutes",
+        "lang": "en"
+      },
+      {
+        "title": "Nozick's Experience Machine",
+        "url": "https://www.youtube.com/watch?v=Ox70HnoyQe8",
+        "audience": "parent",
+        "duration": "a short lecture",
+        "lang": "en"
+      },
+      {
+        "title": "The Experience Machine — the objections explained",
+        "url": "https://www.youtube.com/watch?v=YQgeUfDoAmA",
+        "audience": "parent",
+        "duration": "in detail",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Hans Christian Andersen. “The Nightingale” — worth reading to the end: the living nightingale comes back",
+      "Henri Bergson. Laughter — a small and very lively book",
+      "Walter Benjamin. The Work of Art in the Age of Mechanical Reproduction — a short essay",
+      "Alan Turing. “Computing Machinery and Intelligence” — the original article, very readable",
+      "Robert Nozick. Anarchy, State, and Utopia — the chapter on the experience machine"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Snow Queen",
+      "author": "Hans Christian Andersen",
+      "why": "A palace that has everything except warmth, and Kay trying to spell the word “Eternity”"
+    },
+    {
+      "title": "The Adventures of Pinocchio",
+      "author": "Carlo Collodi",
+      "why": "A wooden puppet who wants to become a real boy"
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "lesson_id": "free_will",
+  "title": "A Choice or Not a Choice",
+  "age_group": "9-12",
+  "theme": "free will",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "why",
+  "parent_setup": "The question in the story about Sam and the chocolate milk is what philosophers call the question of free will: do we really choose for ourselves, or do we only think we choose?\n\nWhat it is about. Sam always takes chocolate milk, because he loves it. But he didn't choose to love it. So does he choose at all?\n\nWhat the conversation is about: how to tell your own choice from a habit, and what freedom is — “I can do anything” or “nobody is forcing me”. Philosophers never agreed on this, so any answer your child gives works here, as long as they can explain it.\n\nSometimes a child draws a crafty conclusion from this story: “If I don't choose anything, then you can't tell me off — it isn't my fault.” Don't argue or lecture, just ask: “And if someone hurts you — is it not their fault either?”",
+  "intro_text": "Today's theme is freedom of choice. Do we really decide for ourselves, or do we only think we decide?\n\nRead the story aloud. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "Every morning in the school canteen, Sam takes a chocolate milk. Always. For three years now.\n\nOne day a friend asked him: “Hey, why always chocolate?”\n\n“Because I love it,” said Sam.\n\n“And why do you love it?”\n\nSam opened his mouth — and couldn't find an answer.\n\nAfter all, he never chose to love chocolate milk. He has just liked it for as long as he can remember. Nobody asked him.\n\nAnd Sam thought: do I choose anything at all by myself — or do I only do what has somehow already been decided inside me?",
+  "main_question": "Do you think Sam chooses the chocolate milk or not?",
+  "branches": [
+    {
+      "id": "chooses",
+      "label": "He chooses",
+      "say": "Nobody is forcing him to take chocolate.",
+      "follow_up_1": "Why do you think Sam chooses the same thing every time?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How can you tell?”, “What would have to happen for Sam to take something else?”.",
+      "follow_up_2": "How do you think a choice is different from a habit, if from the outside they look the same?",
+      "child_conclusion_maps_to": [
+        "freedom"
+      ],
+      "leads_to": [
+        {
+          "when": "A choice is when you think",
+          "to": "level3a"
+        },
+        {
+          "when": "They're no different",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "not_really",
+      "label": "He doesn't choose",
+      "say": "Sam really didn't choose to love chocolate — he just likes it.",
+      "follow_up_1": "And what do you like all by itself, without any choosing?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Has it always been like that?”, “Could you stop liking it?”. If your child doesn't want to talk about themselves, ask about any character they know.",
+      "follow_up_2": "Where do you think the things a person likes come from?",
+      "child_conclusion_maps_to": [
+        "determinism"
+      ],
+      "leads_to": [
+        {
+          "when": "From family and habits",
+          "to": "level3a"
+        },
+        {
+          "when": "It just happens by itself",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "label": "He chooses from what he likes",
+      "say": "So freedom is doing what you want, even if the wanting came from somewhere.",
+      "open_question": "What do you mean?",
+      "follow_up_1": "Do you ever choose something that isn't what you like most? When?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why do you choose it then?”, “Is that still your choice?”.",
+      "follow_up_2": "Do you think Sam would be less free if chocolate milk were banned?",
+      "child_conclusion_maps_to": [
+        "compatibilism"
+      ],
+      "leads_to": [
+        {
+          "when": "Yes, he's been banned from it",
+          "to": "level3a"
+        },
+        {
+          "when": "No, he can want something else",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "brain",
+      "label": "His brain decides for him, not him",
+      "say": "After all, all our thoughts and decisions are somehow connected to what the brain does.",
+      "open_question": "What do you mean — the brain decides?",
+      "follow_up_1": "What do you think it would look like if it wasn't the brain deciding, but Sam himself?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What would the difference be?”, “How would we notice it?”.",
+      "follow_up_2": "Do you think Sam's brain is someone else, or is it Sam?",
+      "child_conclusion_maps_to": [
+        "brain"
+      ],
+      "leads_to": [
+        {
+          "when": "It is Sam",
+          "to": "level3a"
+        },
+        {
+          "when": "Someone else",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "A test",
+      "question": "Let's test it. Tomorrow you could take a different milk — just to prove you're free. But then it turns out it wasn't you who chose, it was our conversation today. How do you think you could get out of that?",
+      "follow_up": "Do you think you can prove at all that the choice was yours?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "The donkey between the haystacks",
+      "question": "Sam had a reason to take chocolate milk: he loves it. But what if there's no reason at all? There's an old riddle about this. A donkey stands exactly halfway between two haystacks. The haystacks are exactly the same: in size, in smell, in distance — neither is any better. Which one do you think he'll go to?",
+      "reveal": "Why do you think a real donkey wouldn't stand between the haystacks, but would simply go to one of them?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "Here's something interesting: even people who say there's no free will keep saying sorry when they hurt someone. Why do you think that is?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "freedom": {
+      "philosopher": "Jean-Paul Sartre",
+      "text": "The philosopher Jean-Paul Sartre put it most sharply of all: a person is condemned to be free. Even not choosing is a choice. You can't say “I had no way out”: there is always a way out, it's just sometimes a very unpleasant one."
+    },
+    "determinism": {
+      "philosopher": "Baruch Spinoza",
+      "text": "The philosopher Baruch Spinoza thought about this. He said that a stone thrown into the air, if it could think, would be sure it was flying of its own free will. We simply don't see the causes that move us, and we call that freedom."
+    },
+    "compatibilism": {
+      "philosopher": "Daniel Dennett",
+      "text": "The philosopher Daniel Dennett thought about this. He said: freedom isn't having no causes, it's not being forced. Freedom is when you do what you want, even if your wants came from somewhere."
+    },
+    "brain": {
+      "philosopher": "Benjamin Libet",
+      "text": "The scientist Benjamin Libet did an experiment: he asked people to move a finger whenever they felt like it, and watched their brains. It turned out the brain starts getting ready for the movement about a third of a second before the person notices they've decided. Libet himself didn't think this meant there was no freedom: he thought we still have time to stop. What the experiment really shows, scientists still argue about."
+    },
+    "open": {
+      "philosopher": "Arthur Schopenhauer",
+      "text": "The philosopher Arthur Schopenhauer put it briefly: “A man can do what he wants, but he cannot want what he wants.” That's exactly Sam's riddle: he takes the milk himself, but he didn't choose to love it. Philosophers draw different conclusions from this — so your answer could turn out to be right too."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about freedom of choice.",
+    "takeaways": [
+      "How is a choice different from a habit — and can you tell them apart from the inside?",
+      "What is freedom: “I can do anything” or “nobody is forcing me”?",
+      "Is what we love really ours, if we didn't choose it?"
+    ],
+    "thought_prompt": "Which of your habits would you like to keep, even if you could choose everything all over again?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Jean-Paul Sartre",
+        "years": "1905–1980",
+        "idea": "“Man is condemned to be free.” Even refusing to choose is a choice, and we are fully responsible for who we become."
+      },
+      {
+        "name": "Baruch Spinoza",
+        "years": "1632–1677",
+        "idea": "Free will is an illusion: our decisions are determined by causes we are not aware of. A stone, if it could think, would believe it flies of its own free will (the example is from Letter 58)."
+      },
+      {
+        "name": "Daniel Dennett",
+        "years": "1942–2024",
+        "idea": "Compatibilism: freedom and determinism are compatible. Freedom is not the absence of causes, but the absence of coercion."
+      },
+      {
+        "name": "Benjamin Libet",
+        "years": "1916–2007",
+        "idea": "The 1983 experiment: a “readiness potential” appears in the brain about half a second before the movement and about 0.35 seconds before the person reports the moment of deciding. Libet himself left room for freedom — a conscious “veto”. In 2012 Schurger and colleagues proposed an explanation in which this signal doesn't mean a decision has been made at all; the debate goes on."
+      },
+      {
+        "name": "Jean Buridan",
+        "years": "c. 1300–1358",
+        "idea": "The parable of the donkey between two identical haystacks is attributed to him, though it isn't in his writings."
+      },
+      {
+        "name": "Arthur Schopenhauer",
+        "years": "1788–1860",
+        "idea": "On the Freedom of the Will (1839): “A man can do what he wants, but he cannot want what he wants.” There is freedom of action, but no freedom of wanting: our wants are determined by character and circumstances."
+      }
+    ],
+    "modern_applications": [
+      "Recommendation algorithms: you choose from what has already been picked out for you.",
+      "Advertising works precisely because wants can be created from the outside.",
+      "“I couldn't have done otherwise” — the most common excuse and the hardest philosophical question at the same time."
+    ],
+    "videos": [
+      {
+        "title": "Do We Have Free Will? Every Theory Explained",
+        "url": "https://www.youtube.com/watch?v=GL8emwxx98Y",
+        "audience": "parent",
+        "duration": "an overview of all the positions",
+        "lang": "en"
+      },
+      {
+        "title": "Libet Experiment: Neuroscience and Free Will",
+        "url": "https://www.youtube.com/watch?v=6VZqho-8iJY",
+        "audience": "parent",
+        "duration": "Sprouts, 3 minutes",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Jean-Paul Sartre. Existentialism Is a Humanism — a thirty-page lecture, very accessible",
+      "Baruch Spinoza. Ethics, Part III — hard, but beautiful",
+      "Daniel Dennett. Freedom Evolves — written for a general audience"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "A Sound of Thunder",
+      "author": "Ray Bradbury",
+      "why": "One tiny decision changes the whole world"
+    },
+    {
+      "title": "The Phantom Tollbooth",
+      "author": "Norton Juster",
+      "why": "Milo drifts into the Doldrums, where thinking isn't allowed — and has to choose to think his way out"
+    }
+  ]
+}
