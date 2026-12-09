@@ -1,0 +1,269 @@
+{
+  "lesson_id": "true_friend",
+  "title": "A True Friend",
+  "age_group": "5-8",
+  "theme": "friendship",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "rephrase",
+  "source": {
+    "author": "Aesop",
+    "title": "The Bear and the Two Travelers",
+    "part": "the whole fable, without the moral",
+    "note": "In George Fyler Townsend's English version (1867)."
+  },
+  "parent_setup": "This is one of Aesop's fables, in the classic English version by George Fyler Townsend (1867). Aesop was an ancient Greek storyteller, and his fables have been read to English-speaking children for centuries.\n\nWhat it is about. Two men meet a bear on the road. One climbs a tree and hides; the other falls flat on the ground and pretends to be dead. The bear sniffs him and leaves, and the one in the tree comes down and jokingly asks what the bear whispered in his ear. The answer: “Never travel with a friend who deserts you at the approach of danger.” Of course it wasn't the bear — it is the man himself, telling his friend that he was abandoned.\n\nWhat the conversation is about: who can be called a true friend, and whether you can tell from one act if someone is a friend. Your child looks for the answer to “is he a friend?” on their own.\n\nChildren often recognise themselves in the one who ran away, so it's better not to condemn him out loud. If your child defends him, don't argue: ask why they think so.\n\nThere is a telling detail: the second man didn't stay out of courage — he saw that he “must be attacked” and had no time to run. If your child notices this, ask: “What made you think that?”\n\nA couple of words: “feigned the appearance of death” means pretended to be dead; “jocularly” means jokingly.",
+  "intro_text": "Today's theme is friendship. How is a true friend different from someone you just have fun with?\n\nRead aloud Aesop's fable “The Bear and the Two Travelers”. It is very short — you can read it twice. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "Two Men were traveling together, when a Bear suddenly met them on their path. One of them climbed up quickly into a tree and concealed himself in the branches. The other, seeing that he must be attacked, fell flat on the ground, and when the Bear came up and felt him with his snout, and smelt him all over, he held his breath, and feigned the appearance of death as much as he could. The Bear soon left him, for it is said he will not touch a dead body. When he was quite gone, the other Traveler descended from the tree, and jocularly inquired of his friend what it was the Bear had whispered in his ear. “He gave me this advice,” his companion replied. “Never travel with a friend who deserts you at the approach of danger.”",
+  "main_question": "Do you think the one who climbed the tree is a true friend?",
+  "branches": [
+    {
+      "id": "not_fox",
+      "label": "No",
+      "say": "He hid in the tree and left his friend alone with the bear. The friend told him so: “Never travel with a friend who deserts you at the approach of danger.”",
+      "follow_up_1": "And who do you call your friend?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why is that your friend?”, “How is a friend different from someone you just know?”.",
+      "follow_up_2": "What do you think the one who climbed the tree should have done?",
+      "child_conclusion_maps_to": [
+        "virtue"
+      ],
+      "leads_to": [
+        {
+          "when": "Helped: called for people, distracted the bear",
+          "to": "level3b"
+        },
+        {
+          "when": "Nothing: the bear is dangerous",
+          "to": "level3c"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "label": "Yes",
+      "say": "They were traveling together — so they were friends.",
+      "follow_up_1": "What do you and your friends do together?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Can you do the same things with someone who isn't a friend?”, “What matters most to you about it?”.",
+      "follow_up_2": "What do you think the second traveler thought about the first one when the bear had gone?",
+      "child_conclusion_maps_to": [
+        "kinds"
+      ],
+      "leads_to": [
+        {
+          "when": "That he's a bad friend",
+          "to": "level3b"
+        },
+        {
+          "when": "That he was just scared",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "fox_also",
+      "label": "He was just scared",
+      "say": "A bear is really frightening. Anyone can get scared.",
+      "open_question": "So is he a friend or not? Why?",
+      "follow_up_1": "What do you do when you're really scared?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What helps you then?”, “Can you think about others at that moment?”.",
+      "follow_up_2": "Why do you think he joked about it afterwards?",
+      "child_conclusion_maps_to": [
+        "responsibility"
+      ],
+      "leads_to": [
+        {
+          "when": "He didn't care what happened to his friend",
+          "to": "level3d"
+        },
+        {
+          "when": "He was glad they were both alive",
+          "to": "level3c"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "turtle",
+      "label": "The true friend is the one who stayed",
+      "say": "He didn't run away. Although the fable says he saw “that he must be attacked” — there was no time to run.",
+      "follow_up_1": "How do you find out that someone is your true friend?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “And if they don't do it once, what then?”, “Can you tell straight away?”.",
+      "follow_up_2": "What do you think the second traveler would have done if he'd had time to climb a tree too?",
+      "child_conclusion_maps_to": [
+        "loyalty"
+      ],
+      "leads_to": [
+        {
+          "when": "Run away too",
+          "to": "level3a"
+        },
+        {
+          "when": "Stayed and helped",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "A friend or just fun",
+      "say": "There are friends you have fun with, and there are friends you can call when something bad happens. They aren't always the same people.",
+      "question": "What do you think makes a friend different from someone you just have fun playing with?",
+      "follow_up": "And how can you tell a friend is a true one?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "The bear",
+      "say": "Sometimes a person is having a really hard time, and a friend comes to help, even though it isn't easy for the friend either.",
+      "question": "Why do you think a friend helps, if they're scared themselves or it's hard for them?",
+      "reveal": "What do you think holds friends together when they aren't having fun and the friendship brings them nothing useful?"
+    },
+    {
+      "id": "level3c",
+      "title": "What happened next",
+      "question": "When the bear had gone, the first traveler climbed down from the tree and made a joke. What do you think upset the second one?",
+      "follow_up": "What do you think you can do for a friend when you can't help them?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3d",
+      "title": "A true friend?",
+      "question": "So he joked about it, and he didn't care what happened to his friend. Do you think a person like that is a true friend?",
+      "follow_up": "What do you think he should have done when he climbed down from the tree?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "Luckily, we rarely have to test a friend the way the bear tested the two travelers. Usually we learn about each other through small things. What do you think — is there a rule that can tell for certain whether a friend is a true one?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "virtue": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle, the famous ancient Greek philosopher, thought about this. He said that true friendship is when you want good things for the other person for their own sake, not for what they can give you."
+    },
+    "kinds": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle thought about this. He divided friendship into three kinds: for usefulness, for fun, and for the person themselves. And he said the first two end easily — when the usefulness or the fun is gone."
+    },
+    "responsibility": {
+      "philosopher": "Emmanuel Levinas",
+      "text": "The philosopher Emmanuel Levinas put it like this: when you see that someone else is hurting or scared, you can no longer pretend it has nothing to do with you. Anyone can get scared. But maybe the one who climbed the tree could at least have asked his friend how he was afterwards."
+    },
+    "loyalty": {
+      "philosopher": "Michel de Montaigne",
+      "text": "The philosopher Michel de Montaigne was close friends with the poet Étienne de La Boétie. When people asked him why him in particular, he answered: “Because it was he, because it was I.” Montaigne believed that true friendship is either there or it isn't."
+    },
+    "open": {
+      "philosopher": "Cicero",
+      "text": "The ancient Roman Cicero wrote a whole book about friendship. He said a true friend is like a second you: with them joy grows bigger and trouble grows lighter, because it is shared between two."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about friendship.",
+    "takeaways": [
+      "What kinds of friendship are there: for fun, for help, and for the person themselves?",
+      "Is someone who got scared and ran away a true friend?",
+      "Can you tell what a person is like from one thing they did?"
+    ],
+    "thought_prompt": "Do you think you can be friends with someone who isn't any fun at all?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Three kinds of friendship: for usefulness, for pleasure and for virtue. Only the third is true friendship, and only it doesn't end when the benefit does."
+      },
+      {
+        "name": "Cicero",
+        "years": "106–43 BC",
+        "idea": "Friendship is agreement in all things, joined with goodwill and affection. And it is possible only between good people."
+      },
+      {
+        "name": "Michel de Montaigne",
+        "years": "1533–1592",
+        "idea": "On his friendship with the poet Étienne de La Boétie, which lasted only a few years, until his friend's early death: “Because it was he, because it was I.” Montaigne valued such friendship above passionate love: it is steadier and more reliable."
+      },
+      {
+        "name": "Emmanuel Levinas",
+        "years": "1906–1995",
+        "idea": "The encounter with the face of the Other: when you truly see another person, you are already responsible for them. Friendship is responsibility."
+      }
+    ],
+    "videos": [
+      {
+        "title": "How Aristotle can help us be better Friends",
+        "url": "https://www.youtube.com/watch?v=gAVZ0aANDvQ",
+        "audience": "parent",
+        "duration": "short",
+        "lang": "en"
+      },
+      {
+        "title": "The Three Kinds of Friendship and Where to Find Them",
+        "url": "https://www.youtube.com/watch?v=jemxYEyHYnY",
+        "audience": "parent",
+        "duration": "an explainer",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Aristotle. Nicomachean Ethics, Books VIII–IX — on the three kinds of friendship",
+      "Michel de Montaigne. Essays, “Of Friendship” — short and very personal",
+      "Cicero. On Friendship — a compact treatise, an easy read"
+    ],
+    "modern_applications": []
+  },
+  "stimulus": [
+    {
+      "title": "Frog and Toad",
+      "author": "Arnold Lobel",
+      "why": "The book about friendship for this age, with very short stories"
+    },
+    {
+      "title": "Winnie-the-Pooh",
+      "author": "A. A. Milne",
+      "why": "The chapters where Piglet and Pooh help each other out with nothing in it for themselves"
+    },
+    {
+      "title": "Charlotte's Web",
+      "author": "E. B. White",
+      "why": "Charlotte saves Wilbur, though she gains nothing from it"
+    }
+  ]
+}

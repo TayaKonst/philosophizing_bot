@@ -1,0 +1,297 @@
+{
+  "lesson_id": "hero_villain",
+  "title": "Hero and Villain",
+  "age_group": "9-12",
+  "theme": "good, evil and who decides",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "why",
+  "parent_setup": "There are three people in the story: one shouts that he hates everyone but never touches anyone; the second saved a hundred people but is cruel at home; the third is a quiet clerk whose papers sent people away, and they never came back.\n\nWhat the lesson is about. What makes a person a villain: thoughts, character or deeds? And who decides whom to call a hero?\n\nWhat the conversation is about: whom to call a villain — only someone who wanted evil, or also someone who didn't think about what he was doing. The philosopher Hannah Arendt wrote about this after the trial of Adolf Eichmann, one of the organisers of the Holocaust; the third man's story is based on that. You don't need to tell your child this unless they ask, and if they do — answer honestly and simply. There are details in the section for parents.\n\nThere is no single right answer here. What matters more is that your child weighs all three for themselves.",
+  "intro_text": "Today's theme is what makes a person a hero or a villain, and who decides. It's a serious conversation: the third man's story is darker than usual for this bot.\n\nRead the story aloud. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "Three people lived in a certain town.\n\nThe first went out to the square every day and shouted loudly that he hated everyone. People kept away from him. But he never touched anyone — he only shouted.\n\nThe second once carried a hundred people out of a burning building. All the newspapers wrote about him, he was shown on TV, children cut out his picture and hung it over their beds. But at home he shouted at his family, and once he broke his son's favourite model ship — just because he was in a bad mood.\n\nThe third was a quiet clerk. He came to the office, signed papers neatly and went home. He never raised his voice and said “good morning” to everyone. Because of his papers, people were taken away from the town, and they never came back.\n\nWhen he was asked about it later, he was genuinely surprised: “What has it got to do with me? I was just doing my job.”",
+  "main_question": "Which of them do you think is a villain?",
+  "branches": [
+    {
+      "id": "third",
+      "label": "The third",
+      "say": "People suffered because of his papers — although he never touched anyone himself and wasn't even angry with anyone.",
+      "follow_up_1": "Do you think you can do something bad without wishing any harm at all?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Can you give an example?”, “Who is responsible then?”.",
+      "follow_up_2": "What do you think he should have done so as not to be a villain?",
+      "child_conclusion_maps_to": [
+        "banality"
+      ],
+      "leads_to": [
+        {
+          "when": "Refused to sign",
+          "to": "level3a"
+        },
+        {
+          "when": "Nothing, he was just working",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "label": "The second",
+      "say": "He saved a hundred people, but at home he behaved completely differently.",
+      "follow_up_1": "What do you think matters more in a person: one big deed, or what they're like every day?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why?”, “Can one outweigh the other?”.",
+      "follow_up_2": "What do you think his son thought when he saw his father's picture in the paper?",
+      "child_conclusion_maps_to": [
+        "character"
+      ],
+      "leads_to": [
+        {
+          "when": "That it's all untrue",
+          "to": "level3b"
+        },
+        {
+          "when": "That Dad is a hero after all",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "label": "The first",
+      "say": "Shouting in the square that you hate everyone is frightening. Even though he never once touched anyone.",
+      "follow_up_1": "Do you think you can be a villain just because of your thoughts?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How is a thought different from a deed?”, “Can you know someone else's thoughts?”.",
+      "follow_up_2": "Who do you think is the most frightening person in this town?",
+      "child_conclusion_maps_to": [
+        "intent"
+      ],
+      "leads_to": [
+        {
+          "when": "The first — he's angry",
+          "to": "level3a"
+        },
+        {
+          "when": "The third — he's the most dangerous",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "no_villains",
+      "label": "There are no villains",
+      "say": "Each of them could say about himself: I'm an ordinary person.",
+      "follow_up_1": "Who do you think decides whom to call a villain?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why them?”, “Can they get it wrong?”.",
+      "follow_up_2": "What do you think the third man would say about himself if he were called a villain?",
+      "child_conclusion_maps_to": [
+        "power"
+      ],
+      "leads_to": [
+        {
+          "when": "That he was just doing his job",
+          "to": "level3b"
+        },
+        {
+          "when": "That it isn't his fault",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "all_three",
+      "label": "All three",
+      "say": "Each of them has something bad: one shouts that he hates everyone, another hurts his family, and because of the third one's papers people disappeared.",
+      "follow_up_1": "Which of them do you think is the worst?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How do you decide that?”, “What would have to change for the answer to be different?”.",
+      "follow_up_2": "Is there a hero in this town, then?",
+      "child_conclusion_maps_to": [
+        "everyone"
+      ],
+      "leads_to": [
+        {
+          "when": "The second — he did save people",
+          "to": "level3a"
+        },
+        {
+          "when": "No, there are no heroes here",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "What courage is",
+      "say": "Standing up for someone who is being picked on can be very frightening. But many people say afterwards that keeping quiet would have been even worse.",
+      "question": "What do you think makes a person brave?",
+      "follow_up": "Can a brave person be afraid?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it.",
+      "reveal": "What do you think helps a person do the right thing when they're frightened?"
+    },
+    {
+      "id": "level3b",
+      "title": "Who will write the book",
+      "question": "In a hundred years someone will write a book about this town. Who do you think will decide whom to call a hero in it, and whom a villain?",
+      "follow_up": "And if the quiet clerk writes that book, what will it say about him?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "In a fairy tale you can spot the villain at once: he's scary and wicked. In life that rarely happens. More often terrible things are done by ordinary people who have stopped asking themselves questions. Why do you think people stop asking them?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "banality": {
+      "philosopher": "Hannah Arendt",
+      "text": "The philosopher Hannah Arendt went to the trial of a man who had sent people to their deaths by signing papers. She went there to see a monster, and saw an ordinary, dull clerk. She called this the banality of evil: to do terrible things you don't need to be a villain — it's enough to stop thinking."
+    },
+    "character": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle thought about this. He said that a good person isn't someone who once did a heroic deed, but someone who behaves well every day, including when no one is watching. Virtue is a habit, not a single deed."
+    },
+    "intent": {
+      "philosopher": "Immanuel Kant",
+      "text": "The philosopher Immanuel Kant believed that what matters more than the deed itself is the intention behind it. Nothing in the world, he said, can be called good without qualification — except a good will."
+    },
+    "power": {
+      "philosopher": "Socrates",
+      "text": "The philosopher Socrates thought about this. He believed no one does evil on purpose, knowing it is evil: people act badly because they don't understand that they are acting badly. That's why, he said, it matters so much to think and to ask yourself questions."
+    },
+    "open": {
+      "philosopher": "Leo Tolstoy",
+      "text": "The writer Leo Tolstoy compared people to rivers: the water is the same in all of them, but every river is narrow in one place, fast in another, broad and calm somewhere else. A person is like that too — very different at different times. That's why it's so hard to say about anyone once and for all: is he a villain or a hero?"
+    },
+    "everyone": {
+      "philosopher": "Aleksandr Solzhenitsyn",
+      "text": "The writer Aleksandr Solzhenitsyn, who spent many years in prison camps, wrote: “The line dividing good and evil cuts through the heart of every human being.” So the villain and the hero can live in the same person — like the second man in this town."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A hard conversation — and you had it. 🎉",
+    "today": "Today we talked about heroes and villains.",
+    "takeaways": [
+      "Do you have to be wicked to do something terrible?",
+      "What matters more: one big deed, or what a person is like every day?",
+      "Who decides whom to call a hero and whom a villain?"
+    ],
+    "thought_prompt": "In your favourite books or films, has anyone turned out to be completely different from what they seemed at first?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Virtue as the mean between extremes: courage lies between cowardice and recklessness. A hero isn't someone who isn't afraid, but someone who is afraid and acts rightly."
+      },
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "Nothing can be called good without qualification except a good will. The moral worth of an action lies in the intention, not in the consequences."
+      },
+      {
+        "name": "Socrates",
+        "years": "469–399 BC",
+        "idea": "“No one does wrong willingly” (the Protagoras, the Meno): people act badly out of ignorance, mistaking evil for good. Hence the main task — to think and to test your own beliefs."
+      },
+      {
+        "name": "Hannah Arendt",
+        "years": "1906–1975",
+        "idea": "The banality of evil. At his trial in Jerusalem, Eichmann turned out to be not a monster but an ordinary bureaucrat who was “just following orders”. Evil can be ordinary."
+      },
+      {
+        "name": "Joseph Campbell",
+        "years": "1904–1987",
+        "idea": "The monomyth: many of the world's hero stories follow one structure — departure, trials, return transformed. From Odysseus to Luke Skywalker."
+      },
+      {
+        "name": "Simone de Beauvoir",
+        "years": "1908–1986",
+        "idea": "One person's freedom is bound up with the freedom of others. A real hero fights not only for their own freedom."
+      },
+      {
+        "name": "Aleksandr Solzhenitsyn",
+        "years": "1918–2008",
+        "idea": "The Gulag Archipelago: “The line dividing good and evil cuts through the heart of every human being.” Evil isn't a feature of some special breed of people, but a possibility that exists in everyone."
+      },
+      {
+        "name": "Leo Tolstoy",
+        "years": "1828–1910",
+        "idea": "Resurrection: “Men are like rivers: the water is the same in each, and alike in all; but every river is narrow here, is more rapid there, here slower, there broader…” A person isn't reducible to one trait — they hold the possibilities of all of them."
+      }
+    ],
+    "modern_applications": [
+      "Bullying at school: only a few do the hitting, while the majority watch in silence — and that is the third man from the story.",
+      "“I was just following the procedure” — a phrase you can hear from perfectly ordinary people in perfectly ordinary jobs.",
+      "Heroes on social media: a good deed on camera and behaviour at home are different things, and the first is visible while the second isn't."
+    ],
+    "videos": [
+      {
+        "title": "What is The Banality of Evil?",
+        "url": "https://www.youtube.com/watch?v=AaTfT58cX_g",
+        "audience": "parent",
+        "duration": "the idea explained",
+        "lang": "en"
+      },
+      {
+        "title": "Hannah Arendt and the Banality of Evil",
+        "url": "https://www.youtube.com/watch?v=WV5L6uOOQ8I",
+        "audience": "parent",
+        "duration": "in more depth",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Hannah Arendt. Eichmann in Jerusalem: A Report on the Banality of Evil — reads like a detective story",
+      "Aristotle. Nicomachean Ethics, Book II — on virtue as the mean",
+      "Joseph Campbell. The Hero with a Thousand Faces — the introduction is enough"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Snow Queen",
+      "author": "Hans Christian Andersen",
+      "why": "Gerda looks nothing like a hero — and she is the one who decides everything"
+    },
+    {
+      "title": "Wonder",
+      "author": "R. J. Palacio",
+      "why": "How people behave when nobody is making them behave well"
+    }
+  ]
+}

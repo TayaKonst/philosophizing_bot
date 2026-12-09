@@ -11,11 +11,13 @@ WARNING works, but drifts from the canonical lesson shape.
 """
 
 import json
+import re
 import sys
+import os
 from pathlib import Path
 from typing import Any
 
-LESSONS_DIR = Path(__file__).parent / "lessons"
+LESSONS_DIR = Path(__file__).parent / os.getenv("LESSONS_DIR", "lessons")  # lessons_en for the English bot
 
 AGE_GROUPS = {"5-8", "9-12"}
 
@@ -290,8 +292,12 @@ SKILL_PRACTICE: dict = {}
 # for the philosopher's view to be told plainly, as one view among others.
 AGREEMENT = ("Похожую мысль", "Похоже думал", "думал так же", "думал похоже",
              "согласился бы с тобой", "ровно это", "ровно этот", "то же самое")
-EXAMPLE_ASK = ("пример", "вспомни")
-OBJECTION_ASK = ("не соглас", "мог бы сказать", "мог бы спросить")
+EXAMPLE_ASK = ("пример", "вспомни", "example", "think of", "remember")
+OBJECTION_ASK = ("не соглас", "мог бы сказать", "мог бы спросить",
+                 "disagree", "could say", "could ask", "might say")
+# «А бывает…» in Russian; in English the counter-case question after
+# "Then ask:" uses "ever", "Is there…" or "Can…".
+COUNTER_CASE = re.compile(r"А бывает|Then ask: “[^”]*\b(ever|Is there|Are there|Can)\b")
 
 
 def check_skill_practice(lesson: dict, branches: list, rep: "Report") -> None:
@@ -305,7 +311,7 @@ def check_skill_practice(lesson: dict, branches: list, rep: "Report") -> None:
             if not b.get(field):
                 rep.warn(f"branches[{bid}]: no {field!r} — a {skill} lesson needs {what}")
         elif skill == "example":
-            if not any(w in q1 for w in EXAMPLE_ASK) or "А бывает" not in (b.get("follow_up_1_hint") or ""):
+            if not any(w in q1 for w in EXAMPLE_ASK) or not COUNTER_CASE.search(b.get("follow_up_1_hint") or ""):
                 rep.warn(f"branches[{bid}]: an example lesson should ask for an example in "
                          f"follow_up_1 and a counter-case («А бывает…») in its hint")
         elif skill == "objection":

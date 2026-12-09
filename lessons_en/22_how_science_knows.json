@@ -1,0 +1,255 @@
+{
+  "lesson_id": "how_science_knows",
+  "title": "How Does Science Know?",
+  "age_group": "9-12",
+  "theme": "science and testability",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "objection",
+  "parent_setup": "There's no story here — just two statements: “If you let go of a stone, it will fall” and “Everything in life happens for a reason.” The lesson is short in text but dense in thought, so don't hurry.\n\nWhat the conversation is about: how a statement that can be tested differs from one that can't. Untestable doesn't mean unimportant: these are simply questions of a different kind.\n\nIf your child brings up a family belief, don't take it apart — just go back to the stone.",
+  "intro_text": "Today's theme is how a scientific statement differs from any other. The difference isn't which of them is true.\n\nRead both statements aloud. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "Here are two statements.\n\nThe first: “If you let go of a stone, it will fall.”\n\nThe second: “Everything in life happens for a reason.”\n\nBoth sound confident.\n\nNow try to imagine this.\n\nWhat would have to happen to make it clear that the first statement is wrong?\n\nAnd what would have to happen to make it clear that the second one is wrong?",
+  "main_question": "What do you think is the difference between these two statements?",
+  "branches": [
+    {
+      "id": "falsifiable",
+      "label": "The first can be tested, the second can't",
+      "say": "You can let go of a stone and look.",
+      "follow_up_1": "Who do you think could say that the second statement can be tested too? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “You can look at your own life: if things don't just happen randomly, then the second one is true.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What event do you think would prove that the second statement is wrong?",
+      "child_conclusion_maps_to": [
+        "falsifiability"
+      ],
+      "leads_to": [
+        {
+          "when": "You can't think of such an event",
+          "to": "level3a"
+        },
+        {
+          "when": "If something random happens",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "both_true",
+      "label": "Both are true, just about different things",
+      "say": "The first is about stones, and the second is about life.",
+      "open_question": "And what is each of them about?",
+      "follow_up_1": "Who do you think could ask how we know both are true? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “I can check the stone myself, but life — how?” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Do you think the second statement is about the world around us, or about how a person looks at it?",
+      "child_conclusion_maps_to": [
+        "domains"
+      ],
+      "leads_to": [
+        {
+          "when": "About how a person looks",
+          "to": "level3a"
+        },
+        {
+          "when": "About the world",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "second_matters",
+      "label": "The second is more important, it's about life",
+      "say": "The second really does sound more important.",
+      "follow_up_1": "Who do you think could say the first is just as important? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, a scientist could say: “From simple rules like the one about the stone, people learned to build aeroplanes.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Do you think you can test the second statement the same way as the stone — let go and look?",
+      "child_conclusion_maps_to": [
+        "meaning"
+      ],
+      "leads_to": [
+        {
+          "when": "No, it's a different kind of question",
+          "to": "level3a"
+        },
+        {
+          "when": "You can, if you watch life for a long time",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "neither",
+      "label": "Neither can be proved for good",
+      "say": "Even about the stone, all we know is that it has fallen before.",
+      "follow_up_1": "Who do you think could say the stone is already proof? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “The stone has fallen a million times and never once flown upwards — what more do you want?” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Why do you think a stone that has fallen a million times still isn't proof?",
+      "child_conclusion_maps_to": [
+        "induction"
+      ],
+      "leads_to": [
+        {
+          "when": "Tomorrow might be different",
+          "to": "level3a",
+          "say": "So even something that's been tested many times isn't proved forever. Let's think about how people test things at all."
+        },
+        {
+          "when": "No, it is proof",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "How to test it",
+      "question": "Think of something you know about the world around you: for example, that water on the stove comes to the boil. How do you think you could test it?",
+      "follow_up": "And are there questions that experiments can't answer?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "A million times",
+      "question": "The sun has risen every morning for millions of years. Do you think that proves it will rise tomorrow?",
+      "reveal": "What do you think scientists do, if nothing can be proved forever?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "Scientists do something a little unusual: they don't so much prove they're right as look for where they might be wrong. That's how they test things that can be seen and measured — like the stone that falls every time. And there are questions of a different kind — for example, what everything is for. People answer those in other ways, not with experiments. What do you think — which questions can be tested by experience, and which can't?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "falsifiability": {
+      "philosopher": "Karl Popper",
+      "text": "The philosopher Karl Popper thought about this. He said: a scientific statement can be tested and, if it's wrong, caught out. That's how it is with the stone: let go — and look. Popper didn't think statements that experience can't test are stupid — he just said they're not science any more, but questions of a different kind.",
+      "objection": "Someone could object: but how do you test that a stone will fall on the Moon, or in a thousand years? We've only tested it here and now."
+    },
+    "domains": {
+      "philosopher": "Immanuel Kant",
+      "text": "The philosopher Immanuel Kant divided questions into two kinds. Some things you can find out by experience: look, touch, test — like with the stone. Others experience can't test. Kant believed those questions matter too, but asked people not to mix one up with the other.",
+      "objection": "Someone could object: what if questions about stones and about life aren't so different after all? Maybe you can find out something about life by experience too?"
+    },
+    "meaning": {
+      "philosopher": "William James",
+      "text": "The philosopher William James thought about it like this. He said: look at what changes in a person's life because of what they believe. And he believed a person has the right to believe, even when experience can't give an answer.",
+      "objection": "Someone could object: but isn't knowing about stones important? Without that kind of knowledge you can't build a house or a bridge."
+    },
+    "induction": {
+      "philosopher": "David Hume",
+      "text": "The philosopher David Hume noticed this. The stone has fallen a million times, but it doesn't yet follow that it will certainly fall tomorrow. We're just used to it happening that way.",
+      "objection": "Someone could object: every day we live as if the stone will fall — and we've never once been wrong. Isn't that enough?"
+    },
+    "open": {
+      "philosopher": "Thomas Kuhn",
+      "text": "The historian of science Thomas Kuhn noticed that science changes in leaps. For a long time all scientists agree with each other, then more and more builds up that can't be explained — and suddenly the whole picture of the world changes. That's what happened when people realised that the Sun doesn't go round the Earth, but the Earth goes round the Sun."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about how science finds out what's true.",
+    "takeaways": [
+      "How is a statement that can be tested different from one that can't?",
+      "There are questions answered by experience, and questions of a different kind — those are answered in other ways.",
+      "Does something that has happened a million times prove anything?"
+    ],
+    "thought_prompt": "This week, let's notice: which questions can be tested by experience, and which do people answer in other ways?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Karl Popper",
+        "years": "1902–1994",
+        "idea": "The demarcation criterion: scientific is what can in principle be refuted. A theory that explains absolutely everything explains nothing. Unscientific doesn't mean meaningless for Popper — he argued with those who thought so."
+      },
+      {
+        "name": "David Hume",
+        "years": "1711–1776",
+        "idea": "The problem of induction: no number of confirmations proves a general rule. The foundation of science turns out to be psychological, not logical."
+      },
+      {
+        "name": "Thomas Kuhn",
+        "years": "1922–1996",
+        "idea": "Scientific revolutions: science develops through paradigm shifts, not by piling up facts. The old picture holds until there are too many anomalies."
+      },
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "He separated the realm of possible experience from what lies beyond it. He considered mixing these realms the source of unresolvable disputes."
+      },
+      {
+        "name": "William James",
+        "years": "1842–1910",
+        "idea": "Pragmatism: the meaning of a belief lies in the difference it makes in practice. In “The Will to Believe” he defended the right to believe where experience can't settle the question."
+      }
+    ],
+    "modern_applications": [
+      "“It's all a conspiracy, and the lack of evidence is part of the conspiracy” — an example of a statement protected from refutation by design.",
+      "School physics looks like a set of proven truths, and it's useful to know that science works differently."
+    ],
+    "videos": [
+      {
+        "title": "Scientific Falsifiability Explained",
+        "url": "https://www.youtube.com/watch?v=rLVqYgtc9jc",
+        "audience": "parent",
+        "duration": "in simple words",
+        "lang": "en"
+      },
+      {
+        "title": "Science Needs Falsification: Karl Popper's Big Idea",
+        "url": "https://www.youtube.com/watch?v=1OzxtXIJIro",
+        "audience": "parent",
+        "duration": "in more depth",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Karl Popper. The Logic of Scientific Discovery — or any short summary, the original is heavy going",
+      "Thomas Kuhn. The Structure of Scientific Revolutions — one of the most influential books of the twentieth century",
+      "David Hume. An Enquiry Concerning Human Understanding — the section on causation"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "why": "A guess, a test, and dropping a theory that doesn't fit"
+    },
+    {
+      "title": "The Mysterious Island",
+      "author": "Jules Verne",
+      "why": "The heroes work everything out by experiment, step by step, from nothing"
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "lesson_id": "loneliness",
+  "title": "Alone and Lonely",
+  "age_group": "9-12",
+  "theme": "loneliness and solitude",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "why",
+  "parent_setup": "Kira has two hundred contacts and not a minute to spare, while her cousin Mark lives in the countryside and spends almost all his time on his own. Kira feels sorry for him, and he asks back: “And are you lonely?” — and Kira can't say “no”.\n\nWhat the conversation is about: how “being alone” differs from “being lonely”. You can be lonely among people, and you can feel good on your own.\n\nAll the questions in this lesson are about Kira, Mark and people in general, not about your child: that way it's calmer and more honest for them to reason. Don't press them on whether they are lonely. If they turn the conversation to themselves — follow them, but don't push.",
+  "intro_text": "Today's theme is the difference between “being alone” and “being lonely”. These two are easy to mix up.\n\nRead the story aloud. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "Kira had a whole class full of people and a phone with two hundred contacts. Every day someone messaged her, asked her to hang out, tagged her in photos. She hardly had a free minute.\n\nKira also had a cousin, Mark. He lived in the countryside, went to a school with only nine pupils, and spent almost all his time on his own: by the river, in the woods, with a book up in the hayloft.\n\nIn the summer they met during the holidays.\n\nKira looked around and said: “You must be terribly lonely here.”\n\nMark thought and answered: “No. I like it here.” And then he asked: “And are you lonely?”\n\nKira wanted to say “of course not” — she had two hundred contacts, after all. But suddenly she remembered an evening last week. She was feeling sad, and she scrolled through her contacts for a long time, down and back up — and never messaged anyone. There was nobody she wanted to tell.\n\n“I don't know,” said Kira.",
+  "main_question": "Which of them do you think is lonely?",
+  "branches": [
+    {
+      "id": "kira",
+      "label": "Kira",
+      "say": "Two hundred contacts, and when she felt sad there was nobody to message.",
+      "follow_up_1": "How do you think a friend is different from a contact in your phone?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Can a contact become a friend?”, “Does a friend have to be nearby?”.",
+      "follow_up_2": "What do you think Kira is missing, if there are lots of people around her?",
+      "child_conclusion_maps_to": [
+        "crowd"
+      ],
+      "leads_to": [
+        {
+          "when": "A real friend",
+          "to": "level3b"
+        },
+        {
+          "when": "Time with herself",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "mark",
+      "label": "Mark",
+      "say": "Nine people at school and on his own all the time — it seems lonely.",
+      "follow_up_1": "Do you think a person can feel good on their own? When?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What do you need for that?”, “Can it feel good at first and then not?”.",
+      "follow_up_2": "Why do you think Mark said he wasn't lonely?",
+      "child_conclusion_maps_to": [
+        "social"
+      ],
+      "leads_to": [
+        {
+          "when": "He's pretending",
+          "to": "level3b"
+        },
+        {
+          "when": "He really likes being on his own",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "neither",
+      "label": "Neither",
+      "say": "Mark said he likes it. And Kira didn't say “yes” — she said “I don't know”.",
+      "follow_up_1": "How do you think you can tell that you're lonely, and not just bored or sad?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How is one different from the other?”, “Can you see it from the outside?”.",
+      "follow_up_2": "Why do you think Kira said “I don't know”?",
+      "child_conclusion_maps_to": [
+        "solitude"
+      ],
+      "leads_to": [
+        {
+          "when": "She wondered if she might be lonely",
+          "to": "level3b"
+        },
+        {
+          "when": "She was just confused",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "both",
+      "label": "Both",
+      "say": "So there are different kinds of loneliness.",
+      "follow_up_1": "What do you think Kira and Mark have in common?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Where can you see that in the story?”, “Would they notice it themselves?”.",
+      "follow_up_2": "How do you think Kira's loneliness is different from Mark's?",
+      "child_conclusion_maps_to": [
+        "restless"
+      ],
+      "leads_to": [
+        {
+          "when": "Kira is lonely among people",
+          "to": "level3b"
+        },
+        {
+          "when": "Mark is lonely without people",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Two different words",
+      "say": "Sometimes it's lovely to be on your own in the quiet with a book. And sometimes you feel lonely in a big, noisy crowd.",
+      "question": "How do you think “being alone” is different from “being lonely”?",
+      "follow_up": "And which of them is easier to fix?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "Two hundred contacts",
+      "question": "Kira has two hundred people in her phone. How many of them do you think she could message at three in the morning if things got really bad?",
+      "reveal": "What do you think really decides whether a person is lonely or not?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "Philosophers noticed a strange thing: you can be lonely not only in a forest or a desert, but also in a big city, in a crowd. They explained it in different ways. What do you think?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "crowd": {
+      "philosopher": "Hannah Arendt",
+      "text": "The philosopher Hannah Arendt told apart two different states. Solitude is when a person is alone but feels good with themselves: you can think, dream, talk to yourself. Loneliness is when it feels like everyone has left you. Arendt noticed that loneliness is felt most sharply among other people — like Kira with her two hundred contacts."
+    },
+    "social": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle thought about this. He wrote that a human being is by nature a social creature: people need other people. And there's no weakness in that at all."
+    },
+    "solitude": {
+      "philosopher": "Michel de Montaigne",
+      "text": "The philosopher Michel de Montaigne thought about this. He said everyone should have a room of their own inside, where they can go — and a person who has one won't be lost in solitude anywhere."
+    },
+    "restless": {
+      "philosopher": "Blaise Pascal",
+      "text": "The philosopher Blaise Pascal wrote a harsh sentence: all of people's unhappiness comes from not knowing how to sit quietly in a room alone. He believed people stuff their days with things to do and talk about, just so as not to be left alone with themselves."
+    },
+    "open": {
+      "philosopher": "Henry David Thoreau",
+      "text": "The writer and philosopher Henry Thoreau lived alone for more than two years in a cabin by a lake in the woods. Afterwards he wrote that he almost never felt lonely: he had the woods, the lake and his thoughts."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about how “being alone” is different from “being lonely”.",
+    "takeaways": [
+      "How is “being alone” different from “being lonely”?",
+      "Does loneliness depend on how many people are around?",
+      "Can you learn to be good company for yourself?"
+    ],
+    "thought_prompt": "If you feel like some quiet time on your own, how can I tell that it's one of those moments?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Hannah Arendt",
+        "years": "1906–1975",
+        "idea": "She distinguishes solitude, where a person remains in conversation with themselves, from loneliness, where they are abandoned even by themselves. The second, according to Arendt, is what makes people vulnerable to those who offer simple answers."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "A human being is by nature a social animal. Whoever can live outside society is either a beast or a god."
+      },
+      {
+        "name": "Blaise Pascal",
+        "years": "1623–1662",
+        "idea": "“All of humanity's problems stem from man's inability to sit quietly in a room alone.” Diversion as an escape from meeting yourself."
+      },
+      {
+        "name": "Michel de Montaigne",
+        "years": "1533–1592",
+        "idea": "You should keep “a back shop all your own” — an inner space independent of other people's presence."
+      },
+      {
+        "name": "Henry David Thoreau",
+        "years": "1817–1862",
+        "idea": "Two years in a cabin by Walden Pond as an experiment in simple living. His conclusion: loneliness isn't measured by the distance to other people."
+      }
+    ],
+    "modern_applications": [
+      "Social media increases the number of contacts and reduces the number of people you can message at night. These are different numbers.",
+      "Loneliness at school is often not about having no company, but about feeling that nobody in that company really knows you.",
+      "Being able to be bored and to be on your own is something today's children hardly practise: empty time is instantly filled by a screen."
+    ],
+    "videos": [
+      {
+        "title": "Why We are Fated to be Lonely",
+        "url": "https://www.youtube.com/watch?v=AtCR6P5rsXU",
+        "audience": "parent",
+        "duration": "The School of Life",
+        "lang": "en"
+      },
+      {
+        "title": "Solitude is not loneliness",
+        "url": "https://www.youtube.com/watch?v=WtEf4ECb9V4",
+        "audience": "parent",
+        "duration": "TEDx",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Hannah Arendt. The Origins of Totalitarianism — the last chapter, on loneliness",
+      "Henry David Thoreau. Walden — the chapter “Solitude”",
+      "Blaise Pascal. Pensées — the fragments on diversion",
+      "Michel de Montaigne. Essays, “Of Solitude”"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Little Prince",
+      "author": "Antoine de Saint-Exupéry",
+      "why": "The chapter about the fox: about taming, and why we need others at all"
+    },
+    {
+      "title": "Robinson Crusoe",
+      "author": "Daniel Defoe",
+      "why": "Being alone as a circumstance, not as a feeling"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "lesson_id": "ring_of_gyges",
+  "title": "The Invisible Ring",
+  "age_group": "5-8",
+  "theme": "honesty and conscience",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "rephrase",
+  "parent_setup": "The story of the hedgehog is based on a parable from Plato's Republic. In it Glaucon, Plato's brother, tells Socrates about a shepherd called Gyges: he found a ring that made him invisible and began to do whatever he liked. Glaucon is sure that anyone in his place would do the same: people are honest only while they are being watched. Socrates sets out to prove that this is not so.\n\nWhat it is about. If no one could see you and no one would ever find out, would you act differently? Why do we behave well: because it is right, or because someone is watching?\n\nWhat the conversation is about: where a reason to be honest comes from when no one is looking. The answer “he took the honey cake” is just as legitimate here as “he didn't”.",
+  "intro_text": "Today's theme is honesty. Why do we do the right thing: because it is right, or because someone is watching?\n\nRead the story aloud. Then ask the question — the bot will suggest where to take the conversation next.",
+  "story": "There once was a hedgehog. A perfectly ordinary one: he went to the forest school, played with his friends and loved honey cakes more than anything in the world.\n\nOne day after the rain the hedgehog was out for a walk and saw something shiny among the roots of an old oak. A ring. Plain, silver and cold.\n\nThe hedgehog put it on his paw.\n\nA hare came along the path — and walked right past without even saying hello. Then a squirrel ran by. Then a whole family of badgers. Nobody said a word to the hedgehog.\n\nThe hedgehog looked down — and couldn't see his own paws. The ring had made him invisible!\n\nThe hedgehog ran to the shop. Honey cakes lay piled high on the counter. The beaver baker stood beside them, counting coins and looking at nothing else.\n\nThe hedgehog reached out his paw towards a honey cake. And froze.",
+  "main_question": "What do you think the hedgehog did next?",
+  "branches": [
+    {
+      "id": "took_it",
+      "label": "He took the honey cake",
+      "say": "The honey cakes are so tasty, and no one can see him.",
+      "follow_up_1": "Why do you think, when no one is looking, you want to do something you're not allowed to?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What changes when someone is watching?”, “Does everyone want that?”.",
+      "follow_up_2": "What do you think would happen if the ring suddenly stopped working and the beaver saw the hedgehog?",
+      "child_conclusion_maps_to": [
+        "fear"
+      ],
+      "leads_to": [
+        {
+          "when": "The hedgehog would feel ashamed",
+          "to": "level3a"
+        },
+        {
+          "when": "The beaver would be angry",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "put_back",
+      "label": "He didn't take it, he pulled his paw back",
+      "say": "No one would have known — no one at all. And he still didn't take it.",
+      "follow_up_1": "Why do you think someone might not take it, even when no one can see?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “So what stops him?”, “Is that hard?”.",
+      "follow_up_2": "Who do you think would know if the hedgehog took the honey cake?",
+      "child_conclusion_maps_to": [
+        "conscience"
+      ],
+      "leads_to": [
+        {
+          "when": "The hedgehog himself",
+          "to": "level3a"
+        },
+        {
+          "when": "Nobody",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "asked",
+      "label": "He took off the ring and asked",
+      "say": "The hedgehog could have taken it without anyone noticing, but he decided to do it honestly.",
+      "follow_up_1": "Do you ever want to take something that isn't yours? What can you do then?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How does that feel?”, “And what if you ask and they say no?”. If your child doesn't want to talk about themselves, don't push: ask what their friend or favourite character would do.",
+      "follow_up_2": "What do you think is the difference between “asking” and “just taking”, if it's the same honey cake?",
+      "child_conclusion_maps_to": [
+        "habit"
+      ],
+      "leads_to": [
+        {
+          "when": "Asking is honest",
+          "to": "level3a"
+        },
+        {
+          "when": "No difference, it's the same cake",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "took_then_returned",
+      "label": "He took it and then brought it back",
+      "say": "So the hedgehog felt uneasy somehow, even though no one saw anything.",
+      "follow_up_1": "Where do you think that unpleasant feeling inside comes from when you've done something dishonest?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What is it like?”, “When does it go away?”.",
+      "follow_up_2": "Why do you think the hedgehog turned back?",
+      "child_conclusion_maps_to": [
+        "conscience"
+      ],
+      "leads_to": [
+        {
+          "when": "He felt ashamed",
+          "to": "level3a"
+        },
+        {
+          "when": "He was scared someone would find out",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Who sees when nobody sees?",
+      "say": "It happens: someone does something not very good, nobody notices and nobody scolds them, and still it feels bad inside.",
+      "question": "Where do you think that feeling comes from, if nobody scolded you?",
+      "follow_up": "Can you always trust that feeling inside?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "What if everyone had a ring?",
+      "question": "Imagine rings like this were handed out to everyone in the forest. The hare, the squirrel and the beaver too. Anyone can take whatever they want, and no one will see anyone. What do you think the forest would be like in a week?",
+      "reveal": "Why do you think people are honest even when no one can see them?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "There is no such thing as an invisible ring. But there are moments when no one can see you: nobody's home, and there are sweets in the kitchen. What do you think — what would a person be like if no one could ever see them at all?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "conscience": {
+      "philosopher": "Immanuel Kant",
+      "text": "The philosopher Immanuel Kant thought about this. He said we should do the right thing not because someone will see and praise us, but because it is right in itself. As if a quiet voice lives inside you that already knows."
+    },
+    "fear": {
+      "philosopher": "Thomas Hobbes",
+      "text": "The philosopher Thomas Hobbes thought about this. He believed that people behave well while someone is keeping an eye on them — and that is why people had to invent rules and laws, so everyone could live side by side in peace."
+    },
+    "habit": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle, one of the most famous philosophers in the world, thought about this. He said that people aren't born good — they become good, the way you learn to ride a bike. Every time you choose the honest way, like the hedgehog, it gets easier the next time."
+    },
+    "open": {
+      "philosopher": "Plato",
+      "text": "This riddle about the ring was made up by an ancient Greek called Plato. He didn't give an answer to it either — he just asked, and invited everyone to think for themselves."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about honesty and conscience.",
+    "takeaways": [
+      "Why do people do good even when no one is watching?",
+      "What would happen if everyone became invisible?",
+      "If a question is hard to answer, it's a good question."
+    ],
+    "thought_prompt": "Do you think it's worth putting on a ring like that if you found one?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Plato",
+        "years": "c. 427–347 BC",
+        "idea": "In the Republic, Glaucon tells the story of the shepherd Gyges, who found a ring of invisibility, and asks Socrates: is a person just by nature — or only out of fear of punishment?"
+      },
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "The categorical imperative: act so that the rule behind your action could become a law for everyone. What is right doesn't depend on whether anyone is watching."
+      },
+      {
+        "name": "Thomas Hobbes",
+        "years": "1588–1679",
+        "idea": "Without shared rules and a power that enforces them, human life would be, in his words, “solitary, poor, nasty, brutish, and short”. Good behaviour rests on being watched."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Virtue is a habit, not a one-off choice. A good person does good not out of fear, but because it has become their character."
+      },
+      {
+        "name": "Lawrence Kohlberg",
+        "years": "1927–1987",
+        "idea": "Stages of moral development: a child first obeys out of fear of punishment, then for approval, and only later by their own principles. At five, the answer “I'd take the honey cake” is not a worrying sign but normal for the age."
+      }
+    ],
+    "modern_applications": [
+      "Online anonymity is the same ring: people write things they would never say to someone's face.",
+      "Cameras in shops and on roads: we behave differently when we know we're being filmed.",
+      "A question of upbringing: raise a child under supervision, or raise them so that supervision isn't needed?"
+    ],
+    "videos": [
+      {
+        "title": "What would you do if you could become invisible?",
+        "url": "https://www.youtube.com/watch?v=Owj2_ti_K_Q",
+        "audience": "child",
+        "duration": "short",
+        "lang": "en"
+      },
+      {
+        "title": "The Ring of Gyges — When Power Corrupts",
+        "url": "https://www.youtube.com/watch?v=qhXEIeGKW68",
+        "audience": "parent",
+        "duration": "the myth retold",
+        "lang": "en"
+      },
+      {
+        "title": "Kohlberg's 6 Stages of Moral Development",
+        "url": "https://www.youtube.com/watch?v=bounwXLkme4",
+        "audience": "parent",
+        "duration": "Sprouts, 7 minutes",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Plato. The Republic, Book II — the myth of the ring of Gyges, just two pages (Benjamin Jowett's translation is free online)",
+      "Immanuel Kant. Groundwork of the Metaphysics of Morals — the key text, but not an easy one",
+      "Aristotle. Nicomachean Ethics, Book II — on virtue as a habit",
+      "PLATO (plato-philosophy.org) — ready-made questions on the Ring of Gyges for sessions with school children"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Hobbit",
+      "author": "J. R. R. Tolkien",
+      "why": "The chapter “Riddles in the Dark”: Bilbo finds the ring and becomes invisible for the first time"
+    },
+    {
+      "title": "Harry Potter and the Philosopher's Stone",
+      "author": "J. K. Rowling",
+      "why": "The invisibility cloak: where does Harry go when no one can see him, and why?"
+    }
+  ]
+}

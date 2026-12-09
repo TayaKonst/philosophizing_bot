@@ -1,0 +1,244 @@
+{
+  "lesson_id": "good_reason",
+  "title": "What Makes a Good Argument?",
+  "age_group": "9-12",
+  "theme": "arguments and opinions",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "example",
+  "parent_setup": "Four children argue about whether homework is needed, and the teacher says: “Four opinions. Everyone has an argument, but only one is strong.”\n\nWhat an argument is. An opinion is what a person thinks: “homework isn't needed”. An argument is a reason for thinking so, given so that someone else will agree. “It's going to rain today” is an opinion. “It's going to rain today: the sky is full of clouds” is an argument. Arguments can be strong or weak: you can see the clouds by looking out of the window, while “it'll rain because I feel like it will” is a weak argument.\n\nA proof is an argument that leaves no room for doubt, as in mathematics. In everyday arguments that rarely happens: even a strong argument usually leaves some room for doubt.\n\nWhat the conversation is about: how an argument differs from an opinion, and why some reasons seem stronger than others. An opinion says what you think, while an argument gives someone else a reason to think the same. Whether you can rely on “a clever person said so” and “everyone does it” — let your child decide for themselves.\n\nThis is the only lesson where one of the arguments in the story really is stronger than the rest. If your child chose another one, guide them with questions rather than corrections: what you find yourself is remembered better.",
+  "intro_text": "Today's theme is how an argument differs from an opinion, and what makes an argument strong. This is the most practical conversation of all: it will come in handy both in an argument with a teacher and when reading the news.\n\nBefore reading, explain to your child what an opinion is and what an argument is. How to say it simply — in the next message.\n\nThen read the story aloud and ask the question — the bot will suggest where to take the conversation next.",
+  "story": "A class started arguing: should homework be set?\n\nBen: “No. My big brother says homework is stupid, and he's already at university.”\n\nKate: “Yes. All decent schools set it, so that's how it should be.”\n\nAlex: “No. I hate it.”\n\nLara: “Yes. Last year we had no homework for a month, and the whole class did worse than usual on the test at the end of that month.”\n\nThe teacher listened to everyone and said:\n\n“Four opinions. Everyone has an argument, but only one is strong.”",
+  "main_question": "Who do you think has the strongest argument? And who has the weakest?",
+  "branches": [
+    {
+      "id": "lera",
+      "label": "Lara",
+      "say": "Lara told what really happened — that can be checked.",
+      "follow_up_1": "Can you give an example of another argument that can be checked?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that an argument can be checked and still turns out wrong?” If your child can't think of an example, offer one of your own: “take an umbrella: the forecast says rain” — that can be checked, but forecasts are sometimes wrong. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think would have to happen for Lara's argument to stop working?",
+      "child_conclusion_maps_to": [
+        "evidence"
+      ],
+      "leads_to": [
+        {
+          "when": "If they did badly for a different reason",
+          "to": "level3a"
+        },
+        {
+          "when": "Nothing, it's watertight",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "petya",
+      "label": "Ben",
+      "say": "His brother is already at university — it seems he ought to know.",
+      "follow_up_1": "Can you give an example of when it's worth believing someone who knows?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Can someone who knows be wrong?” If your child can't think of an example, offer one of your own: it's worth listening to a doctor about medicine, but not necessarily about football. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "When do you think pointing to a clever person works, and when doesn't it?",
+      "child_conclusion_maps_to": [
+        "authority"
+      ],
+      "leads_to": [
+        {
+          "when": "When they know about exactly this",
+          "to": "level3b"
+        },
+        {
+          "when": "It always works",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "katya",
+      "label": "Kate",
+      "say": "If all schools set homework, it seems that's how it should be.",
+      "follow_up_1": "Can you give an example of when “everyone does it” is a good reason?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that everyone does something wrong?” If your child can't think of an example, offer one of your own: everyone crosses on a red light — that still doesn't mean it's allowed. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think can go wrong if you do “what everyone does”?",
+      "child_conclusion_maps_to": [
+        "popular"
+      ],
+      "leads_to": [
+        {
+          "when": "Everyone can be wrong",
+          "to": "level3b"
+        },
+        {
+          "when": "Nothing, everyone isn't wrong",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "sasha",
+      "label": "Alex",
+      "say": "Alex honestly said what he feels — and feelings mean something too.",
+      "follow_up_1": "Can you give an example of when a feeling is an important reason?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does a feeling ever let you down?” If your child can't think of an example, offer one of your own: it's scary to go to the dentist, but it's still worth going. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think Alex's feeling is a reason only for him, or for the whole class?",
+      "child_conclusion_maps_to": [
+        "feeling"
+      ],
+      "leads_to": [
+        {
+          "when": "Only for him",
+          "to": "level3b"
+        },
+        {
+          "when": "For everyone — others find it hard too",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "What would make you change your mind",
+      "say": "For example, lots of people are sure you can't ride a bike in winter. But if you find out you can put studded tyres on the wheels, you have to change your mind: it turns out it's possible.",
+      "question": "What do you think has to happen for a person to change their mind?",
+      "follow_up": "And if nothing at all could make you change your mind — is it still an argument, or something else?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "Opinion and argument",
+      "question": "How do you think an opinion is different from an argument? Try saying it in one sentence.",
+      "reveal": "Why do you think an opinion alone convinces nobody, but an argument can?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "You can learn to tell a strong argument from a weak one, and it isn't that hard. There's a simple trick: ask yourself what would make you change your mind. If nothing would — it looks like you're not reasoning any more, just defending your opinion. What do you think could make you change your mind about homework?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "evidence": {
+      "philosopher": "Francis Bacon",
+      "text": "The philosopher Francis Bacon thought about this. He said: to find out the truth, you have to look at what really happens, and not believe a book just because everyone respects it. And he warned: people more readily notice what supports their opinion and let the rest go in one ear and out the other."
+    },
+    "authority": {
+      "philosopher": "John Locke",
+      "text": "The philosopher John Locke noticed that often what convinces us isn't the argument itself but the fact that a respected person said it. You can point to someone who knows, if they know about exactly what the argument is about. Ben's brother is at university — but does he know whether homework helps in Ben's class?"
+    },
+    "popular": {
+      "philosopher": "John Stuart Mill",
+      "text": "The philosopher John Stuart Mill wrote a whole book about this. He said: if most people think something, that still doesn't mean it's right. Even a true idea is worth testing — otherwise people start repeating it without understanding why."
+    },
+    "feeling": {
+      "philosopher": "David Hume",
+      "text": "The philosopher David Hume would have stood up for Alex: he believed that without feelings we wouldn't want anything or choose anything at all. But he also noticed: if I don't like something, it doesn't yet follow that it shouldn't exist."
+    },
+    "open": {
+      "philosopher": "Socrates",
+      "text": "The philosopher Socrates almost never argued directly. He asked questions — and the other person noticed for themselves where their argument was weak. Socrates believed that this way a person learns to think for themselves, rather than take things on trust."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about opinions and arguments.",
+    "takeaways": [
+      "An opinion says what you think. An argument gives someone else a reason to think the same.",
+      "Why are some arguments stronger than others — and when does “someone who knows said so” work, and when doesn't it?",
+      "The main test: what would make you change your mind?"
+    ],
+    "thought_prompt": "This week, let's catch each other out: as soon as someone says “everyone does it”, the other one asks: “Got a stronger argument?”"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "In Sophistical Refutations he was the first to describe tricks that look like strong arguments but actually prove nothing. In effect, the first textbook of logical fallacies."
+      },
+      {
+        "name": "Francis Bacon",
+        "years": "1561–1626",
+        "idea": "He insisted on relying on experience rather than authority. He described the “idols of the mind” — including the tendency to notice only what confirms you are right."
+      },
+      {
+        "name": "John Stuart Mill",
+        "years": "1806–1873",
+        "idea": "In On Liberty: the majority's opinion isn't proof, and forbidding it to be tested kills even a true idea, turning it into prejudice."
+      },
+      {
+        "name": "David Hume",
+        "years": "1711–1776",
+        "idea": "Reason by itself doesn't set goals: feelings set them. But “I don't like it” doesn't imply “it shouldn't be so”."
+      },
+      {
+        "name": "Karl Popper",
+        "years": "1902–1994",
+        "idea": "What distinguishes a scientific claim is that experience can refute it. Unscientific doesn't mean meaningless, though — Popper argued with those who thought so."
+      }
+    ],
+    "modern_applications": [
+      "Advertising is built almost entirely on appeals to authority and on “everyone has already chosen it”. Knowing these two tricks noticeably weakens it.",
+      "Arguments in comment sections quickly slide from arguments to opinions. The question “what would make you change your mind?” often brings them back.",
+      "Children need this skill as early as possible: at 9–12, arguments with peers are often won by whoever is louder, not by whoever has the better argument."
+    ],
+    "videos": [
+      {
+        "title": "Fact vs Opinion Explained — for children and grown-ups",
+        "url": "https://www.youtube.com/watch?v=k3Xx7xhTE5c",
+        "audience": "child",
+        "duration": "watch together",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "John Stuart Mill. On Liberty — chapter two, on freedom of thought",
+      "Francis Bacon. Novum Organum — on the idols of the mind"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "why": "The trial of the Knave: sentence first, evidence afterwards"
+    },
+    {
+      "title": "The Surprising Adventures of Baron Munchausen",
+      "author": "Rudolf Erich Raspe",
+      "why": "The most confident tone and not a single argument"
+    }
+  ],
+  "main_question_hint": "Use the buttons to mark the answer to the first question — about the strongest argument."
+}

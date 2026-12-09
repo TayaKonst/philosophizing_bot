@@ -1,0 +1,265 @@
+{
+  "lesson_id": "punishment",
+  "title": "Is Punishment Fair?",
+  "age_group": "5-8",
+  "theme": "punishment and fairness",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "objection",
+  "parent_setup": "“The Story of a Fierce Bad Rabbit” by Beatrix Potter (1906) is a tiny picture book for the very young. A bad Rabbit snatches a good Rabbit's carrot and scratches him. Then a man with a gun mistakes the bad Rabbit for a funny bird and shoots — and the bad Rabbit runs off without his tail and whiskers.\n\nIn the book the pictures do part of the telling. Where the text says “This is what happens—” and “this is all he finds on the bench”, the pictures show the tail and whiskers left lying on the bench. If you don't have the book, say it in your own words as you read: the shot only took off the bad Rabbit's tail and whiskers.\n\nWhat the conversation is about: what kind of punishment can be called fair, whether a punishment should be the same size as the wrong, and how “punishing” differs from “putting right”. There's a detail worth noticing: nobody punished the bad Rabbit on purpose — the man didn't even know about the carrot. If your child notices this themselves, give them time to think about it. And the good Rabbit never gets his carrot back.\n\nThe conversation may touch on your own punishments. If your child turns the conversation to you, answer honestly, without justifying yourself — including “I think I was wrong that time”. The last question of the lesson is about your punishments; if you're not ready to ask it, skip it.",
+  "intro_text": "Today's theme is punishment. When is a punishment fair, and when isn't it?\n\nRead aloud Beatrix Potter's “The Story of a Fierce Bad Rabbit”. It's very short. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Beatrix Potter",
+    "title": "The Story of a Fierce Bad Rabbit",
+    "part": "the whole story",
+    "note": "Beatrix Potter's original text (1906)."
+  },
+  "story": "This is a fierce bad Rabbit; look at his savage whiskers, and his claws and his turned-up tail.\n\nThis is a nice gentle Rabbit. His mother has given him a carrot.\n\nThe bad Rabbit would like some carrot.\n\nHe doesn’t say “Please.” He takes it!\n\nAnd he scratches the good Rabbit very badly.\n\nThe good Rabbit creeps away, and hides in a hole. It feels sad.\n\nThis is a man with a gun.\n\nHe sees something sitting on a bench. He thinks it is a very funny bird!\n\nHe comes creeping up behind the trees.\n\nAnd then he shoots—BANG!\n\nThis is what happens—\n\nBut this is all he finds on the bench, when he rushes up with his gun.\n\nThe good Rabbit peeps out of its hole,\n\nAnd it sees the bad Rabbit tearing past—without any tail or whiskers!",
+  "main_question": "Do you think the bad Rabbit got what he deserved?",
+  "branches": [
+    {
+      "id": "fair",
+      "label": "Yes, he deserved it",
+      "say": "He took the carrot without saying “Please” and scratched the good Rabbit very badly.",
+      "follow_up_1": "Who do you think could say that the bad Rabbit didn't deserve it? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the bad Rabbit could say: “I only took one carrot — and now I've got no tail and no whiskers!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Do you think a tail and whiskers for a carrot is fair?",
+      "child_conclusion_maps_to": [
+        "justice"
+      ],
+      "leads_to": [
+        {
+          "when": "No, that's too much",
+          "to": "level3a"
+        },
+        {
+          "when": "Yes, he hurt the good Rabbit",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "unfair",
+      "label": "No, that's too much for a carrot",
+      "say": "He took one carrot — and lost his tail and his whiskers.",
+      "follow_up_1": "Who do you think could say that it wasn't too much? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the good Rabbit could say: “He didn't just take my carrot, he scratched me very badly!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What do you think would have been a fair punishment for him?",
+      "child_conclusion_maps_to": [
+        "proportion"
+      ],
+      "leads_to": [
+        {
+          "when": "Give the carrot back and say sorry",
+          "to": "level3b"
+        },
+        {
+          "when": "Something smaller, but still a punishment",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "no_point",
+      "label": "Nobody punished him, it just happened",
+      "say": "The man didn't know anything about the carrot — he thought the bad Rabbit was a funny bird.",
+      "follow_up_1": "Who do you think could say that it was a punishment all the same? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “If he hadn't been so bad, he'd have been at home, not sitting on that bench.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Do you think the bad Rabbit will stop taking other people's carrots now?",
+      "child_conclusion_maps_to": [
+        "deterrence"
+      ],
+      "leads_to": [
+        {
+          "when": "Yes, he got a fright",
+          "to": "level3b"
+        },
+        {
+          "when": "No, he doesn't know why it happened",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "find_guilty",
+      "label": "The good Rabbit should get his carrot back",
+      "say": "The bad Rabbit ran off, but the good Rabbit is still hurt and still has no carrot.",
+      "follow_up_1": "Who do you think could say that getting the carrot back isn't enough? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “If he only has to give it back, he'll just take it again tomorrow.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What else do you think the bad Rabbit could do to put things right?",
+      "child_conclusion_maps_to": [
+        "repair"
+      ],
+      "leads_to": [
+        {
+          "when": "Say sorry",
+          "to": "level3b"
+        },
+        {
+          "when": "Nothing — the scratches still hurt",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "How big should a punishment be?",
+      "question": "The bad Rabbit took one carrot and lost his tail and whiskers. Who do you think should decide how big a punishment should be?",
+      "follow_up": "And is there a punishment after which things only get worse?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "If he had said sorry",
+      "question": "Imagine the bad Rabbit came back and said to the good Rabbit: “I'm sorry I took your carrot and scratched you.” What do you think the good Rabbit should do then?",
+      "reveal": "How do you think “punishing” is different from “helping someone put things right”?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "Punishments aren't only in fairy tales: real laws are written about them, and people decide what is fair and what isn't. What do you think a fair punishment should be like?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "deterrence": {
+      "philosopher": "Jeremy Bentham",
+      "text": "The philosopher Jeremy Bentham reasoned like this: punishment is itself an evil, and the only thing that can justify it is that it prevents a bigger evil — for example, that the bad Rabbit stops taking carrots. But if he doesn't even know why it happened, will it help?",
+      "objection": "Someone could object: whether or not it helps, the bad Rabbit hurt someone. Shouldn't something happen to him anyway?"
+    },
+    "repair": {
+      "philosopher": "Plato",
+      "text": "The philosopher Plato wrote that punishment should heal, not take revenge. He compared it to medicine: bitter, unpleasant, but needed so that a person gets better, not worse.",
+      "objection": "Someone could object: if all he has to do is give the carrot back, he'll decide he can take anything, and just give it back if he's caught."
+    },
+    "justice": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle thought about this. He said that justice is when everyone gets what their deeds deserve. And if someone gets what they don't deserve, that isn't justice any more, whatever you call it.",
+      "objection": "Someone could object: the bad Rabbit took one carrot and lost his tail for ever. Is that really what his deed deserved?"
+    },
+    "open": {
+      "philosopher": "Seneca",
+      "text": "The philosopher Seneca wrote a whole book about anger. He advised never to punish in the heat of the moment: while you're angry, it's better to wait and cool down. Whoever punishes in anger is more often thinking not about how to put things right, but about how to get their own back."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇",
+    "proportion": {
+      "philosopher": "Cesare Beccaria",
+      "text": "The Italian thinker Cesare Beccaria wrote a famous book about punishments. He said a punishment should be the right size for the wrong: not much bigger, and not much smaller. Otherwise it stops being fair and just becomes cruel.",
+      "objection": "Someone could object: but how do you measure it? Who can say how many whiskers a carrot is worth?"
+    }
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about punishment and fairness.",
+    "takeaways": [
+      "Can a punishment be unfair — and what then?",
+      "How is “punishing” different from “helping someone put things right”?",
+      "Do things get better after a punishment?"
+    ],
+    "thought_prompt": "Which of my punishments seemed unfair to you? Tell me, I really want to know."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Plato",
+        "years": "c. 427–347 BC",
+        "idea": "In the Gorgias: punishment heals the soul as medicine heals the body. For Plato, getting away with it is worse than being punished."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Retributive justice: to each according to their deeds. Punishing the innocent isn't strictness, it's a different thing altogether."
+      },
+      {
+        "name": "Seneca",
+        "years": "c. 4 BC — AD 65",
+        "idea": "In the treatise On Anger: do nothing while you're angry, and punish not because a wrong has been done, but so that it won't be done again — he attributes this thought to Plato."
+      },
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "A person is not a means: punishing one person in order to influence another is unacceptable, even if it works."
+      },
+      {
+        "name": "Jeremy Bentham",
+        "years": "1748–1832",
+        "idea": "Punishment is itself an evil and is justified only by preventing a greater evil. The whole modern debate about effectiveness starts here."
+      },
+      {
+        "name": "Cesare Beccaria",
+        "years": "1738–1794",
+        "idea": "On Crimes and Punishments (1764): a punishment must be proportionate to the crime, certain rather than severe, and never crueller than needed to prevent harm."
+      }
+    ],
+    "modern_applications": [
+      "Punishing the whole class for one pupil is the quickest way to get bullying: the punishment is passed from the teacher onto the children.",
+      "Restorative practices, where the one at fault puts right what they did, work better than penalties in many schools.",
+      "A child who was punished unfairly remembers not the lesson but the unfairness. This applies to rules at home too."
+    ],
+    "videos": [
+      {
+        "title": "How restorative justice could end mass incarceration",
+        "url": "https://www.youtube.com/watch?v=wPA-p6UUDl4",
+        "audience": "parent",
+        "duration": "TEDx, restorative justice",
+        "lang": "en"
+      },
+      {
+        "title": "Who Belongs In Prison? — Erin Kelly",
+        "url": "https://www.youtube.com/watch?v=rvhOm8THysM",
+        "audience": "parent",
+        "duration": "TEDx, a philosopher on punishment",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Plato. Gorgias — an argument about whether it's better to suffer injustice or to commit it",
+      "Aristotle. Nicomachean Ethics, Book V — on the kinds of justice",
+      "Michel Foucault. Discipline and Punish — a history of how punishment has changed"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Tale of Two Bad Mice",
+      "author": "Beatrix Potter",
+      "why": "Two mice smash up a dolls' house — and then try to put things right"
+    },
+    {
+      "title": "The Fisherman and His Wife",
+      "author": "the Brothers Grimm",
+      "why": "The wife asks for more and more — and in the end they're back in their old hovel. Was that fair to the fisherman?"
+    }
+  ]
+}

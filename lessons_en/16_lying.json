@@ -1,0 +1,234 @@
+{
+  "lesson_id": "lying",
+  "title": "Is It OK to Lie?",
+  "age_group": "5-8",
+  "theme": "truth and lies",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "example",
+  "parent_setup": "This is the famous story of George Washington and the cherry tree, from a book about Washington's life by the American writer Mason Locke Weems (1806). Weems claims an old lady who knew the family told it to him. Washington later became the first President of the United States.\n\nWhat it is about. Little George damages his father's favourite cherry tree with his new hatchet. His father asks who did it — and George, after a moment's hesitation, says: “I can't tell a lie, Pa. I did cut it with my hatchet.” His father isn't angry; he's glad.\n\nAn interesting fact: most historians think Weems made this story up. So a story about never lying is itself, most likely, invented. If your child gets there, it's a wonderful question for the end of the conversation.\n\nWhat the conversation is about: why it's sometimes hard to tell the truth, and whether all untruths are the same. All the questions here are about George and about people in general, not about your child. So it's better not to bring up times your child lied to you, even jokingly: then they'll start giving the “right” answers.\n\nThe language is old-fashioned: “barked” means he stripped off the bark; five guineas was a lot of money.",
+  "intro_text": "Today's theme is truth and lies. Why is it sometimes so hard to own up?\n\nRead aloud the story of George Washington and the cherry tree, as Mason Locke Weems told it in 1806. Before reading, you can say: George Washington grew up to become the first President of the United States, and this is a story about him as a little boy. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Mason Locke Weems",
+    "title": "The Life of Washington",
+    "part": "the cherry-tree story from chapter 2",
+    "note": "Mason Locke Weems's original text (fifth edition, 1806)."
+  },
+  "story": "“When George,” said she, “was about six years old, he was made the wealthy master of a hatchet! of which, like most little boys, he was immoderately fond, and was constantly going about chopping every thing that came in his way.\n\nOne day, in the garden, where he often amused himself hacking his mother’s pea-sticks, he unluckily tried the edge of his hatchet on the body of a beautiful young English cherry-tree, which he barked so terribly, that I don’t believe the tree ever got the better of it.\n\nThe next morning the old gentleman, finding out what had befallen his tree, which, by the by, was a great favourite, came into the house; and with much warmth asked for the mischievous author, declaring at the same time, that he would not have taken five guineas for his tree. Nobody could tell him any thing about it.\n\nPresently George and his hatchet made their appearance. ‘George,’ said his father, ‘do you know who killed that beautiful little cherry tree yonder in the garden?’\n\nThis was a tough question; and George staggered under it for a moment; but quickly recovered himself: and looking at his father, with the sweet face of youth brightened with the inexpressible charm of all-conquering truth, he bravely cried out, ‘I can’t tell a lie, Pa; you know I can’t tell a lie. I did cut it with my hatchet.’\n\n—Run to my arms, you dearest boy, cried his father in transports, run to my arms; glad am I, George, that you killed my tree; for you have paid me for it a thousand fold. Such an act of heroism in my son is more worth than a thousand trees, though blossomed with silver, and their fruits of purest gold.”",
+  "main_question": "Why do you think George told the truth?",
+  "branches": [
+    {
+      "id": "truth",
+      "label": "Because lying is wrong",
+      "say": "He said so himself: “I can't tell a lie.”",
+      "follow_up_1": "Can you give an example of when it's hard for a person to tell the truth?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is it ever easy to tell the truth?” If your child can't think of an example, offer one of your own: you broke a cup and you're afraid you'll be told off. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think George would still have told the truth if he'd known he would be punished?",
+      "child_conclusion_maps_to": [
+        "duty"
+      ],
+      "leads_to": [
+        {
+          "when": "Yes, all the same",
+          "to": "level3a"
+        },
+        {
+          "when": "No, he'd have kept quiet",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "lied",
+      "label": "He'd be found out anyway",
+      "say": "He walked in carrying his hatchet — it was pretty clear who had done it.",
+      "follow_up_1": "Can you give an example of when it's pointless to lie, because everyone will find out anyway?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does a lie ever never get found out?” If your child can't think of an example, offer one of your own: someone eats the last sweet when nobody is in the kitchen. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think George would have owned up if he'd hidden the hatchet first?",
+      "child_conclusion_maps_to": [
+        "consequences"
+      ],
+      "leads_to": [
+        {
+          "when": "Yes, he's honest",
+          "to": "level3a"
+        },
+        {
+          "when": "No, he'd have kept quiet",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "depends",
+      "label": "He was brave",
+      "say": "The story says George “staggered” for a moment — so it wasn't easy for him.",
+      "open_question": "Why brave?",
+      "follow_up_1": "Can you give an example of when telling the truth takes courage?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Is it ever easy to tell the truth?” If your child can't think of an example, offer one of your own: you broke a cup and you're afraid you'll be told off. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Why do you think his father wasn't angry, though he loved that tree?",
+      "child_conclusion_maps_to": [
+        "courage"
+      ],
+      "leads_to": [
+        {
+          "when": "The truth mattered more than the tree",
+          "to": "level3a"
+        },
+        {
+          "when": "He was angry, he just didn't show it",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Telling the truth",
+      "say": "It happens: you do something wrong and you really want to say “it wasn't me”.",
+      "question": "Does it ever feel easier after telling the truth? Why?",
+      "follow_up": "Do you think there's a truth that's better left unsaid?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "A made-up story about the truth",
+      "question": "Many historians think the man who wrote this story made it up himself. Do you think a made-up story can teach you not to lie?",
+      "reveal": "Do you think making up a story is the same as lying? Why?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "Almost all grown-ups teach children not to lie — and almost all of them sometimes say “delicious” when it isn't. Some believe you must never lie, not even a little. Others believe that sometimes an untruth protects a person. What do you think — who is right?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "duty": {
+      "philosopher": "Immanuel Kant",
+      "text": "The philosopher Immanuel Kant thought about this very strictly. He believed you must never lie at all, not even to save someone — because as soon as there is one exception, people will stop trusting words altogether."
+    },
+    "consequences": {
+      "philosopher": "John Stuart Mill",
+      "text": "The philosopher John Stuart Mill looked at consequences: what happens because of what you do. George's father lost his tree, but he gained a son he could trust. Mill warned that trust between people is too precious to spend on small things."
+    },
+    "open": {
+      "philosopher": "Augustine",
+      "text": "The philosopher Augustine considered every lie bad — absolutely every one. But he honestly wrote down that some cases troubled him and he didn't know what to do. So if you find it hard to answer, you're in very good company."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇",
+    "courage": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle, the famous ancient Greek philosopher, thought about this. He said that being brave doesn't mean not being afraid. It means being afraid — and still doing what's right. George staggered for a moment, and then told the truth."
+    }
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about truth and lies.",
+    "takeaways": [
+      "Why is it sometimes hard to tell the truth?",
+      "Does telling the truth take courage?",
+      "Is it ever better to lie?"
+    ],
+    "thought_prompt": "What do you think is better to hear: a pleasant untruth or an unpleasant truth?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "You must not lie under any circumstances: a rule that allows exceptions stops being a rule. The strictest position in this debate."
+      },
+      {
+        "name": "Benjamin Constant",
+        "years": "1767–1830",
+        "idea": "He objected to Kant: telling the truth is a duty only towards someone who has a right to it. Their argument became a classic."
+      },
+      {
+        "name": "Thomas Aquinas",
+        "years": "1225–1274",
+        "idea": "He distinguished lying from keeping silent: a lie is asserting what you yourself believe to be untrue. Choosing which truth to tell is not a lie."
+      },
+      {
+        "name": "Augustine",
+        "years": "354–430",
+        "idea": "He wrote two treatises on lying and condemned it entirely — but honestly admitted that some cases left him at a loss."
+      },
+      {
+        "name": "John Stuart Mill",
+        "years": "1806–1873",
+        "idea": "Utilitarianism: judge by consequences. At the same time he warned that trust in words is a public good that lying wears away."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Courage is the mean between cowardice and recklessness: feeling fear about the right things, to the right degree, and acting well all the same (Nicomachean Ethics, Book III)."
+      }
+    ],
+    "modern_applications": [
+      "Children under six or seven often don't tell made-up stories apart from lies: for them fantasy and deception are the same act, and scolding them for fantasy makes no sense.",
+      "A child who regularly gets into more trouble for telling the truth than for keeping quiet quickly draws the correct conclusion. That isn't about honesty, it's about arithmetic.",
+      "Asking “did you break it?” when the answer is obvious is almost an invitation to lie. It's better to say “I see it got broken” and talk from there."
+    ],
+    "videos": [
+      {
+        "title": "Ethical dilemma: Would you lie? — Sarah Stroud",
+        "url": "https://www.youtube.com/watch?v=OI-G23HF6Sw",
+        "audience": "parent",
+        "duration": "TED-Ed, animated",
+        "lang": "en"
+      },
+      {
+        "title": "The language of lying — Noah Zandan",
+        "url": "https://www.youtube.com/watch?v=H0-WkpmTPrM",
+        "audience": "parent",
+        "duration": "TED-Ed",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Immanuel Kant. On a Supposed Right to Lie from Philanthropy — four pages, a reply to Constant",
+      "Augustine. On Lying — a treatise where you can see him doubting",
+      "Paul Ekman. Why Kids Lie — practical and without moralising"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Adventures of Pinocchio",
+      "author": "Carlo Collodi",
+      "why": "A nose that shows everything you'd like to hide"
+    },
+    {
+      "title": "The Boy Who Cried Wolf",
+      "author": "Aesop",
+      "why": "A lie breaks trust — it isn't punished by a thunderbolt"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "lesson_id": "breaking_rules",
+  "title": "Is It OK to Break the Rules?",
+  "age_group": "5-8",
+  "theme": "rules and conscience",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "why",
+  "parent_setup": "“The Tale of Peter Rabbit” by Beatrix Potter (1902) is one of the best-known children's books in English. If you have it at home with the pictures, read from the book — the text is the same.\n\nWhat it is about. Mrs Rabbit tells her children they may go anywhere except Mr McGregor's garden. Peter goes straight there, eats the vegetables, is chased, loses his jacket and shoes, and only just escapes. In the evening he feels ill and gets camomile tea, while his sisters have bread and milk and blackberries.\n\nWhat the conversation is about: what rules are for, whether a rule can sometimes be broken, and whether breaking it is wrong only when something bad happens. Notice that the book itself doesn't scold Peter — it just tells what happened. It's better if you don't scold him either: let your child decide.",
+  "intro_text": "Today's theme is rules: what they are for, and whether they can ever be broken.\n\nRead aloud Beatrix Potter's “The Tale of Peter Rabbit”. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Beatrix Potter",
+    "title": "The Tale of Peter Rabbit",
+    "part": "the tale, slightly shortened",
+    "note": "Beatrix Potter's original text (1902)."
+  },
+  "story": "Once upon a time there were four little Rabbits, and their names were— Flopsy, Mopsy, Cotton-tail, and Peter.\n\nThey lived with their Mother in a sand-bank, underneath the root of a very big fir-tree.\n\n‘Now my dears,’ said old Mrs. Rabbit one morning, ‘you may go into the fields or down the lane, but don’t go into Mr. McGregor’s garden: your Father had an accident there; he was put in a pie by Mrs. McGregor.’\n\n‘Now run along, and don’t get into mischief. I am going out.’\n\n…\n\nFlopsy, Mopsy, and Cottontail, who were good little bunnies, went down the lane to gather blackberries:\n\nBut Peter, who was very naughty, ran straight away to Mr. McGregor’s garden, and squeezed under the gate!\n\nFirst he ate some lettuces and some French beans; and then he ate some radishes;\n\nAnd then, feeling rather sick, he went to look for some parsley.\n\nBut round the end of a cucumber frame, whom should he meet but Mr. McGregor!\n\nMr. McGregor was on his hands and knees planting out young cabbages, but he jumped up and ran after Peter, waving a rake and calling out, ‘Stop thief!’\n\nPeter was most dreadfully frightened; he rushed all over the garden, for he had forgotten the way back to the gate.\n\nHe lost one of his shoes among the cabbages, and the other shoe amongst the potatoes.\n\n…\n\nPeter gave himself up for lost, and shed big tears; but his sobs were overheard by some friendly sparrows, who flew to him in great excitement, and implored him to exert himself.\n\nMr. McGregor came up with a sieve, which he intended to pop upon the top of Peter; but Peter wriggled out just in time, leaving his jacket behind him.\n\n…\n\nPeter sat down to rest; he was out of breath and trembling with fright, and he had not the least idea which way to go. Also he was very damp with sitting in that can.\n\n…\n\nMr. McGregor caught sight of him at the corner, but Peter did not care. He slipped underneath the gate, and was safe at last in the wood outside the garden.\n\nPeter never stopped running or looked behind him till he got home to the big fir-tree.\n\nHe was so tired that he flopped down upon the nice soft sand on the floor of the rabbit-hole and shut his eyes. His mother was busy cooking; she wondered what he had done with his clothes. It was the second little jacket and pair of shoes that Peter had lost in a fortnight!\n\nI am sorry to say that Peter was not very well during the evening.\n\n‘One table-spoonful to be taken at bed-time.’\n\nBut Flopsy, Mopsy, and Cotton-tail had bread and milk and blackberries for supper.",
+  "main_question": "Do you think Peter was wrong to go into Mr McGregor's garden?",
+  "branches": [
+    {
+      "id": "call_adult",
+      "label": "Yes, his mother told him not to",
+      "say": "His mother said it clearly: you may go anywhere, but not into Mr McGregor's garden.",
+      "follow_up_1": "Which rule in our home seems the most important to you?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why that one?”, “What would happen without it?”.",
+      "follow_up_2": "Why do you think his mother said not to go there?",
+      "child_conclusion_maps_to": [
+        "rule"
+      ],
+      "leads_to": [
+        {
+          "when": "Because it's dangerous",
+          "to": "level3a"
+        },
+        {
+          "when": "Because it isn't their garden",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "go_out",
+      "label": "Not really, he got home safe",
+      "say": "He escaped in the end, and got home to the big fir-tree.",
+      "follow_up_1": "What aren't you allowed to do yet, though you really want to?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why aren't you allowed?”, “What do you think would happen if you did it?”.",
+      "follow_up_2": "Peter lost his jacket and his shoes, and he felt sick all evening. Do you think the lettuces were worth it?",
+      "child_conclusion_maps_to": [
+        "result"
+      ],
+      "leads_to": [
+        {
+          "when": "No, it went badly",
+          "to": "level3a"
+        },
+        {
+          "when": "Yes, it was an adventure",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "ask_why",
+      "label": "It isn't his garden",
+      "say": "Mr McGregor shouted “Stop thief!” — Peter was eating vegetables someone else had grown.",
+      "open_question": "Why does that matter?",
+      "follow_up_1": "What do you think is the difference between breaking a rule and taking something that isn't yours?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Which is worse?”, “Can it be both at once?”.",
+      "follow_up_2": "What do you think would happen if all the rabbits went into Mr McGregor's garden?",
+      "child_conclusion_maps_to": [
+        "universal"
+      ],
+      "leads_to": [
+        {
+          "when": "Nothing would be left",
+          "to": "level3b"
+        },
+        {
+          "when": "Mr McGregor would put up a fence",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "What rules are for",
+      "say": "Lots of children aren't allowed to cross a big road without a grown-up, and it seems unfair to them: they do look both ways! And the grown-ups still don't allow it.",
+      "question": "Why do you think grown-ups make up rules?",
+      "follow_up": "And which rule seems unnecessary to you?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "If everyone did as they liked",
+      "hint": "If you've done the lesson “The Invisible Ring”, you can remind your child: there we thought about what would happen if everyone became invisible.",
+      "question": "Imagine there are no rules at all and everyone does what they want. What do you think would happen then?",
+      "reveal": "Which rule do you think would be needed first, if there were no rules at all?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "Some rules you follow without thinking, and others you really want to break. Some people think a rule must always be followed, even when you really don't want to. Others think it can sometimes be broken for the sake of something important. What do you think — who is right?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "result": {
+      "philosopher": "John Stuart Mill",
+      "text": "The philosophers John Stuart Mill and Jeremy Bentham thought about this. They believed you have to look at how things turned out: who is better off and who is worse off. Peter got home — but without his jacket and shoes, and with a tummy ache."
+    },
+    "rule": {
+      "philosopher": "Socrates",
+      "text": "Here is what the philosopher Socrates did. When he was sentenced to death, his friends offered to help him escape from prison — and he refused. He said: all my life I have lived by the laws of this city, and if I break them now, when it doesn't suit me, what will be left of them?"
+    },
+    "universal": {
+      "philosopher": "Immanuel Kant",
+      "text": "The philosopher Immanuel Kant suggested a test: what would happen if everyone did this? If all the rabbits went into the garden, there would be nothing left of it. So, Kant would say, nobody should."
+    },
+    "open": {
+      "philosopher": "Socrates",
+      "text": "The philosopher Socrates believed the most honest thing is to admit that you don't know something. He used to say: I know that I know nothing. And that is exactly where real thinking begins."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about rules — and whether they can be broken.",
+    "takeaways": [
+      "What are rules for?",
+      "Can a rule ever be broken — and for the sake of what?",
+      "Is breaking a rule wrong only if something bad happens?"
+    ],
+    "thought_prompt": "Let's make up one new rule for our home — and explain what it's for."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Socrates",
+        "years": "469–399 BC",
+        "idea": "In the dialogue Crito he refuses to escape from prison: having lived his life by the city's laws, he had silently agreed to them, and breaking them now would mean destroying what the city stands on."
+      },
+      {
+        "name": "Henry David Thoreau",
+        "years": "1817–1862",
+        "idea": "If a law is unjust, it is a moral duty to break it. He refused to pay taxes because the money went to support slavery, and went to jail."
+      },
+      {
+        "name": "Martin Luther King Jr.",
+        "years": "1929–1968",
+        "idea": "Following Augustine: an unjust law is no law at all. But resistance must be peaceful and open: you break the law and accept the punishment, showing how unjust it is."
+      },
+      {
+        "name": "Immanuel Kant",
+        "years": "1724–1804",
+        "idea": "A rule must be universal: act so that the rule behind your action could become a law for everyone."
+      },
+      {
+        "name": "John Stuart Mill",
+        "years": "1806–1873",
+        "idea": "Utilitarianism: a rule may be broken if that leads to a greater common good. What matters is the result, not the act itself."
+      }
+    ],
+    "modern_applications": [
+      "School rules: which of them protect children, and which are just convenient for grown-ups?",
+      "Almost all the laws that seem obvious today were once changed by people who broke the old ones."
+    ],
+    "videos": [
+      {
+        "title": "The world needs more civil disobedience, not less",
+        "url": "https://www.youtube.com/watch?v=T-tgDCQdsJY",
+        "audience": "parent",
+        "duration": "TEDx",
+        "lang": "en"
+      },
+      {
+        "title": "Martin Luther King Jr. on just and unjust laws",
+        "url": "https://www.youtube.com/watch?v=jBkgdGIBv00",
+        "audience": "parent",
+        "duration": "an excerpt from a speech",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Plato. Crito — a short dialogue, about fifteen pages",
+      "Henry David Thoreau. Civil Disobedience — a short essay",
+      "Immanuel Kant. On a Supposed Right to Lie from Philanthropy — four pages of argument with Constant"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Tale of Benjamin Bunny",
+      "author": "Beatrix Potter",
+      "why": "Peter goes back into the garden to fetch his clothes — this time with his cousin"
+    },
+    {
+      "title": "Pippi Longstocking",
+      "author": "Astrid Lindgren",
+      "why": "The heroine breaks every rule there is, and it turns out differently each time"
+    }
+  ]
+}

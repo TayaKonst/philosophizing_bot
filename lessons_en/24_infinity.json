@@ -1,0 +1,266 @@
+{
+  "lesson_id": "infinity",
+  "title": "Infinity",
+  "age_group": "9-12",
+  "theme": "infinity and paradoxes",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "objection",
+  "parent_setup": "This hotel was invented about a hundred years ago by the mathematician David Hilbert. It has infinitely many rooms, all of them are taken — and still there's room for a new guest: everyone moves into the next room.\n\nWhat the conversation is about: whether a part can be as big as the whole, and whether the usual rules of counting work for infinity.",
+  "intro_text": "Today's theme is infinity.\n\nBefore reading, ask your child: “What's the biggest number you know?” Whatever they say, suggest adding one to it — that makes an even bigger one. And you can keep adding forever. Say: “Something that never ends is called infinity. Now here's a story about a hotel whose rooms never run out.”\n\nThen read the story aloud and ask the question — the bot will suggest where to take the conversation next.",
+  "story": "In a certain town there is a hotel with an infinite number of rooms. Room one, room two, room three, room four — and so on forever: the rooms never run out.\n\nOne evening every room is taken. Every single one; there are no free rooms.\n\nAnd then one more guest arrives.\n\nThe receptionist says: “No problem.”\n\nHe asks the guest in room one to move to room two. The guest in room two to room three. From room three to room four. And so on throughout the whole hotel: everyone moves into the next room.\n\nRoom one becomes free. The new guest checks in.\n\nThe hotel was full — and yet there was room.",
+  "main_question": "Do you think that's possible?",
+  "branches": [
+    {
+      "id": "yes",
+      "label": "It's possible",
+      "say": "The rooms never run out, so everyone has somewhere to move to.",
+      "follow_up_1": "Who do you think could say it's impossible? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “If the hotel is full, there's no room — and that's that!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What do you think the receptionist should do if a hundred new guests arrive at once?",
+      "child_conclusion_maps_to": [
+        "actual"
+      ],
+      "leads_to": [
+        {
+          "when": "Move everyone a hundred rooms along",
+          "to": "level3a",
+          "say": "Yes, that works: everyone moves a hundred rooms further. Now here's a trickier riddle."
+        },
+        {
+          "when": "I don't know, that's too many",
+          "to": "level3b",
+          "say": "Let's try it with an even bigger number of guests."
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "no_cheat",
+      "label": "It's impossible",
+      "say": "It sounds like a trick: the hotel was full — and suddenly there's room.",
+      "follow_up_1": "Who do you think could say there's no trick here? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, the receptionist could say: “Find me a guest who's been left without a room!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Where do you think the receptionist might have cheated?",
+      "child_conclusion_maps_to": [
+        "potential"
+      ],
+      "leads_to": [
+        {
+          "when": "Someone was left without a room",
+          "to": "level3a"
+        },
+        {
+          "when": "I can't find the trick",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "last_guest",
+      "label": "What about the last guest? He has nowhere to go",
+      "say": "In an ordinary hotel there really is a last guest. But in this one the rooms never run out.",
+      "open_question": "What do you mean?",
+      "follow_up_1": "Who do you think could say there's no last guest? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “Name any room — the next guest's room number is one bigger.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What room number do you think the last guest has?",
+      "child_conclusion_maps_to": [
+        "paradox"
+      ],
+      "leads_to": [
+        {
+          "when": "There's no last one, the rooms never end",
+          "to": "level3b"
+        },
+        {
+          "when": "The biggest one",
+          "to": "level3v",
+          "say": "Let's check: take the biggest room number and add one to it. You get an even bigger number — so the first one wasn't the biggest."
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "not_real",
+      "label": "It's made up, there's no such hotel",
+      "say": "You really can't build a hotel like that. It was invented on purpose.",
+      "open_question": "What do you mean?",
+      "follow_up_1": "Who do you think could say it's still useful to think about a hotel like that? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, a mathematician could say: “There are infinitely many numbers too — and the same wonders happen with them.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "Why do you think people make up things that don't exist?",
+      "child_conclusion_maps_to": [
+        "abstraction"
+      ],
+      "leads_to": [
+        {
+          "when": "To puzzle over them",
+          "to": "level3a"
+        },
+        {
+          "when": "There's no point",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Achilles and the tortoise",
+      "question": "In the hotel the moving never ends — and yet the new guest checked in. There's a similar old riddle. Achilles runs ten times faster than a tortoise and gives her a head start. By the time he gets to where she was, she has crawled a little further. He gets there — she's crawled a little further again. And so on forever. Do you think he'll catch her?",
+      "follow_up": "In real life he will — you can see that on any running track. Where do you think the mistake in the reasoning is?",
+      "follow_up_hint": "This riddle has an answer, but it isn't simple. Mathematicians explain it like this: there are infinitely many steps, but each one is ten times shorter than the one before and takes ten times less time. Together they add up to a finite distance and a finite time — and at that moment Achilles catches the tortoise. If your child didn't find the mistake, that's normal: the riddle really is hard."
+    },
+    {
+      "id": "level3b",
+      "title": "The infinite bus",
+      "question": "Now a bus pulls up at the hotel, and it also has infinitely many guests. The hotel is still full. Do you think there's room for them?",
+      "reveal": "The receptionist came up with this: each guest moves to the room with double their number — from room one to room two, from two to four, from three to six. Which rooms do you think have become free?",
+      "reveal_hint": "All the odd-numbered rooms are free: one, three, five and so on — there are infinitely many of them, and all the guests from the bus will fit. If your child doesn't work it out, give them a hint."
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "In ordinary life everything comes to an end sometime: the pages of a book, the sweets in a box, the rooms in a hotel. But in this story the rooms never end — that's why there's always room for a new guest. What do you think — is there anything in the world that never ends?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "actual": {
+      "philosopher": "Georg Cantor",
+      "text": "The mathematician Georg Cantor thought about this. And he proved an amazing thing: there are different infinities, and one can be bigger than another. For example, if you wanted to fit all the points on a ruler into our hotel, even on a tiny piece of it, there wouldn't be enough rooms, however you moved people around.",
+      "objection": "Someone could object, like Aristotle: an infinite hotel can never be finished — so all its rooms just don't exist at once."
+    },
+    "potential": {
+      "philosopher": "Aristotle",
+      "text": "The philosopher Aristotle had his doubts about this. He said: you can count forever — you can always add one more to any number. But you can't have the whole of infinity at once — not in a hotel, not anywhere.",
+      "objection": "Someone could object, like the mathematician Hilbert: find a guest who's been left without a room. If there isn't one — where's the trick?"
+    },
+    "paradox": {
+      "philosopher": "Galileo Galilei",
+      "text": "The scientist Galileo Galilei puzzled over this. He noticed that the numbers you get by multiplying a number by itself (1, 4, 9, 16…) seem to be fewer than all the numbers. But every number has its own square: 1 has 1, 2 has 4, 3 has 9… So there are just as many of them. And Galileo decided that you can't say “more” and “fewer” about infinity.",
+      "objection": "Someone could object: there's no last guest — the rooms never end. So there's nobody to be left without a room."
+    },
+    "abstraction": {
+      "philosopher": "David Hilbert",
+      "text": "This hotel was invented by the mathematician David Hilbert. He knew perfectly well there's no such hotel, and invented it on purpose — to show what amazing things happen with something that never ends.",
+      "objection": "Someone could object: if there's no such hotel, there's no point thinking about it."
+    },
+    "open": {
+      "philosopher": "Zeno of Elea",
+      "text": "The ancient philosopher Zeno made up tricky problems about things that can be divided forever. For example, that a fast runner can never catch a tortoise. Answering them turned out to be anything but simple."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about infinity.",
+    "takeaways": [
+      "What happens to something that never ends? Even a full hotel can take a new guest.",
+      "Can you trust a piece of reasoning if its answer seems strange?"
+    ],
+    "thought_prompt": "Try explaining Hilbert's hotel to someone else at dinner. It's harder than it seems."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Zeno of Elea",
+        "years": "c. 490–430 BC",
+        "idea": "He invented the riddles about motion — the paradoxes. The best known is about Achilles and the tortoise; it's in one of the lesson's endings. Mathematics gave a rigorous answer to them with the concept of a limit."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "He distinguished two kinds of infinity: “potential” — you can count forever — and “actual”, when everything infinite exists at once, like the rooms in the hotel. He accepted only the first, and people thought so almost until the 19th century."
+      },
+      {
+        "name": "Galileo Galilei",
+        "years": "1564–1642",
+        "idea": "He noticed a puzzle. If you write the numbers 1, 2, 3, 4… in a row and under each one write its square — 1, 4, 9, 16… — every number gets a partner. So there are as many squares as there are numbers, even though the squares are only some of the numbers. Galileo decided that the words “more” and “fewer” don't apply to infinity."
+      },
+      {
+        "name": "Georg Cantor",
+        "years": "1845–1918",
+        "idea": "He created set theory: he showed how to compare infinities, and that they come in different sizes. His ideas met fierce objections from colleagues for a long time, and now they are the foundation of mathematics."
+      },
+      {
+        "name": "David Hilbert",
+        "years": "1862–1943",
+        "idea": "He invented the hotel from the lesson for a 1924 lecture, to show clearly how infinite sets behave. The bus with infinitely many guests from the second ending is his example too."
+      }
+    ],
+    "modern_applications": [
+      "The hotel is easy to act out at home: toys are the guests, boxes in a row are the rooms. Let your child move everyone one room along themselves, then ask: what if the boxes never ran out?",
+      "Children often ask by themselves “what if you add one more?” — that's the first step towards a conversation about infinity.",
+      "Scientists still don't know whether the Universe is finite: it's a genuinely open question."
+    ],
+    "videos": [
+      {
+        "title": "The Infinite Hotel Paradox — TED-Ed",
+        "url": "https://www.youtube.com/watch?v=Uj3_KqkI9Zo",
+        "audience": "child",
+        "duration": "animated, 6 minutes",
+        "lang": "en"
+      },
+      {
+        "title": "Hilbert's Infinite Hotel — 60-Second Adventures in Thought",
+        "url": "https://www.youtube.com/watch?v=faQBrAQ87l4",
+        "audience": "child",
+        "duration": "one minute",
+        "lang": "en"
+      },
+      {
+        "title": "Zeno's Paradox — Achilles And The Tortoise",
+        "url": "https://www.youtube.com/watch?v=3vNlf2zGLaE",
+        "audience": "child",
+        "duration": "a short animation",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Rudy Rucker. Infinity and the Mind — accessible and gripping",
+      "George Gamow. One Two Three… Infinity — the very book that made Hilbert's hotel famous",
+      "Aristotle. Physics, Book III — on potential infinity"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "The Number Devil",
+      "author": "Hans Magnus Enzensberger",
+      "why": "A boy dreams of a mathematician devil who shows him the wonders of numbers, infinity among them"
+    },
+    {
+      "title": "One Two Three… Infinity",
+      "author": "George Gamow",
+      "why": "For 12+: the book that made Hilbert's hotel famous. The first chapters are about infinity"
+    }
+  ]
+}

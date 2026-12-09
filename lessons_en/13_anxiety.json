@@ -1,0 +1,262 @@
+{
+  "lesson_id": "anxiety",
+  "title": "A Thought That Won't Let Go",
+  "age_group": "9-12",
+  "theme": "worry, and what is in our power",
+  "duration_minutes": "15–20",
+  "one_question_per_screen": true,
+  "skill": "example",
+  "parent_setup": "This is an excerpt from Lewis Carroll's “Through the Looking-Glass” (1871), the second book about Alice. In the Looking-Glass world the White Queen “lives backwards”: she remembers things before they happen. So she screams about pricking her finger before she has pricked it — and when it finally happens, she doesn't scream at all: “I've done all the screaming already.”\n\nWhat the conversation is about: what in worry depends on us and what doesn't, and which bad things really happen and which happen only in our heads. The Queen is a funny picture of something very human: suffering in advance.\n\nA detail worth knowing: a little later in the same chapter the Queen gives Alice advice on how not to cry — “Consider anything, only don't cry! … nobody can do two things at once.” If the conversation turns to how to stop worrying, you can tell your child about it.\n\nThis is a lesson about worry as an ordinary human state. If your child's anxiety is constant and gets in the way of sleeping and eating — that's a reason to see a doctor, not a topic for a philosophical conversation.",
+  "intro_text": "Today's theme is worry. What do you do when a thought just won't let go?\n\nRead aloud an excerpt from Lewis Carroll's “Through the Looking-Glass”. Before reading, you can say: Alice has gone through the mirror into a world where everything is back to front, and she meets the White Queen there. It's a funny scene — read it with a smile. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Lewis Carroll",
+    "title": "Through the Looking-Glass",
+    "part": "an excerpt from chapter 5, “Wool and Water”",
+    "note": "Lewis Carroll's original text (1871)."
+  },
+  "story": "“That’s the effect of living backwards,” the Queen said kindly: “it always makes one a little giddy at first—”\n\n“Living backwards!” Alice repeated in great astonishment. “I never heard of such a thing!”\n\n“—but there’s one great advantage in it, that one’s memory works both ways.”\n\n“I’m sure mine only works one way,” Alice remarked. “I can’t remember things before they happen.”\n\n“It’s a poor sort of memory that only works backwards,” the Queen remarked.\n\n…\n\nAlice was just beginning to say “There’s a mistake somewhere—,” when the Queen began screaming so loud that she had to leave the sentence unfinished. “Oh, oh, oh!” shouted the Queen, shaking her hand about as if she wanted to shake it off. “My finger’s bleeding! Oh, oh, oh, oh!”\n\nHer screams were so exactly like the whistle of a steam-engine, that Alice had to hold both her hands over her ears.\n\n“What is the matter?” she said, as soon as there was a chance of making herself heard. “Have you pricked your finger?”\n\n“I haven’t pricked it yet,” the Queen said, “but I soon shall—oh, oh, oh!”\n\n“When do you expect to do it?” Alice asked, feeling very much inclined to laugh.\n\n“When I fasten my shawl again,” the poor Queen groaned out: “the brooch will come undone directly. Oh, oh!” As she said the words the brooch flew open, and the Queen clutched wildly at it, and tried to clasp it again.\n\n“Take care!” cried Alice. “You’re holding it all crooked!” And she caught at the brooch; but it was too late: the pin had slipped, and the Queen had pricked her finger.\n\n“That accounts for the bleeding, you see,” she said to Alice with a smile. “Now you understand the way things happen here.”\n\n“But why don’t you scream now?” Alice asked, holding her hands ready to put over her ears again.\n\n“Why, I’ve done all the screaming already,” said the Queen. “What would be the good of having it all over again?”",
+  "main_question": "What do you think could help the White Queen?",
+  "branches": [
+    {
+      "id": "sleep",
+      "label": "Stop thinking about it in advance",
+      "say": "She hasn't even pricked her finger yet — and she's already screaming.",
+      "open_question": "Why would that help?",
+      "follow_up_1": "Can you remember a time when a thought wouldn't leave your head, though you really wanted to forget it?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you just manage to forget about something?” If your child can't think of an example, offer one of your own: try, right now, not to think about a white bear for one minute. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Why do you think the Queen screamed before it had happened?",
+      "child_conclusion_maps_to": [
+        "control"
+      ],
+      "leads_to": [
+        {
+          "when": "She knew it would happen",
+          "to": "level3b"
+        },
+        {
+          "when": "She worked herself up",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "prepare",
+      "label": "Fasten the brooch carefully",
+      "say": "Alice saw it straight away: “You're holding it all crooked!”",
+      "open_question": "Why would that help?",
+      "follow_up_1": "Can you give an example of when doing something about it really helped you calm down?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you do everything right and still worry?” If your child can't think of an example, offer one of your own: some people check three times that the door is locked — and still worry. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "Do you think the Queen would have pricked her finger if she hadn't been in such a state?",
+      "child_conclusion_maps_to": [
+        "action"
+      ],
+      "leads_to": [
+        {
+          "when": "No, she was flustered",
+          "to": "level3a"
+        },
+        {
+          "when": "Yes, it was bound to happen",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "worst_case",
+      "label": "Imagine the worst",
+      "say": "The worst thing here is a pricked finger. It hurts a little, and then it passes.",
+      "open_question": "Why would that help?",
+      "follow_up_1": "Can you remember when a small trouble seemed huge?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you imagine the worst — and feel calmer?” If your child can't think of an example, offer one of your own: it's scary to answer in front of the class, and then it turns out nothing terrible happened. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "The Queen said she'd “done all the screaming already”. Do you think worrying in advance makes things easier afterwards?",
+      "child_conclusion_maps_to": [
+        "premeditatio"
+      ],
+      "leads_to": [
+        {
+          "when": "Yes, she didn't scream afterwards",
+          "to": "level3a"
+        },
+        {
+          "when": "No, she just suffered for longer",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "tell_someone",
+      "label": "Tell someone",
+      "say": "Alice was right there beside her — and even tried to help.",
+      "open_question": "Why would that help?",
+      "follow_up_1": "Can you give an example of when telling someone about a worry helped?",
+      "follow_up_1_hint": "Wait for the answer. Then ask: “Does it ever happen that you tell someone and it doesn't get easier?” If your child can't think of an example, offer one of your own: before a test you share it with a friend — and worrying together isn't so scary. Don't judge the answer: you can ask clarifying questions.",
+      "follow_up_2": "What do you think a good friend would say to the Queen?",
+      "child_conclusion_maps_to": [
+        "shared"
+      ],
+      "leads_to": [
+        {
+          "when": "“Don't worry, it's only a pin”",
+          "to": "level3a"
+        },
+        {
+          "when": "“Let me fasten it for you”",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "Two piles",
+      "say": "Some people, when they're worried, sort their worries into two piles: what they can do something about themselves, and what doesn't depend on them.",
+      "question": "What do you think in this story depends on the Queen, and what doesn't?",
+      "follow_up": "And what should we do with what doesn't depend on us?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "Screaming in advance",
+      "question": "The Queen screams about something that hasn't happened yet. What do you think in that really happens, and what happens only in her head?",
+      "reveal": "How do you think you can help yourself when the scary thing is happening only in your head?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open reflection",
+      "text": "Many philosophers advised not to worry about what you can't influence. Others thought worry can be useful too: it tells us what matters to us. What do you think — can worry ever be useful?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "control": {
+      "philosopher": "Epictetus",
+      "text": "The book of the philosopher Epictetus's thoughts begins like this: some things are in our power, and others are not. In our power is what we think and what we do. Not in our power — the weather, other people's decisions and what has already happened. He believed almost all our torment comes from mixing up these two lists."
+    },
+    "action": {
+      "philosopher": "Marcus Aurelius",
+      "text": "The Roman emperor Marcus Aurelius thought about this. In his notes he reminded himself again and again: do your work and don't waste your strength on what doesn't depend on you. He wrote it not for a book but for himself — so he needed reminding too."
+    },
+    "premeditatio": {
+      "philosopher": "Seneca",
+      "text": "The philosopher Seneca advised this: calmly imagine the worst in advance and see what would happen then. He said we suffer more often in imagination than in reality — and imagination shouldn't be chased away, but followed through to the end."
+    },
+    "shared": {
+      "philosopher": "Epicurus",
+      "text": "The philosopher Epicurus considered friends the best medicine for worry. He wrote that the very thought of a friend you can share things with is calming even before you talk to them."
+    },
+    "open": {
+      "philosopher": "Michel de Montaigne",
+      "text": "The philosopher Michel de Montaigne noticed: he who fears he shall suffer, already suffers what he fears. He admitted that he too often worried in advance — and learned to laugh at himself a little for it."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about worry.",
+    "takeaways": [
+      "Does worrying help with what you're worried about?",
+      "What depends on us, and what doesn't?",
+      "What really happens, and what happens only in our heads?"
+    ],
+    "thought_prompt": "Shall we sort what's worrying you this week into two piles?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Epictetus",
+        "years": "c. 50–135",
+        "idea": "The dichotomy of control: some things are in our power, others are not. A former slave; the founders of modern cognitive therapy referred to his ideas."
+      },
+      {
+        "name": "Seneca",
+        "years": "c. 4 BC — AD 65",
+        "idea": "“We suffer more often in imagination than in reality.” The practice of premeditatio malorum: think through the worst in advance, so that it loses its power."
+      },
+      {
+        "name": "Marcus Aurelius",
+        "years": "121–180",
+        "idea": "The Meditations were written as notes to himself, not as a treatise. The main theme: bringing yourself back to what is in your power right now."
+      },
+      {
+        "name": "Epicurus",
+        "years": "341–270 BC",
+        "idea": "Ataraxia — peace of mind. It is reached not through wealth or success, but through a simple life and friends."
+      },
+      {
+        "name": "Michel de Montaigne",
+        "years": "1533–1592",
+        "idea": "“He who fears he shall suffer, already suffers what he fears.” Watching yourself as a way to disarm worry."
+      }
+    ],
+    "modern_applications": [
+      "The founders of cognitive behavioural therapy — one of the best-tested methods for anxiety — referred directly to Epictetus: both Albert Ellis and Aaron Beck quoted his words “Men are disturbed not by things, but by the views which they take of them” (Enchiridion, 5).",
+      "The news feed is built to make you worry about things you can't influence. That is literally the opposite of Epictetus's advice.",
+      "If your child's anxiety is constant and gets in the way of sleeping, eating and going to school — that isn't a philosophical conversation, it's a reason to see a specialist."
+    ],
+    "videos": [
+      {
+        "title": "What is the Dichotomy of Control (Simply Explained)",
+        "url": "https://www.youtube.com/watch?v=bM-GgtIUmrY",
+        "audience": "parent",
+        "duration": "short and clear",
+        "lang": "en"
+      },
+      {
+        "title": "Epictetus and the Dichotomy Of Control",
+        "url": "https://www.youtube.com/watch?v=-JcFn4Jfb04",
+        "audience": "parent",
+        "duration": "in more depth",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Epictetus. Enchiridion — a pocket handbook, thirty pages",
+      "Seneca. Letters to Lucilius — letters 5, 13 and 78, on fear",
+      "Marcus Aurelius. Meditations — Book Two",
+      "Michel de Montaigne. Essays, “That to Philosophise Is to Learn to Die”"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "There's a Nightmare in My Closet",
+      "author": "Mercer Mayer",
+      "why": "The whole fear lives in the imagination — until the boy switches on the light"
+    },
+    {
+      "title": "The Wonderful Wizard of Oz",
+      "author": "L. Frank Baum",
+      "why": "The Cowardly Lion is afraid the whole way and goes on anyway"
+    }
+  ]
+}

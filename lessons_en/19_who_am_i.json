@@ -1,0 +1,274 @@
+{
+  "lesson_id": "who_am_i",
+  "title": "Who Am I?",
+  "age_group": "5-8",
+  "theme": "self and change",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "objection",
+  "parent_setup": "This is an excerpt from the second chapter of Lewis Carroll's “Alice's Adventures in Wonderland”. All day long Alice keeps growing and shrinking, and in the end she can't work out whether she is still herself or has been swapped for another girl. She tests herself with the multiplication table and geography — and gets muddled.\n\nWhat the conversation is about: what stays the same in a person when they change. The conversation should end in calm, not worry: changing is normal.",
+  "intro_text": "Today's theme is what makes you you, if you're changing all the time.\n\nRead aloud an excerpt from the second chapter of Lewis Carroll's “Alice's Adventures in Wonderland”. Before reading, you can say in one sentence: Alice ended up in a strange land where she kept becoming tiny one moment and growing up to the ceiling the next. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Lewis Carroll",
+    "title": "Alice's Adventures in Wonderland",
+    "part": "an excerpt from the second chapter",
+    "note": "Lewis Carroll's original text (1865)."
+  },
+  "story": "Alice took up the fan and gloves, and, as the hall was very hot, she kept fanning herself all the time she went on talking: “Dear, dear! How queer everything is to-day! And yesterday things went on just as usual. I wonder if I've been changed in the night? Let me think: was I the same when I got up this morning? I almost think I can remember feeling a little different. But if I'm not the same, the next question is, Who in the world am I? Ah, that's the great puzzle!” And she began thinking over all the children she knew that were of the same age as herself, to see if she could have been changed for any of them.\n\n“I'm sure I'm not Ada,” she said, “for her hair goes in such long ringlets, and mine doesn't go in ringlets at all; and I'm sure I can't be Mabel, for I know all sorts of things, and she, oh! she knows such a very little! Besides, she's she, and I'm I, and—oh dear, how puzzling it all is! I'll try if I know all the things I used to know. Let me see: four times five is twelve, and four times six is thirteen, and four times seven is—oh dear! I shall never get to twenty at that rate! However, the Multiplication Table doesn't signify: let's try Geography. London is the capital of Paris, and Paris is the capital of Rome, and Rome—no, that's all wrong, I'm certain! I must have been changed for Mabel! I'll try and say ‘How doth the little—’” and she crossed her hands on her lap as if she were saying lessons, and began to repeat it, but her voice sounded hoarse and strange, and the words did not come the same as they used to do:—\n\n“How doth the little crocodile\nImprove his shining tail,\nAnd pour the waters of the Nile\nOn every golden scale!\n\n“How cheerfully he seems to grin,\nHow neatly spread his claws,\nAnd welcome little fishes in\nWith gently smiling jaws!”\n\n“I'm sure those are not the right words,” said poor Alice, and her eyes filled with tears again as she went on, “I must be Mabel after all, and I shall have to go and live in that poky little house, and have next to no toys to play with, and oh! ever so many lessons to learn! No, I've made up my mind about it; if I'm Mabel, I'll stay down here! It'll be no use their putting their heads down and saying ‘Come up again, dear!’ I shall only look up and say ‘Who am I then? Tell me that first, and then, if I like being that person, I'll come up: if not, I'll stay down here till I'm somebody else’…”",
+  "main_question": "Do you think Alice is still Alice?",
+  "branches": [
+    {
+      "id": "memory",
+      "label": "Yes",
+      "say": "She remembers Ada, and Mabel, and yesterday — so she's still herself.",
+      "follow_up_1": "Who do you think could say that Alice isn't the same any more? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “But she's forgotten her multiplication table and got all the poems wrong!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "If Alice has forgotten her multiplication table, do you think she has become someone else?",
+      "child_conclusion_maps_to": [
+        "memory"
+      ],
+      "leads_to": [
+        {
+          "when": "No, she just got muddled",
+          "to": "level3a"
+        },
+        {
+          "when": "She's become a little bit different",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "same_body",
+      "label": "Yes, she has the same hair and face",
+      "say": "Alice checked that herself: Ada's hair goes in ringlets and hers doesn't — so she isn't Ada.",
+      "open_question": "Why does that matter?",
+      "follow_up_1": "Who do you think could say that it isn't about hair and faces? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “Alice keeps growing and shrinking all day — and she's still Alice.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "If Alice's hair suddenly went into ringlets like Ada's, do you think she would become Ada?",
+      "child_conclusion_maps_to": [
+        "body"
+      ],
+      "leads_to": [
+        {
+          "when": "No, still Alice",
+          "to": "level3a"
+        },
+        {
+          "when": "She'd be a little bit Ada",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "not_same",
+      "label": "No",
+      "say": "It's true, she keeps growing and shrinking all day, and now she's muddling up everything too.",
+      "follow_up_1": "Who do you think could say that Alice is still Alice? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, Alice herself could say: “But I remember Ada and Mabel, and I think the way I used to!” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "What do you think would have to change for Alice to stop being Alice?",
+      "child_conclusion_maps_to": [
+        "change"
+      ],
+      "leads_to": [
+        {
+          "when": "If she forgot who she is",
+          "to": "level3a"
+        },
+        {
+          "when": "If she had a different face",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "story",
+      "label": "The same, it's just that everything around is strange",
+      "say": "Everything around her has turned upside down, and Alice still reasons like Alice.",
+      "open_question": "What do you mean?",
+      "follow_up_1": "Who do you think could say that Alice has changed after all? What would they say?",
+      "follow_up_1_hint": "Wait for the answer. If your child can't think of anything, offer a suggestion — for example, someone could say: “After adventures like that, nobody can be the same as before.” Then ask: “And what do you say to that?” Don't argue yourself: an objection is a way of testing a thought, not the right answer.",
+      "follow_up_2": "At the end of the book Alice will go home and tell her sister everything that happened to her. Do you think she'll be the same Alice she was in the morning?",
+      "child_conclusion_maps_to": [
+        "narrative"
+      ],
+      "leads_to": [
+        {
+          "when": "The same — just with adventures",
+          "to": "level3a"
+        },
+        {
+          "when": "A little different — she's seen so much",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "What hasn't changed",
+      "say": "Lots of people, looking at their baby photos, hardly recognise themselves. But something stays the same: a smile, for example, or a laugh.",
+      "question": "What do you think hasn't changed in you since you were very small?",
+      "follow_up": "And what has changed the most?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "And in twenty years",
+      "question": "In twenty years you'll be looking at a photo of yourself from today. What do you think you'll think about it?",
+      "reveal": "What do you think will still be the same in you in twenty years?"
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "Changing isn't scary and it isn't a loss. Everyone around us changes every day and still stays themselves. What do you think makes you you?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "body": {
+      "philosopher": "Thomas Hobbes",
+      "text": "The philosopher Thomas Hobbes thought about this. He believed a person stays the same because they have one and the same body, which lives and grows from birth. The body changes little by little, but it's still the same body — just as Alice still has the same hair and the same face.",
+      "objection": "Someone could object: Alice keeps growing and shrinking all day — her body isn't the same at all. And yet she's still Alice?"
+    },
+    "change": {
+      "philosopher": "Heraclitus",
+      "text": "The ancient philosopher Heraclitus thought about this. He said: you cannot step into the same river twice, because the water is already different. And we too change a little every day. Everything flows — and that's normal, not sad.",
+      "objection": "Someone could object: if a person becomes different every day, why do we all call them by the same name?"
+    },
+    "memory": {
+      "philosopher": "John Locke",
+      "text": "The philosopher John Locke thought about this. He said that what makes a person themselves isn't the body but memory: as long as a person remembers what they were like before, they stay themselves. Alice remembers yesterday — so according to Locke she's still Alice.",
+      "objection": "Someone could object: Alice has forgotten her multiplication table and got the poems wrong. If a person is their memory, has a little piece of Alice gone missing?"
+    },
+    "narrative": {
+      "philosopher": "Paul Ricœur",
+      "text": "The philosopher Paul Ricœur thought like this: a person is their story. Alice will go home and tell her sister everything that happened to her — and it will be a story about one and the same Alice. As long as the story goes on, the person stays themselves.",
+      "objection": "Someone could object: and if a person forgets their story — do they stop being themselves?"
+    },
+    "open": {
+      "philosopher": "David Hume",
+      "text": "The philosopher David Hume once decided to look inside himself and find himself there. He found thoughts, feelings, memories — but a separate “self” he never found."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about what makes you you.",
+    "takeaways": [
+      "What makes you you: your body, your memory or your story?",
+      "What changes in a person, and what stays the same?",
+      "Can you change and still stay yourself?"
+    ],
+    "thought_prompt": "Let's look at your baby photos, and you tell me who's in them — you or not you."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "Plutarch",
+        "years": "c. AD 46 — after 119",
+        "idea": "He recorded a famous thought experiment — the “ship of Theseus”. For centuries the Athenians kept the hero Theseus's ship and replaced its rotten planks with new ones. When all of them had been replaced, was it still the same ship? It's Alice's question, only about a thing. Plutarch gave no answer: he simply recorded that philosophers argue about it."
+      },
+      {
+        "name": "John Locke",
+        "years": "1632–1704",
+        "idea": "Personal identity is continuity of consciousness and memory, not of the body. Hence the difficulty: we don't remember our own infancy."
+      },
+      {
+        "name": "Thomas Hobbes",
+        "years": "1588–1679",
+        "idea": "A person stays the same as long as one and the same life goes on, although the body's matter is constantly renewed (De Corpore, ch. 11). He also came up with the version of the ship of Theseus with a second ship built from the old planks."
+      },
+      {
+        "name": "Heraclitus",
+        "years": "c. 535–475 BC",
+        "idea": "The words “everything flows” are attributed to him: everything in the world is constantly changing, and only the process of change itself is stable."
+      },
+      {
+        "name": "Paul Ricœur",
+        "years": "1913–2005",
+        "idea": "Narrative identity: a person is the story told about them and by them. Coherence matters more than unchangingness."
+      },
+      {
+        "name": "David Hume",
+        "years": "1711–1776",
+        "idea": "Looking into ourselves we find only a stream of perceptions, not a separate “I”; a person is “a bundle of perceptions” (A Treatise of Human Nature, Book I, Part 4, Section 6)."
+      }
+    ],
+    "modern_applications": [
+      "Baby photos are a ready-made occasion for this conversation, and they work better than any story.",
+      "For a child going through big changes — a move, a new school, a divorce in the family — the thought “I change and still stay myself” can be a real support.",
+      "Older children explore the same theme through “The Ship of Theseus” — a lesson for ages 9–12."
+    ],
+    "videos": [
+      {
+        "title": "The Spaceship of Theseus — a real philosophy session with young school children",
+        "url": "https://www.youtube.com/watch?v=tYjrRILGvGk",
+        "audience": "parent",
+        "duration": "you can see how it's done",
+        "lang": "en"
+      },
+      {
+        "title": "Locke: The Memory Theory of Identity",
+        "url": "https://www.youtube.com/watch?v=sw6IO0_KUzc",
+        "audience": "parent",
+        "duration": "Jonny Thomson, a minute and a half",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "John Locke. An Essay Concerning Human Understanding — Book II, chapter 27",
+      "David Hume. A Treatise of Human Nature — Book I, Part 4, Section 6 “Of Personal Identity”",
+      "Paul Ricœur. Oneself as Another — difficult, but it's the key text on the subject",
+      "Plutarch. Life of Theseus, chapter 23 — a couple of paragraphs about the ship"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "Alice's Adventures in Wonderland, chapter 5 “Advice from a Caterpillar”",
+      "author": "Lewis Carroll",
+      "why": "The Caterpillar asks “Who are you?”, and Alice knows who she was this morning, but she has changed several times since then"
+    },
+    {
+      "title": "The Ugly Duckling",
+      "author": "Hans Christian Andersen",
+      "why": "About who you'll turn out to be when you grow up"
+    },
+    {
+      "title": "Tuck Everlasting",
+      "author": "Natalie Babbitt",
+      "why": "A family that can never change or grow older — and Winnie has to decide whether she wants that too"
+    }
+  ]
+}

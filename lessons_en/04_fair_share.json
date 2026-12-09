@@ -1,0 +1,235 @@
+{
+  "lesson_id": "fair_share",
+  "title": "Who Shared Fairly?",
+  "age_group": "5-8",
+  "theme": "fairness and ownership",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "rephrase",
+  "parent_setup": "“The Little Red Hen” is an old English folk tale that English-speaking children have known for generations. This is the 1918 retelling by Florence White Williams, slightly shortened.\n\nWhat it is about. The hen finds a grain of wheat and asks the pig, the cat and the rat to help: to plant it, cut it, take it to the mill, bake the bread. Each time they say “Not I”, and she does everything herself. But when the bread is ready, all three want to eat it — and the hen says: “No, you won't. I will.”\n\nWhat the conversation is about: what “fair” means — by the work done, equally, or to whoever needs it most. The tale seems to have an obvious answer, but there is a detail worth noticing: the hen's own chicks didn't help either, and she still feeds them. Let your child decide for themselves whether the hen was right; both “yes” and “no” are fine answers.",
+  "intro_text": "Today's theme is fairness. How do you share fairly: by the work done, equally, or to whoever needs it most?\n\nRead aloud the old English tale “The Little Red Hen”. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "English folk tale",
+    "title": "The Little Red Hen",
+    "part": "the tale, slightly shortened",
+    "note": "As retold by Florence White Williams (1918)."
+  },
+  "story": "A Little Red Hen lived in a barnyard. She spent almost all of her time walking about the barnyard in her picketty-pecketty fashion, scratching everywhere for worms.\n\nA cat usually napped lazily in the barn door, not even bothering herself to scare the rat who ran here and there as he pleased. And as for the pig who lived in the sty—he did not care what happened so long as he could eat and grow fat.\n\n…\n\nCarrying it about, she made many inquiries as to what it might be. She found it was a Wheat Seed and that, if planted, it would grow up and when ripe it could be made into flour and then into bread.\n\n…\n\nSo she thought of the Pig—upon whom time must hang heavily and of the Cat who had nothing to do, and of the great fat Rat with his idle hours, and she called loudly:\n\n“Who will plant the Seed?”\n\nBut the Pig said, “Not I,” and the Cat said, “Not I,” and the Rat said, “Not I.”\n\n“Well, then,” said the Little Red Hen, “I will.”\n\nAnd she did.\n\n…\n\nSo one day the Little Red Hen chanced to notice how large the Wheat was and that the grain was ripe, so she ran about calling briskly:\n\n“Who will cut the Wheat?”\n\nThe Pig said, “Not I,” the Cat said, “Not I,” and the Rat said, “Not I.”\n\n“Well, then,” said the Little Red Hen, “I will.”\n\nAnd she did.\n\n…\n\nOf course, she had to feed her babies first, though, and when she had gotten them all to sleep for their afternoon nap, she went out and threshed the Wheat. Then she called out: “Who will carry the Wheat to the mill to be ground?”\n\nTurning their backs with snippy glee, that Pig said, “Not I,” and that Cat said, “Not I,” and that Rat said, “Not I.”\n\nSo the good Little Red Hen could do nothing but say, “I will then.” And she did.\n\n…\n\nStill confident that they would surely help her some day she sang out, “Who will make the bread?”\n\nAlas for the Little Red Hen! Once more her hopes were dashed! For the Pig said, “Not I,” the Cat said, “Not I,” and the Rat said, “Not I.”\n\nSo the Little Red Hen said once more, “I will then,” and she did.\n\n…\n\nAll the while the Cat sat lazily by, giggling and chuckling.\n\nAnd close at hand the vain Rat powdered his nose and admired himself in a mirror.\n\nIn the distance could be heard the long-drawn snores of the dozing Pig.\n\n…\n\nThen, probably because she had acquired the habit, the Red Hen called: “Who will eat the Bread?”\n\nAll the animals in the barnyard were watching hungrily and smacking their lips in anticipation, and the Pig said, “I will,” the Cat said, “I will,” the Rat said, “I will.”\n\nBut the Little Red Hen said, “No, you won't. I will.”\n\nAnd she did.",
+  "main_question": "Do you think the Little Red Hen was right not to share the bread?",
+  "branches": [
+    {
+      "id": "saw_first",
+      "label": "Yes, she did all the work",
+      "say": "She planted, cut, carried and baked all by herself — and the others only said “Not I”.",
+      "follow_up_1": "And when you do something together with someone, how do you share afterwards?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What if someone helped only a little?”, “Does everyone agree with that?”.",
+      "follow_up_2": "The hen's chicks didn't help either. Do you think they should get some bread?",
+      "child_conclusion_maps_to": [
+        "labour"
+      ],
+      "leads_to": [
+        {
+          "when": "Yes, they're little",
+          "to": "level3b"
+        },
+        {
+          "when": "No, they didn't help",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "label": "No, she should have shared",
+      "say": "There was a lot of bread, and everyone was hungry and smelled it baking.",
+      "follow_up_1": "And how do you share when there's one treat for everybody?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Why that way?”, “What if someone didn't help at all?”.",
+      "follow_up_2": "Do you think the pig, the cat and the rat would help next time if she gave them bread?",
+      "child_conclusion_maps_to": [
+        "equal"
+      ],
+      "leads_to": [
+        {
+          "when": "Yes, they'd be grateful",
+          "to": "level3b"
+        },
+        {
+          "when": "No, they'd go on being lazy",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "strongest",
+      "label": "She could share, but just a little",
+      "say": "She did all the work, but a little piece for each wouldn't hurt.",
+      "open_question": "Why just a little?",
+      "follow_up_1": "When do you think you want to give someone something, even if they don't deserve it?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “Have you ever done that?”, “Is it the same as sharing because you have to?”.",
+      "follow_up_2": "Who do you think should decide how much to give: the hen, or everyone together?",
+      "child_conclusion_maps_to": [
+        "generous"
+      ],
+      "leads_to": [
+        {
+          "when": "The hen — it's her bread",
+          "to": "level3a"
+        },
+        {
+          "when": "Everyone together",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "What does “mine” mean?",
+      "say": "Say someone finds a beautiful stone in the street — and already it feels like the stone is theirs. Even though a minute ago it belonged to nobody.",
+      "question": "When do you think a thing becomes yours?",
+      "follow_up": "And what makes a thing someone else's?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "The flute",
+      "question": "Let's imagine: three children and one flute. One made it with her own hands. Another is the only one who can play it. The third is poor and doesn't have a single toy. Who should get the flute?",
+      "follow_up": "Why that one?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "The hen thought bread is for whoever made it. But there are other ways too: share equally, or give to whoever needs it most — like the chicks, who are too little to help. Each way seems fair until you try it for real. What do you think is more right?"
+    }
+  ],
+  "closing": {
+    "celebration": "You had a great conversation! 🎉",
+    "today": "Today we talked about what it means to share fairly.",
+    "takeaways": [
+      "What does it mean to “share fairly”: by the work done, equally, or to whoever needs it most?",
+      "Should someone who didn't help get a share?",
+      "Asking “but why is it like that?” — that's what philosophy is."
+    ],
+    "thought_prompt": "Next time we cook or tidy up together, let's think: who helped, and how should we share?"
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "John Locke",
+        "years": "1632–1704",
+        "idea": "The labour theory of property: put your work into a thing — and it is yours."
+      },
+      {
+        "name": "Jean-Jacques Rousseau",
+        "years": "1712–1778",
+        "idea": "The idea “this is mine” is the root of inequality. The first person who fenced off a piece of land and called it his own gave birth to inequality."
+      },
+      {
+        "name": "Aristotle",
+        "years": "384–322 BC",
+        "idea": "Generosity is a virtue, the mean between wastefulness and meanness: giving the right amount, to the right people, at the right time (Nicomachean Ethics, Book IV)."
+      },
+      {
+        "name": "John Rawls",
+        "years": "1921–2002",
+        "idea": "The veil of ignorance: if you didn't know who you would be born as — what rules of justice would you set up?"
+      },
+      {
+        "name": "Amartya Sen",
+        "years": "born 1933",
+        "idea": "The author of the flute example: different theories of justice give different answers, and none of them is the main one."
+      }
+    ],
+    "videos": [
+      {
+        "title": "What Is Justice? — Philosophy for Kids",
+        "url": "https://www.youtube.com/watch?v=ltj3rhj2xJc",
+        "audience": "child",
+        "duration": "5 min",
+        "lang": "en"
+      },
+      {
+        "title": "The Fair Share — a cartoon about sharing fairly",
+        "url": "https://www.youtube.com/watch?v=fsNlmZ3jkvc",
+        "audience": "child",
+        "duration": "a short cartoon",
+        "lang": "en"
+      },
+      {
+        "title": "Justice: What's The Right Thing To Do? Episode 01 — Michael Sandel",
+        "url": "https://www.youtube.com/watch?v=kBdfcR-8hEY",
+        "audience": "parent",
+        "duration": "a Harvard University lecture, 55 minutes",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "John Rawls. A Theory of Justice — at least the chapter on the “veil of ignorance”",
+      "Amartya Sen. The Idea of Justice — the flute example is in the introduction",
+      "John Locke. Two Treatises of Government — on property",
+      "For children: Cheese Belongs to You! by Alexis Deacon"
+    ],
+    "modern_applications": []
+  },
+  "philosopher_conclusions": {
+    "labour": {
+      "philosopher": "John Locke",
+      "text": "The philosopher John Locke thought about this. He believed a thing becomes yours when you put your work into it. The hen planted, cut and baked — so the bread is hers. The pig, the cat and the rat only watched."
+    },
+    "equal": {
+      "philosopher": "John Rawls",
+      "text": "The philosopher John Rawls suggested a test. Imagine you are making the rules for the barnyard, but you don't yet know who you'll turn out to be: the hen, the pig, the cat, the rat — or a little chick. What rule would you make then? Rawls believed that then everyone would be sure to think about the weakest one — what if that turns out to be you."
+    },
+    "generous": {
+      "philosopher": "Aristotle",
+      "text": "Aristotle, the famous ancient Greek philosopher, thought about this. He said that being generous is a skill: giving the right amount, to the right person, at the right time. Giving away everything isn't it, and giving nothing at all isn't it either."
+    },
+    "open": {
+      "philosopher": "Amartya Sen",
+      "text": "The philosopher Amartya Sen is the one who made up the riddle about the flute. He believed each of the three children has a serious argument: one made the flute, another can play it, and the third needs it most of all. And you can't say straight away which argument matters more. Which one seems strongest to you?"
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "stimulus": [
+    {
+      "title": "Two Greedy Bears",
+      "author": "Mirra Ginsburg, from a Hungarian folk tale",
+      "why": "Two bear cubs share a round of cheese — and a fox shares it for them"
+    },
+    {
+      "title": "Cheese Belongs to You!",
+      "author": "Alexis Deacon",
+      "why": "About whose cheese it is, without a single word of moralising"
+    }
+  ],
+  "main_question_hint": "Use the buttons to mark the answer to the second question."
+}

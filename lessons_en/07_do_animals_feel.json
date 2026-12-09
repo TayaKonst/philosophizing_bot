@@ -1,0 +1,259 @@
+{
+  "lesson_id": "do_animals_feel",
+  "title": "Do Animals Feel?",
+  "age_group": "5-8",
+  "theme": "other minds",
+  "duration_minutes": "10–15",
+  "one_question_per_screen": true,
+  "skill": "why",
+  "parent_setup": "“Black Beauty” by Anna Sewell (1877) is told by the horse himself. In this excerpt the young horse is being “broken in” — taught to wear a bit, a saddle and a harness — and he describes how it feels. His master is kind, so don't worry about him here.\n\nAnna Sewell wrote the book so that people would treat horses more kindly, and it really did change how many people treated them.\n\nWhat the lesson is about. The book is written as if the author knows what is going on inside the horse. But can we really know what an animal feels?\n\nWhat the conversation is about: how to know what another feels — an animal or a person — if you can't be in their place. Don't hurry to the ready answer “of course they feel”.\n\nIf your child asks “but how does the writer know that?” — that's the best question of the lesson. Ask back: “What do you think?”",
+  "intro_text": "Today's theme is whether animals feel, and how we could ever know.\n\nRead aloud an excerpt from Anna Sewell's “Black Beauty”. Before reading, you can say: this whole book is told by a horse. Then ask the question — the bot will suggest where to take the conversation next.",
+  "source": {
+    "author": "Anna Sewell",
+    "title": "Black Beauty",
+    "part": "an excerpt from chapter 3, “My Breaking In”",
+    "note": "Anna Sewell's original text (1877)."
+  },
+  "story": "I was now beginning to grow handsome; my coat had grown fine and soft, and was bright black. I had one white foot and a pretty white star on my forehead. I was thought very handsome; my master would not sell me till I was four years old; he said lads ought not to work like men, and colts ought not to work like horses till they were quite grown up.\n\nWhen I was four years old Squire Gordon came to look at me. He examined my eyes, my mouth, and my legs; he felt them all down; and then I had to walk and trot and gallop before him. He seemed to like me, and said, “When he has been well broken in he will do very well.” My master said he would break me in himself, as he should not like me to be frightened or hurt, and he lost no time about it, for the next day he began.\n\n…\n\nI had of course long been used to a halter and a headstall, and to be led about in the fields and lanes quietly, but now I was to have a bit and bridle; my master gave me some oats as usual, and after a good deal of coaxing he got the bit into my mouth, and the bridle fixed, but it was a nasty thing! Those who have never had a bit in their mouths cannot think how bad it feels; a great piece of cold hard steel as thick as a man’s finger to be pushed into one’s mouth, between one’s teeth, and over one’s tongue, with the ends coming out at the corner of your mouth, and held fast there by straps over your head, under your throat, round your nose, and under your chin; so that no way in the world can you get rid of the nasty hard thing; it is very bad! yes, very bad! at least I thought so; but I knew my mother always wore one when she went out, and all horses did when they were grown up; and so, what with the nice oats, and what with my master’s pats, kind words, and gentle ways, I got to wear my bit and bridle.\n\nNext came the saddle, but that was not half so bad; my master put it on my back very gently, while old Daniel held my head; he then made the girths fast under my body, patting and talking to me all the time; then I had a few oats, then a little leading about; and this he did every day till I began to look for the oats and the saddle. At length, one morning, my master got on my back and rode me round the meadow on the soft grass. It certainly did feel queer; but I must say I felt rather proud to carry my master, and as he continued to ride me a little every day I soon became accustomed to it.\n\n…\n\nAnd now having got so far, my master went on to break me to harness; there were more new things to wear. First, a stiff heavy collar just on my neck, and a bridle with great side-pieces against my eyes called blinkers, and blinkers indeed they were, for I could not see on either side, but only straight in front of me; next, there was a small saddle with a nasty stiff strap that went right under my tail; that was the crupper. I hated the crupper; to have my long tail doubled up and poked through that strap was almost as bad as the bit. I never felt more like kicking, but of course I could not kick such a good master, and so in time I got used to everything, and could do my work as well as my mother.",
+  "main_question": "Do you think Black Beauty really felt all that?",
+  "branches": [
+    {
+      "id": "yes_feels",
+      "label": "Yes",
+      "say": "A cold, hard piece of steel in your mouth that you can't get rid of — anyone would hate that.",
+      "follow_up_1": "And how can you tell that a horse, a dog or a cat is unhappy?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “What else could that mean?”, “Can you get it wrong?”.",
+      "follow_up_2": "How do you think Anna Sewell knows what Black Beauty felt?",
+      "child_conclusion_maps_to": [
+        "suffering"
+      ],
+      "leads_to": [
+        {
+          "when": "She watched horses closely",
+          "to": "level3a"
+        },
+        {
+          "when": "She made it up",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "just_habit",
+      "label": "No",
+      "say": "A horse can't tell anyone what it feels: it can't say it in words.",
+      "follow_up_1": "And what does a horse or a dog do when it's happy?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How do you know that's happiness?”, “Can you do that and not be happy?”.",
+      "follow_up_2": "Black Beauty says he “never felt more like kicking”. Why do you think a horse would want to kick, if it didn't feel anything?",
+      "child_conclusion_maps_to": [
+        "machine"
+      ],
+      "leads_to": [
+        {
+          "when": "The strap hurt",
+          "to": "level3b"
+        },
+        {
+          "when": "It just happens",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "cant_know",
+      "label": "There's no way to know",
+      "say": "In the book a person is writing for the horse. Only the horse knows what is really going on inside him.",
+      "follow_up_1": "And how can you tell that your friend is sad?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “And if your friend doesn't show anything, how can you know?”, “Can you get it wrong?”.",
+      "follow_up_2": "How do you think Anna Sewell knows what Black Beauty felt?",
+      "child_conclusion_maps_to": [
+        "unknowable"
+      ],
+      "leads_to": [
+        {
+          "when": "She made it up",
+          "to": "level3b"
+        },
+        {
+          "when": "She knew horses very well",
+          "to": "level3a"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "different",
+      "label": "He feels, but in his own way",
+      "say": "For us a bit is just a piece of metal, but for a horse it's “very bad! yes, very bad!”",
+      "open_question": "What do you mean — in her own way?",
+      "follow_up_1": "What do you think a horse senses differently from a person?",
+      "follow_up_1_hint": "Don't judge the answer; ask clarifying questions instead, for example: “How did people find that out?”, “What does it mean to sense better?”.",
+      "follow_up_2": "What do you think Black Beauty felt when the blinkers stopped him seeing to the side?",
+      "child_conclusion_maps_to": [
+        "kinship"
+      ],
+      "leads_to": [
+        {
+          "when": "He felt scared",
+          "to": "level3a"
+        },
+        {
+          "when": "He got used to it",
+          "to": "level3b"
+        },
+        {
+          "when": "Still thinking",
+          "to": "level3v"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Another answer",
+      "parent_hint": "Write down your child's answer — unusual answers are the most valuable.",
+      "follow_up_1": "Tell me more — what do you mean?",
+      "child_conclusion_maps_to": [
+        "open"
+      ],
+      "leads_to": [
+        {
+          "when": "Any answer — let's go on",
+          "to": "level3v"
+        }
+      ]
+    }
+  ],
+  "level3": [
+    {
+      "id": "level3a",
+      "title": "How to tell someone is sad",
+      "say": "Sometimes a person is sad and doesn't tell anyone. But the people close to them notice anyway.",
+      "question": "How do you think people find out that someone else is sad?",
+      "follow_up": "And can you get it wrong and not notice?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3b",
+      "title": "The bat",
+      "question": "A bat sees with its ears: it squeaks and listens to the echo. What do you think it's like — to see with sound?",
+      "follow_up": "Do you think you can find out what a bat feels?",
+      "follow_up_hint": "Philosophical questions have no right answer. But it matters to be able to back up your thought and give clear reasons. “I don't know” is a fine answer too. You can think it through together: share your own guess and ask what your child thinks of it."
+    },
+    {
+      "id": "level3v",
+      "title": "An open ending",
+      "text": "A horse can't say that the bit hurts or that it feels proud. We guess from its eyes, its ears, how it moves. But nobody can look inside someone else and check what they feel. What do you think — how could you check it? And if a horse could say “I'm proud” — would we know for sure then?"
+    }
+  ],
+  "philosopher_conclusions": {
+    "suffering": {
+      "philosopher": "Jeremy Bentham",
+      "text": "The philosopher Jeremy Bentham said this about animals: the question is not whether they can reason, nor whether they can talk, but whether they can suffer. Much of today's care for animals began with this thought."
+    },
+    "machine": {
+      "philosopher": "René Descartes",
+      "text": "The philosopher René Descartes thought about this. He believed animals are built like clever machines — like clockwork. Today almost no scientist agrees with him, but he asked an important question: how could you check it at all?"
+    },
+    "unknowable": {
+      "philosopher": "Thomas Nagel",
+      "text": "The philosopher Thomas Nagel wrote a whole article asking: what is it like to be a bat? And he answered honestly — we will never know. But that doesn't mean at all that the bat feels nothing."
+    },
+    "kinship": {
+      "philosopher": "Frans de Waal",
+      "text": "The scientist Frans de Waal spent many years watching monkeys and showed that they are upset by unfairness. If one gets a grape for doing a task and the other gets a cucumber, the second one throws the cucumber back. They have feelings — just their own."
+    },
+    "open": {
+      "philosopher": "Peter Singer",
+      "text": "The philosopher Peter Singer puts it like this: if a creature can suffer, its suffering matters, whoever it is. But how to know for sure whether it suffers — he didn't answer either."
+    },
+    "common_ending": "Other philosophers thought differently, and each had their own arguments. If you'd like to know more, tap “More for parents” 👇"
+  },
+  "closing": {
+    "celebration": "A great conversation! 🎉",
+    "today": "Today we talked about what animals feel.",
+    "takeaways": [
+      "Can you find out what someone else feels — a horse or a person?",
+      "If we don't know something, that doesn't mean it isn't there.",
+      "Does it matter what animals feel, even if they can't tell us?"
+    ],
+    "thought_prompt": "Tomorrow let's watch some animal and try to guess what it feels. Then we'll compare whether we agreed."
+  },
+  "parent_section": {
+    "philosophers": [
+      {
+        "name": "René Descartes",
+        "years": "1596–1650",
+        "idea": "Animals as automata: they have no thinking soul, so no feelings either. Most philosophers today consider this view mistaken, but it matters as the starting point of the debate."
+      },
+      {
+        "name": "Jeremy Bentham",
+        "years": "1748–1832",
+        "idea": "“The question is not, Can they reason? nor, Can they talk? but, Can they suffer?” The foundation of all modern ethics towards animals."
+      },
+      {
+        "name": "Thomas Nagel",
+        "years": "born 1937",
+        "idea": "“What is it like to be a bat?” Another creature's subjective experience is in principle closed to us — but it doesn't follow that there isn't any."
+      },
+      {
+        "name": "Peter Singer",
+        "years": "born 1946",
+        "idea": "Speciesism — discrimination on the basis of species. If a creature can suffer, its suffering has moral weight."
+      },
+      {
+        "name": "Frans de Waal",
+        "years": "1948–2024",
+        "idea": "The primatologist who showed empathy and a sense of fairness in monkeys. A monkey rejects a cucumber after seeing that another got a grape."
+      }
+    ],
+    "modern_applications": [
+      "Shelters, and responsibility for an animal that can't ask for help.",
+      "Zoos: who are they good for — the animals or us?",
+      "Food: a question every child asks sooner or later, and it's better to be ready for it."
+    ],
+    "videos": [
+      {
+        "title": "Monkeys reject unequal pay",
+        "url": "https://www.youtube.com/watch?v=lKhAd0Tyny0",
+        "audience": "child",
+        "duration": "2 minutes, very clear",
+        "lang": "en"
+      },
+      {
+        "title": "The Angry Monkey That Proved Fairness is a Thing",
+        "url": "https://www.youtube.com/watch?v=l4DtDkUKLQs",
+        "audience": "parent",
+        "duration": "the experiment explained",
+        "lang": "en"
+      }
+    ],
+    "books": [
+      "Thomas Nagel. “What Is It Like to Be a Bat?” — a fifteen-page article, essential reading",
+      "Frans de Waal. Are We Smart Enough to Know How Smart Animals Are?",
+      "Peter Singer. Animal Liberation — the text that started the movement"
+    ]
+  },
+  "stimulus": [
+    {
+      "title": "Greyfriars Bobby",
+      "author": "Eleanor Atkinson",
+      "why": "A little dog who wouldn't leave his master even after the master died. A sad one — read it when your child is ready"
+    },
+    {
+      "title": "Wild Animals I Have Known",
+      "author": "Ernest Thompson Seton",
+      "why": "Animals with character, choices and grief"
+    }
+  ]
+}
